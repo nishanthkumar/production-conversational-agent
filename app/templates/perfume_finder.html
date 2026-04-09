@@ -1,0 +1,220 @@
+{% extends "base.html" %}
+{% block title %}Perfume Finder — The Perfume Shop{% endblock %}
+
+{% block head %}
+<link href="{{ url_for('static', filename='css/finder.css') }}" rel="stylesheet">
+{% endblock %}
+
+{% block content %}
+<div class="finder-wrapper">
+    <!-- Left: Discovery Panel -->
+    <aside class="finder-sidebar" id="sidePanel">
+        <div class="sidebar-inner">
+            <!-- Sophia Profile -->
+            <div class="sophia-profile">
+                <div class="sophia-avatar">
+                    <div class="avatar-ring"></div>
+                    <span>S</span>
+                </div>
+                <h3>Sophia</h3>
+                <p class="sophia-role">Your Fragrance Consultant</p>
+                <div class="sophia-status"><span class="pulse"></span> Online</div>
+            </div>
+
+            <!-- Step 1: Who is it for? -->
+            <div class="sidebar-section" id="exploreGender">
+                <h4><i class="bi bi-people"></i> Who is it for?</h4>
+                <div class="explore-grid">
+                    <button class="explore-card" onclick="selectGender(this, 'her')" data-msg="I'm looking for a fragrance for her">
+                        <i class="bi bi-person-hearts"></i>
+                        <span>For Her</span>
+                    </button>
+                    <button class="explore-card" onclick="selectGender(this, 'him')" data-msg="I'm looking for a fragrance for him">
+                        <i class="bi bi-person"></i>
+                        <span>For Him</span>
+                    </button>
+                    <button class="explore-card" onclick="selectGender(this, 'both')" data-msg="I'm looking for a unisex fragrance that works for anyone">
+                        <i class="bi bi-gender-ambiguous"></i>
+                        <span>Unisex</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Step 2: Fragrance Type (shown after gender selected) -->
+            <div class="sidebar-section" id="exploreFragrance" style="display:none;">
+                <h4><i class="bi bi-compass"></i> Fragrance Type</h4>
+                <div class="explore-grid" id="fragranceGrid">
+                    <!-- Populated dynamically based on gender -->
+                </div>
+            </div>
+
+            <!-- Popular Brands -->
+            <div class="sidebar-section">
+                <h4><i class="bi bi-award"></i> Top Brands</h4>
+                <div class="brand-chips">
+                    <button class="brand-chip" onclick="sendQuick(this)" data-msg="Show me CHANEL perfumes">CHANEL</button>
+                    <button class="brand-chip" onclick="sendQuick(this)" data-msg="Show me DIOR perfumes">DIOR</button>
+                    <button class="brand-chip" onclick="sendQuick(this)" data-msg="Show me TOM FORD fragrances">TOM FORD</button>
+                    <button class="brand-chip" onclick="sendQuick(this)" data-msg="Show me Yves Saint Laurent perfumes">YSL</button>
+                    <button class="brand-chip" onclick="sendQuick(this)" data-msg="Show me Gucci fragrances">Gucci</button>
+                    <button class="brand-chip" onclick="sendQuick(this)" data-msg="Show me Prada perfumes">Prada</button>
+                    <button class="brand-chip" onclick="sendQuick(this)" data-msg="Show me Versace fragrances">Versace</button>
+                    <button class="brand-chip" onclick="sendQuick(this)" data-msg="Show me Armani perfumes">Armani</button>
+                </div>
+            </div>
+
+            <!-- Quick Scenarios -->
+            <div class="sidebar-section">
+                <h4><i class="bi bi-lightning-charge"></i> Quick Find</h4>
+                <div class="scenario-list">
+                    <button class="scenario-btn" onclick="sendQuick(this)" data-msg="Help me find a date night perfume that's seductive and memorable">
+                        <i class="bi bi-heart-fill"></i> Date Night
+                    </button>
+                    <button class="scenario-btn" onclick="sendQuick(this)" data-msg="I need a birthday gift perfume for her, budget around 50 pounds">
+                        <i class="bi bi-gift-fill"></i> Gift Finder
+                    </button>
+                    <button class="scenario-btn" onclick="sendQuick(this)" data-msg="What's the best everyday office fragrance that's subtle but impressive?">
+                        <i class="bi bi-briefcase-fill"></i> Office Scent
+                    </button>
+                    <button class="scenario-btn" onclick="sendQuick(this)" data-msg="Recommend a fresh summer perfume for hot weather">
+                        <i class="bi bi-sun-fill"></i> Summer Pick
+                    </button>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Centre: Chat -->
+    <main class="finder-main">
+        <!-- Mobile sidebar toggle -->
+        <button class="sidebar-toggle d-lg-none" onclick="toggleSidebar()">
+            <i class="bi bi-layout-sidebar"></i>
+        </button>
+
+        <div class="finder-chat" id="chatWidget">
+            <!-- Welcome state (shown before first message) -->
+            <div class="welcome-state" id="welcomeState">
+                <div class="welcome-content">
+                    <div class="welcome-avatar">
+                        <div class="avatar-ring-lg"></div>
+                        <span>S</span>
+                    </div>
+                    <h2>Hello, <span class="text-red">{{ current_user.name.split(' ')[0] if current_user.is_authenticated and current_user.name else 'there' }}</span></h2>
+                    <p class="welcome-sub">I'm Sophia, your personal fragrance consultant.<br>Let's find your perfect scent — who are we shopping for today?</p>
+
+                    <div class="welcome-prompts">
+                        <button class="welcome-prompt" onclick="selectGender(this, 'her')" data-msg="I'm looking for a fragrance for her">
+                            <i class="bi bi-person-hearts"></i>
+                            <div>
+                                <strong>For Her</strong>
+                                <span>Feminine fragrances</span>
+                            </div>
+                        </button>
+                        <button class="welcome-prompt" onclick="selectGender(this, 'him')" data-msg="I'm looking for a fragrance for him">
+                            <i class="bi bi-person"></i>
+                            <div>
+                                <strong>For Him</strong>
+                                <span>Masculine fragrances</span>
+                            </div>
+                        </button>
+                        <button class="welcome-prompt" onclick="selectGender(this, 'both')" data-msg="I'm looking for a unisex fragrance that works for anyone">
+                            <i class="bi bi-gender-ambiguous"></i>
+                            <div>
+                                <strong>Unisex</strong>
+                                <span>Gender-neutral scents</span>
+                            </div>
+                        </button>
+                        <button class="welcome-prompt" onclick="sendQuick(this)" data-msg="I already know what I want — help me find a specific perfume">
+                            <i class="bi bi-search"></i>
+                            <div>
+                                <strong>I Know What I Want</strong>
+                                <span>Search for a specific fragrance</span>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chat messages (hidden initially, shown after first message) -->
+            <div class="chat-messages" id="chatMessages" style="display:none;"></div>
+
+            <!-- Input area -->
+            <div class="chat-input-wrap">
+                <div class="chat-input-area">
+                    <button class="input-icon-btn d-lg-none" onclick="toggleSidebar()" title="Explore">
+                        <i class="bi bi-compass"></i>
+                    </button>
+                    <input type="text" id="chatInput" placeholder="Ask me anything about perfumes..." autocomplete="off">
+                    <button id="chatSend" onclick="sendMessage()" title="Send">
+                        <i class="bi bi-arrow-up"></i>
+                    </button>
+                </div>
+                <div class="input-hint">Sophia searches 157 top perfumes, Fragrantica reviews & The Perfume Shop catalogue</div>
+            </div>
+        </div>
+    </main>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/chat.js') }}"></script>
+<script>
+/* ── Guided Exploration Flow ──────────────────────── */
+var selectedGender = null;
+
+var fragranceTypes = {
+    her: [
+        { icon: 'bi-flower1', label: 'Floral', msg: 'Show me the best floral perfumes for women — rose, jasmine, peony scents' },
+        { icon: 'bi-droplet-half', label: 'Fresh', msg: 'Recommend fresh and clean fragrances for women — citrus, aquatic, green' },
+        { icon: 'bi-stars', label: 'Oriental', msg: 'Show me warm oriental perfumes for women — amber, vanilla, spice' },
+        { icon: 'bi-cup-hot', label: 'Gourmand', msg: 'I want sweet gourmand perfumes for women — chocolate, caramel, coffee notes' },
+        { icon: 'bi-tree', label: 'Woody', msg: 'Recommend sophisticated woody perfumes for women — sandalwood, cedar' },
+        { icon: 'bi-heart', label: 'Romantic', msg: 'Show me romantic date night perfumes for women — seductive and memorable' }
+    ],
+    him: [
+        { icon: 'bi-tree', label: 'Woody', msg: 'Show me the best woody fragrances for men — sandalwood, cedar, vetiver' },
+        { icon: 'bi-droplet-half', label: 'Fresh', msg: 'Recommend fresh and clean colognes for men — citrus, aquatic, sporty' },
+        { icon: 'bi-stars', label: 'Oriental', msg: 'Show me warm oriental fragrances for men — oud, amber, spice' },
+        { icon: 'bi-wind', label: 'Aromatic', msg: 'Recommend aromatic fragrances for men — lavender, sage, herbs' },
+        { icon: 'bi-gem', label: 'Leather', msg: 'Show me leather and smoky fragrances for men — bold and masculine' },
+        { icon: 'bi-sun', label: 'Summer', msg: 'Best summer fragrances for men — light, fresh, perfect for hot weather' }
+    ],
+    both: [
+        { icon: 'bi-flower1', label: 'Floral', msg: 'Show me the best unisex floral fragrances' },
+        { icon: 'bi-droplet-half', label: 'Fresh', msg: 'Recommend fresh unisex fragrances — citrus, green, aquatic' },
+        { icon: 'bi-tree', label: 'Woody', msg: 'Show me woody unisex fragrances — sandalwood, cedar, vetiver' },
+        { icon: 'bi-stars', label: 'Oriental', msg: 'Show me warm unisex fragrances — amber, vanilla, oud' },
+        { icon: 'bi-cup-hot', label: 'Gourmand', msg: 'Recommend sweet unisex fragrances — gourmand, vanilla, caramel' },
+        { icon: 'bi-gem', label: 'Niche', msg: 'Show me niche and artisan unisex fragrances — unique and distinctive' }
+    ]
+};
+
+function selectGender(btn, gender) {
+    selectedGender = gender;
+
+    // Send the gender message to the agent
+    sendQuick(btn);
+
+    // Highlight selected gender in sidebar
+    document.querySelectorAll('#exploreGender .explore-card').forEach(function(c) {
+        c.classList.remove('active');
+    });
+    btn.classList.add('active');
+
+    // Show fragrance types for this gender
+    var grid = document.getElementById('fragranceGrid');
+    var types = fragranceTypes[gender] || fragranceTypes.both;
+    grid.innerHTML = '';
+    types.forEach(function(t) {
+        var b = document.createElement('button');
+        b.className = 'explore-card';
+        b.setAttribute('data-msg', t.msg);
+        b.onclick = function() { sendQuick(b); };
+        b.innerHTML = '<i class="bi ' + t.icon + '"></i><span>' + t.label + '</span>';
+        grid.appendChild(b);
+    });
+
+    document.getElementById('exploreFragrance').style.display = '';
+}
+</script>
+{% endblock %}

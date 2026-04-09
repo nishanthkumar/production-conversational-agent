@@ -1,0 +1,305 @@
+/* ── TPS Brand Stylesheet ────────────────────────────── */
+:root {
+    --tps-red: #E00034;
+    --tps-black: #000000;
+    --tps-white: #FFFFFF;
+    --tps-pink: #E26EB2;
+    --tps-blue: #005293;
+    --tps-green: #008566;
+    --tps-yellow: #F7E554;
+    --tps-peach: #FFBAA3;
+    --tps-pink-light: #E7AEC6;
+    --tps-blue-light: #8FCAE7;
+    --tps-bg: #0d0d0d;
+    --tps-card: #1a1a1a;
+    --tps-card-hover: #222;
+    --tps-text: #f0f0f0;
+    --tps-text-muted: #999;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    font-family: 'Barlow', 'Futura', sans-serif;
+    background: var(--tps-bg);
+    color: var(--tps-text);
+    margin: 0;
+}
+
+/* ── Navbar ─────────────────────────────────────────── */
+.tps-navbar {
+    background: var(--tps-black);
+    border-bottom: 3px solid var(--tps-red);
+    padding: 0.5rem 0;
+}
+.tps-navbar .navbar-brand img { height: 36px; }
+.tps-navbar .nav-link {
+    color: var(--tps-white) !important;
+    font-weight: 500;
+    letter-spacing: 0.03em;
+    transition: color 0.2s;
+}
+.tps-navbar .nav-link:hover { color: var(--tps-red) !important; }
+
+/* ── Footer ─────────────────────────────────────────── */
+.tps-footer {
+    background: var(--tps-black);
+    border-top: 2px solid var(--tps-red);
+}
+
+/* ── Hero Section ───────────────────────────────────── */
+.tps-hero {
+    background: linear-gradient(135deg, #0d0d0d 0%, #1a0008 50%, #0d0d0d 100%);
+    min-height: 80vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+}
+.tps-hero::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -20%;
+    width: 60%;
+    height: 200%;
+    background: radial-gradient(ellipse, rgba(224,0,52,0.08) 0%, transparent 70%);
+    pointer-events: none;
+}
+.tps-hero h1 {
+    font-weight: 700;
+    font-size: 3rem;
+    letter-spacing: 0.04em;
+    line-height: 1.1;
+}
+.tps-hero h1 span { color: var(--tps-red); }
+.tps-hero p.lead {
+    font-weight: 300;
+    font-size: 1.25rem;
+    color: var(--tps-text-muted);
+}
+
+/* ── Chat Widget ────────────────────────────────────── */
+.chat-container {
+    background: var(--tps-card);
+    border: 1px solid #333;
+    border-radius: 16px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    height: 520px;
+    box-shadow: 0 8px 32px rgba(224,0,52,0.1);
+}
+.chat-header {
+    background: var(--tps-black);
+    border-bottom: 2px solid var(--tps-red);
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+.chat-header .avatar {
+    width: 36px;
+    height: 36px;
+    background: var(--tps-red);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 14px;
+}
+.chat-header .name { font-weight: 600; letter-spacing: 0.02em; }
+.chat-header .status { font-size: 0.75rem; color: #4ade80; }
+
+.chat-messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+.chat-messages::-webkit-scrollbar { width: 4px; }
+.chat-messages::-webkit-scrollbar-thumb { background: #444; border-radius: 4px; }
+
+.msg {
+    max-width: 85%;
+    padding: 12px 16px;
+    border-radius: 16px;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    animation: msgIn 0.3s ease;
+}
+@keyframes msgIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+.msg.assistant {
+    background: #252525;
+    border: 1px solid #333;
+    border-bottom-left-radius: 4px;
+    align-self: flex-start;
+}
+.msg.user {
+    background: var(--tps-red);
+    color: white;
+    border-bottom-right-radius: 4px;
+    align-self: flex-end;
+}
+.msg a { color: var(--tps-pink-light); text-decoration: underline; }
+.msg.user a { color: white; }
+.msg ul, .msg ol { padding-left: 1.2em; margin: 0.5em 0; }
+.msg p { margin: 0.3em 0; }
+.msg strong { color: var(--tps-red); }
+.msg.user strong { color: white; }
+
+.typing-indicator {
+    display: flex;
+    gap: 4px;
+    padding: 12px 16px;
+    align-self: flex-start;
+}
+.typing-indicator span {
+    width: 8px;
+    height: 8px;
+    background: var(--tps-red);
+    border-radius: 50%;
+    animation: bounce 1.4s infinite ease-in-out both;
+}
+.typing-indicator span:nth-child(1) { animation-delay: 0s; }
+.typing-indicator span:nth-child(2) { animation-delay: 0.2s; }
+.typing-indicator span:nth-child(3) { animation-delay: 0.4s; }
+@keyframes bounce {
+    0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; }
+    40% { transform: scale(1); opacity: 1; }
+}
+
+.chat-input-area {
+    padding: 16px 20px;
+    border-top: 1px solid #333;
+    display: flex;
+    gap: 10px;
+}
+.chat-input-area input {
+    flex: 1;
+    background: #111;
+    border: 1px solid #444;
+    color: white;
+    border-radius: 24px;
+    padding: 10px 20px;
+    font-size: 0.95rem;
+    outline: none;
+    transition: border-color 0.2s;
+}
+.chat-input-area input:focus { border-color: var(--tps-red); }
+.chat-input-area input::placeholder { color: #666; }
+.chat-input-area button {
+    background: var(--tps-red);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+.chat-input-area button:hover { background: #ff1a4d; }
+.chat-input-area button:disabled { opacity: 0.4; cursor: not-allowed; }
+
+/* ── Quick Prompt Chips ─────────────────────────────── */
+.quick-prompts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+.quick-prompt {
+    background: transparent;
+    border: 1px solid #444;
+    color: var(--tps-text-muted);
+    border-radius: 20px;
+    padding: 6px 14px;
+    font-size: 0.82rem;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+.quick-prompt:hover {
+    border-color: var(--tps-red);
+    color: var(--tps-red);
+    background: rgba(224,0,52,0.08);
+}
+
+/* ── Dashboard Cards ────────────────────────────────── */
+.tps-card {
+    background: var(--tps-card);
+    border: 1px solid #333;
+    border-radius: 12px;
+    padding: 24px;
+    transition: all 0.2s;
+    text-decoration: none;
+    color: var(--tps-text);
+    display: block;
+}
+.tps-card:hover {
+    background: var(--tps-card-hover);
+    border-color: var(--tps-red);
+    transform: translateY(-2px);
+    color: var(--tps-text);
+}
+.tps-card .card-icon {
+    width: 48px;
+    height: 48px;
+    background: rgba(224,0,52,0.1);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    color: var(--tps-red);
+    margin-bottom: 16px;
+}
+.tps-card h3 {
+    font-weight: 600;
+    font-size: 1.1rem;
+    margin-bottom: 8px;
+}
+.tps-card p {
+    color: var(--tps-text-muted);
+    font-size: 0.9rem;
+    margin: 0;
+}
+
+/* ── Buttons ────────────────────────────────────────── */
+.btn-tps {
+    background: var(--tps-red);
+    color: white;
+    border: none;
+    border-radius: 24px;
+    padding: 10px 28px;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    transition: all 0.2s;
+}
+.btn-tps:hover { background: #ff1a4d; color: white; transform: translateY(-1px); }
+
+.btn-tps-outline {
+    background: transparent;
+    color: var(--tps-red);
+    border: 1px solid var(--tps-red);
+    border-radius: 24px;
+    padding: 10px 28px;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    transition: all 0.2s;
+}
+.btn-tps-outline:hover { background: var(--tps-red); color: white; }
+
+/* ── Responsive ─────────────────────────────────────── */
+@media (max-width: 768px) {
+    .tps-hero h1 { font-size: 2rem; }
+    .chat-container { height: 450px; }
+}

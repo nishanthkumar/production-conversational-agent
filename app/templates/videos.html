@@ -1,0 +1,1861 @@
+{% extends "base.html" %}
+{% block title %}AI Studio — The Perfume Shop{% endblock %}
+
+{% block head %}
+<style>
+    /* ═══════════════════════════════════════════════════════
+       TPS AI STUDIO — Premium Dark Creative Suite
+       ═══════════════════════════════════════════════════════ */
+    :root {
+        --st-bg: #0a0a0a;
+        --st-surface: #111111;
+        --st-card: #161616;
+        --st-card-hover: #1c1c1c;
+        --st-border: #222222;
+        --st-border-light: #2a2a2a;
+        --st-text: #f0f0f0;
+        --st-text-muted: #888;
+        --st-text-dim: #555;
+        --st-red: #E00034;
+        --st-red-glow: rgba(224,0,52,0.15);
+        --st-green: #10b981;
+        --st-blue: #3b82f6;
+        --st-radius: 14px;
+    }
+
+    .st-wrapper {
+        display: flex;
+        height: calc(100vh - 62px);
+        overflow: hidden;
+        background: var(--st-bg);
+    }
+    .st-wrapper ~ .tps-footer { display: none; }
+
+    /* ── Sidebar ─────────────────────────────────── */
+    .st-sidebar {
+        width: 280px;
+        min-width: 280px;
+        background: linear-gradient(180deg, #111 0%, #0d0d0d 100%);
+        border-right: 1px solid var(--st-border);
+        display: flex;
+        flex-direction: column;
+        overflow-y: auto;
+    }
+    .st-sidebar::-webkit-scrollbar { width: 3px; }
+    .st-sidebar::-webkit-scrollbar-thumb { background: #333; border-radius: 3px; }
+
+    .st-sidebar-header {
+        padding: 28px 24px 20px;
+        border-bottom: 1px solid var(--st-border);
+    }
+    .st-sidebar-header h3 {
+        font-size: 1.1rem; font-weight: 700; margin: 0 0 4px;
+        display: flex; align-items: center; gap: 10px;
+    }
+    .st-sidebar-header h3 i { font-size: 1.3rem; color: var(--st-red); }
+    .st-sidebar-header p { font-size: 0.75rem; color: var(--st-text-muted); margin: 0; }
+
+    .st-nav { padding: 16px 12px; flex: 1; }
+    .st-nav-item {
+        display: flex; align-items: center; gap: 12px;
+        padding: 12px 16px; border-radius: 10px; cursor: pointer;
+        transition: all 0.2s; color: #aaa; font-size: 0.88rem;
+        font-weight: 500; border: 1px solid transparent;
+        margin-bottom: 4px; background: transparent;
+        width: 100%; text-align: left;
+    }
+    .st-nav-item:hover { background: var(--st-card); color: var(--st-text); border-color: var(--st-border); }
+    .st-nav-item.active { background: rgba(224,0,52,0.1); color: white; border-color: rgba(224,0,52,0.3); }
+    .st-nav-item i { font-size: 1.1rem; width: 20px; text-align: center; }
+    .st-nav-item.active i { color: var(--st-red); }
+
+    .st-sidebar-section {
+        padding: 16px 24px;
+        border-top: 1px solid var(--st-border);
+    }
+    .st-sidebar-section h4 {
+        font-size: 0.68rem; text-transform: uppercase;
+        letter-spacing: 0.1em; color: #555; margin: 0 0 10px;
+    }
+    .st-social-status {
+        display: flex; align-items: center; gap: 10px;
+        padding: 8px 0; font-size: 0.8rem; color: #aaa;
+    }
+    .st-social-status i { font-size: 1rem; width: 20px; text-align: center; }
+    .st-social-dot {
+        width: 7px; height: 7px; border-radius: 50%;
+        margin-left: auto;
+    }
+    .st-social-dot.connected { background: var(--st-green); box-shadow: 0 0 6px rgba(16,185,129,0.5); }
+    .st-social-dot.disconnected { background: #555; }
+
+    /* ── Main ─────────────────────────────────────── */
+    .st-main {
+        flex: 1; display: flex; flex-direction: column;
+        overflow: hidden; min-width: 0; position: relative;
+    }
+    .st-panel { display: none; flex: 1; flex-direction: column; overflow: hidden; }
+    .st-panel.active { display: flex; }
+
+    /* ── Chat Panel ───────────────────────────────── */
+    .st-chat-messages {
+        flex: 1; overflow-y: auto; padding: 28px 40px;
+        display: flex; flex-direction: column; gap: 16px;
+        scroll-behavior: smooth;
+    }
+    .st-chat-messages::-webkit-scrollbar { width: 4px; }
+    .st-chat-messages::-webkit-scrollbar-thumb { background: #333; border-radius: 4px; }
+
+    .st-welcome {
+        flex: 1; display: flex; align-items: center; justify-content: center;
+        padding: 40px; animation: stFadeUp 0.6s ease;
+    }
+    @keyframes stFadeUp {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    .st-welcome-inner { text-align: center; max-width: 640px; }
+    .st-welcome-icon {
+        width: 80px; height: 80px;
+        background: linear-gradient(135deg, var(--st-red) 0%, #a80028 100%);
+        border-radius: 50%; display: flex; align-items: center;
+        justify-content: center; margin: 0 auto 24px;
+        position: relative; box-shadow: 0 0 50px var(--st-red-glow);
+    }
+    .st-welcome-icon i { font-size: 32px; color: white; }
+    .st-welcome-icon::after {
+        content: ''; position: absolute; inset: -6px;
+        border-radius: 50%; border: 2px solid rgba(224,0,52,0.3);
+        animation: stRing 3s ease-in-out infinite;
+    }
+    @keyframes stRing {
+        0%, 100% { opacity: 0.3; transform: scale(1); }
+        50% { opacity: 0.7; transform: scale(1.06); }
+    }
+    .st-welcome-inner h2 { font-size: 1.8rem; font-weight: 700; margin: 0 0 8px; }
+    .st-welcome-inner h2 span { color: var(--st-red); }
+    .st-welcome-inner p { color: var(--st-text-muted); font-size: 0.95rem; margin: 0 0 32px; line-height: 1.6; }
+
+    .st-prompts {
+        display: grid; grid-template-columns: 1fr 1fr; gap: 12px; text-align: left;
+    }
+    .st-prompt-card {
+        background: var(--st-card); border: 1px solid var(--st-border);
+        border-radius: var(--st-radius); padding: 18px 16px;
+        cursor: pointer; transition: all 0.25s;
+        display: flex; align-items: flex-start; gap: 14px; color: #ddd;
+    }
+    .st-prompt-card:hover {
+        border-color: var(--st-red); background: var(--st-card-hover);
+        transform: translateY(-3px); box-shadow: 0 8px 24px var(--st-red-glow);
+    }
+    .st-prompt-card i { font-size: 1.3rem; color: var(--st-red); margin-top: 2px; flex-shrink: 0; }
+    .st-prompt-card strong { display: block; font-size: 0.9rem; color: white; margin-bottom: 2px; }
+    .st-prompt-card span { font-size: 0.78rem; color: #777; }
+
+    /* Chat messages */
+    .st-msg {
+        max-width: 72%; padding: 16px 20px; border-radius: 20px;
+        font-size: 0.95rem; line-height: 1.65;
+        animation: stMsgSlide 0.35s ease;
+    }
+    @keyframes stMsgSlide {
+        from { opacity: 0; transform: translateY(12px) scale(0.98); }
+        to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .st-msg.assistant {
+        background: var(--st-card); border: 1px solid var(--st-border);
+        border-bottom-left-radius: 6px; align-self: flex-start; color: var(--st-text);
+    }
+    .st-msg.user {
+        background: linear-gradient(135deg, var(--st-red), #c40030);
+        color: white; border-bottom-right-radius: 6px; align-self: flex-end;
+        box-shadow: 0 4px 16px var(--st-red-glow);
+    }
+    .st-msg h1,.st-msg h2,.st-msg h3 { font-size: 1rem; font-weight: 700; margin: 0.8em 0 0.3em; color: white; }
+    .st-msg h1:first-child,.st-msg h2:first-child,.st-msg h3:first-child { margin-top: 0; }
+    .st-msg a { color: #ff6b8a; text-decoration: none; font-weight: 600; }
+    .st-msg.user a { color: white; text-decoration: underline; }
+    .st-msg strong { color: #ff6b8a; }
+    .st-msg.user strong { color: white; }
+    .st-msg ul,.st-msg ol { padding-left: 1.3em; margin: 0.5em 0; }
+    .st-msg li { margin-bottom: 0.3em; }
+    .st-msg p { margin: 0.4em 0; }
+    .st-msg hr { border: none; border-top: 1px solid var(--st-border); margin: 12px 0; }
+
+    /* Video embed in chat */
+    .st-video-embed {
+        margin: 12px 0; border-radius: 12px; overflow: hidden;
+        border: 1px solid var(--st-border); background: #000;
+    }
+    .st-video-embed video { width: 100%; display: block; max-height: 400px; }
+    .st-video-actions {
+        display: flex; gap: 8px; padding: 10px 14px; background: var(--st-card);
+        border-top: 1px solid var(--st-border);
+    }
+
+    .st-typing {
+        display: flex; gap: 5px; padding: 16px 20px;
+        align-self: flex-start; background: var(--st-card);
+        border: 1px solid var(--st-border); border-radius: 20px;
+        border-bottom-left-radius: 6px;
+    }
+    .st-typing span {
+        width: 8px; height: 8px; background: var(--st-red);
+        border-radius: 50%; animation: stBounce 1.4s infinite ease-in-out both;
+    }
+    .st-typing span:nth-child(1) { animation-delay: 0s; }
+    .st-typing span:nth-child(2) { animation-delay: 0.16s; }
+    .st-typing span:nth-child(3) { animation-delay: 0.32s; }
+    @keyframes stBounce {
+        0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; }
+        40% { transform: scale(1); opacity: 1; }
+    }
+
+    /* Chat input */
+    .st-input-wrap {
+        padding: 16px 40px 20px;
+        background: linear-gradient(180deg, transparent, #0a0a0a 30%);
+    }
+    .st-input-area {
+        display: flex; gap: 10px; background: #141414;
+        border: 1px solid var(--st-border-light); border-radius: 28px;
+        padding: 6px 6px 6px 20px; align-items: center;
+        transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .st-input-area:focus-within {
+        border-color: var(--st-red); box-shadow: 0 0 20px rgba(224,0,52,0.1);
+    }
+    .st-input-area input {
+        flex: 1; background: transparent; border: none; color: white;
+        font-size: 0.95rem; outline: none; padding: 8px 0; font-family: inherit;
+    }
+    .st-input-area input::placeholder { color: #555; }
+    .st-input-area .st-upload-btn {
+        background: none; border: none; color: #666; font-size: 1.1rem;
+        cursor: pointer; padding: 8px; transition: color 0.2s;
+    }
+    .st-input-area .st-upload-btn:hover { color: var(--st-red); }
+    .st-input-area .st-send-btn {
+        background: var(--st-red); color: white; border: none;
+        border-radius: 50%; width: 40px; height: 40px;
+        display: flex; align-items: center; justify-content: center;
+        cursor: pointer; transition: all 0.2s; flex-shrink: 0;
+    }
+    .st-input-area .st-send-btn:hover { background: #ff1a4d; transform: scale(1.05); }
+    .st-input-area .st-send-btn:disabled { opacity: 0.3; cursor: not-allowed; transform: none; }
+    .st-input-hint {
+        text-align: center; font-size: 0.7rem; color: #444;
+        margin-top: 8px; letter-spacing: 0.02em;
+    }
+    .st-image-preview {
+        display: flex; gap: 8px; padding: 8px 20px 0; flex-wrap: wrap;
+    }
+    .st-image-preview .thumb {
+        position: relative; width: 56px; height: 56px; border-radius: 8px;
+        overflow: hidden; border: 1px solid var(--st-border);
+    }
+    .st-image-preview .thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .st-image-preview .thumb .remove {
+        position: absolute; top: 2px; right: 2px; width: 18px; height: 18px;
+        background: rgba(0,0,0,0.7); border: none; border-radius: 50%;
+        color: white; font-size: 10px; cursor: pointer;
+        display: flex; align-items: center; justify-content: center;
+    }
+
+    /* ── Image Gen Panel ──────────────────────────── */
+    .st-gen-content {
+        flex: 1; overflow-y: auto; padding: 32px 40px;
+    }
+    .st-gen-content::-webkit-scrollbar { width: 4px; }
+    .st-gen-content::-webkit-scrollbar-thumb { background: #333; border-radius: 4px; }
+
+    .st-panel-header {
+        display: flex; align-items: center; gap: 14px; margin-bottom: 28px;
+    }
+    .st-panel-header .icon {
+        width: 44px; height: 44px; background: rgba(224,0,52,0.1);
+        border-radius: 12px; display: flex; align-items: center;
+        justify-content: center; font-size: 1.2rem; color: var(--st-red);
+    }
+    .st-panel-header h3 { font-size: 1.25rem; font-weight: 700; margin: 0; }
+    .st-panel-header p { font-size: 0.8rem; color: var(--st-text-muted); margin: 2px 0 0; }
+
+    .st-card {
+        background: var(--st-card); border: 1px solid var(--st-border);
+        border-radius: var(--st-radius); padding: 24px; margin-bottom: 20px;
+    }
+    .st-form-group { margin-bottom: 18px; }
+    .st-form-group label {
+        display: block; font-size: 0.7rem; font-weight: 600;
+        color: var(--st-text-muted); margin-bottom: 6px;
+        text-transform: uppercase; letter-spacing: 0.08em;
+    }
+    .st-form-group input, .st-form-group select, .st-form-group textarea {
+        width: 100%; padding: 10px 14px; background: #0d0d0d;
+        border: 1px solid var(--st-border); border-radius: 10px;
+        font-size: 0.88rem; font-family: inherit; color: var(--st-text);
+        transition: all 0.2s;
+    }
+    .st-form-group input:focus, .st-form-group select:focus, .st-form-group textarea:focus {
+        outline: none; border-color: var(--st-red);
+        box-shadow: 0 0 0 3px rgba(224,0,52,0.12);
+    }
+    .st-form-group input::placeholder, .st-form-group textarea::placeholder { color: var(--st-text-dim); }
+    .st-form-group select option { background: #111; }
+    .st-form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+    .st-btn {
+        padding: 10px 22px; border: none; border-radius: 10px;
+        font-size: 0.85rem; font-weight: 600; cursor: pointer;
+        transition: all 0.2s; display: inline-flex;
+        align-items: center; gap: 7px; font-family: inherit;
+    }
+    .st-btn-primary { background: var(--st-red); color: white; }
+    .st-btn-primary:hover { background: #ff1a4d; transform: translateY(-1px); box-shadow: 0 4px 16px var(--st-red-glow); }
+    .st-btn-secondary { background: var(--st-card); color: var(--st-text); border: 1px solid var(--st-border); }
+    .st-btn-secondary:hover { background: var(--st-card-hover); border-color: var(--st-border-light); }
+    .st-btn-sm { padding: 6px 14px; font-size: 0.78rem; }
+    .st-btn-icon { padding: 8px; border-radius: 8px; }
+
+    .st-spinner {
+        display: inline-block; width: 18px; height: 18px;
+        border: 2px solid var(--st-border);
+        border-top-color: var(--st-red); border-radius: 50%;
+        animation: stSpin 0.6s linear infinite;
+    }
+    @keyframes stSpin { to { transform: rotate(360deg); } }
+
+    /* Image result */
+    .st-image-result {
+        border-radius: 12px; overflow: hidden;
+        border: 1px solid var(--st-border); margin-top: 20px;
+    }
+    .st-image-result img {
+        width: 100%; display: block; max-height: 500px; object-fit: contain;
+        background: #000;
+    }
+    .st-image-result .actions {
+        display: flex; gap: 8px; padding: 12px 16px; background: var(--st-card);
+        border-top: 1px solid var(--st-border); flex-wrap: wrap;
+    }
+
+    /* Drop zone */
+    .st-dropzone {
+        border: 2px dashed var(--st-border); border-radius: 12px;
+        padding: 32px; text-align: center; cursor: pointer;
+        transition: all 0.2s; color: var(--st-text-dim);
+    }
+    .st-dropzone:hover, .st-dropzone.dragover {
+        border-color: var(--st-red); background: rgba(224,0,52,0.04);
+        color: var(--st-text-muted);
+    }
+    .st-dropzone i { font-size: 2rem; display: block; margin-bottom: 8px; }
+    .st-dropzone-preview {
+        display: flex; gap: 10px; margin-top: 12px; justify-content: center; flex-wrap: wrap;
+    }
+    .st-dropzone-preview img {
+        width: 80px; height: 80px; object-fit: cover; border-radius: 8px;
+        border: 1px solid var(--st-border);
+    }
+
+    /* ── Gallery Panel ────────────────────────────── */
+    .st-gallery-grid {
+        display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+        gap: 16px;
+    }
+    .st-gallery-card {
+        background: var(--st-card); border: 1px solid var(--st-border);
+        border-radius: 12px; overflow: hidden; transition: all 0.2s;
+    }
+    .st-gallery-card:hover { border-color: var(--st-border-light); transform: translateY(-2px); }
+    .st-gallery-card .preview {
+        width: 100%; height: 180px; object-fit: cover; display: block; background: #000;
+    }
+    .st-gallery-card .preview-video { width: 100%; height: 180px; object-fit: cover; display: block; background: #000; }
+    .st-gallery-card .info { padding: 12px 14px; }
+    .st-gallery-card .info .title {
+        font-size: 0.82rem; font-weight: 600; color: var(--st-text);
+        overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+    .st-gallery-card .info .meta { font-size: 0.72rem; color: var(--st-text-muted); margin-top: 4px; }
+    .st-gallery-card .card-actions {
+        display: flex; gap: 6px; padding: 8px 14px 12px;
+    }
+    .st-badge {
+        display: inline-block; padding: 3px 8px; border-radius: 6px;
+        font-size: 0.65rem; font-weight: 700; text-transform: uppercase;
+    }
+    .st-badge-image { background: rgba(59,130,246,0.15); color: #60a5fa; }
+    .st-badge-video { background: rgba(224,0,52,0.15); color: #ff6b8a; }
+
+    .st-empty {
+        text-align: center; padding: 60px 20px; color: var(--st-text-dim);
+    }
+    .st-empty i { font-size: 2.5rem; display: block; margin-bottom: 12px; }
+
+    /* ── Share Modal ──────────────────────────────── */
+    .st-modal-overlay {
+        display: none; position: fixed; inset: 0;
+        background: rgba(0,0,0,0.7); backdrop-filter: blur(4px);
+        z-index: 9000; align-items: center; justify-content: center;
+    }
+    .st-modal-overlay.open { display: flex; }
+    .st-modal {
+        background: var(--st-surface); border: 1px solid var(--st-border);
+        border-radius: 16px; padding: 28px; width: 90%; max-width: 480px;
+        box-shadow: 0 16px 64px rgba(0,0,0,0.5);
+        animation: stModalIn 0.25s ease;
+    }
+    @keyframes stModalIn {
+        from { opacity: 0; transform: scale(0.95) translateY(10px); }
+        to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .st-modal h4 { font-size: 1.1rem; font-weight: 700; margin-bottom: 20px; color: var(--st-text); }
+    .st-share-grid {
+        display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+    }
+    .st-share-btn {
+        display: flex; align-items: center; gap: 12px;
+        padding: 14px 16px; background: #0d0d0d;
+        border: 1px solid var(--st-border); border-radius: 12px;
+        cursor: pointer; transition: all 0.2s; color: var(--st-text);
+        font-size: 0.88rem; font-weight: 500;
+    }
+    .st-share-btn:hover { border-color: var(--st-red); background: var(--st-card); }
+    .st-share-btn i { font-size: 1.3rem; }
+    .st-share-btn.instagram i { color: #E1306C; }
+    .st-share-btn.facebook i { color: #1877F2; }
+    .st-share-btn.youtube i { color: #FF0000; }
+    .st-share-btn.linkedin i { color: #0A66C2; }
+    .st-share-btn.download i { color: var(--st-green); }
+    .st-share-btn.copy i { color: #fbbf24; }
+
+    /* ── Session History ──────────────────────────── */
+    .st-sessions-section { padding: 12px; border-top: 1px solid var(--st-border); }
+    .st-sessions-section h4 {
+        font-size: 0.68rem; text-transform: uppercase;
+        letter-spacing: 0.1em; color: #555; margin: 0 0 8px;
+        padding: 0 8px; display: flex; align-items: center; justify-content: space-between;
+    }
+    .st-session-item {
+        display: flex; align-items: center; gap: 10px;
+        padding: 10px 12px; border-radius: 8px; cursor: pointer;
+        transition: all 0.2s; color: #aaa; font-size: 0.8rem;
+        border: 1px solid transparent; margin-bottom: 3px;
+    }
+    .st-session-item:hover { background: var(--st-card); border-color: var(--st-border); }
+    .st-session-item.active { background: rgba(224,0,52,0.08); border-color: rgba(224,0,52,0.25); color: white; }
+    .st-session-item .sess-icon { font-size: 0.9rem; flex-shrink: 0; }
+    .st-session-item .sess-info { flex: 1; min-width: 0; }
+    .st-session-item .sess-title {
+        font-size: 0.78rem; font-weight: 500; color: #ccc;
+        overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+    .st-session-item.active .sess-title { color: white; }
+    .st-session-item .sess-meta { font-size: 0.65rem; color: #555; margin-top: 1px; }
+    .st-session-dot {
+        width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0;
+    }
+    .st-session-dot.generating { background: #fbbf24; box-shadow: 0 0 6px rgba(251,191,36,0.5); animation: stPulse 1.5s infinite; }
+    .st-session-dot.complete { background: var(--st-green); box-shadow: 0 0 6px rgba(16,185,129,0.4); }
+    .st-session-dot.active-dot { background: var(--st-blue); box-shadow: 0 0 6px rgba(59,130,246,0.4); }
+    @keyframes stPulse { 0%,100% { opacity: 1; } 50% { opacity: 0.4; } }
+    .st-new-chat-btn {
+        width: 100%; display: flex; align-items: center; justify-content: center;
+        gap: 6px; padding: 8px; margin-bottom: 8px;
+        background: transparent; border: 1px dashed var(--st-border);
+        border-radius: 8px; color: #888; font-size: 0.78rem;
+        cursor: pointer; transition: all 0.2s;
+    }
+    .st-new-chat-btn:hover { border-color: var(--st-red); color: var(--st-red); background: rgba(224,0,52,0.05); }
+
+    /* ── Generation Progress ─────────────────────── */
+    .st-progress-bar {
+        margin: 12px 0; background: var(--st-card); border: 1px solid var(--st-border);
+        border-radius: 12px; padding: 16px 20px; animation: stMsgSlide 0.35s ease;
+    }
+    .st-progress-header {
+        display: flex; align-items: center; gap: 10px; margin-bottom: 12px;
+    }
+    .st-progress-header .label { font-size: 0.82rem; color: var(--st-text); font-weight: 600; }
+    .st-progress-header .pct { font-size: 0.75rem; color: var(--st-red); font-weight: 700; margin-left: auto; }
+    .st-progress-track {
+        width: 100%; height: 6px; background: #1a1a1a; border-radius: 3px; overflow: hidden;
+    }
+    .st-progress-fill {
+        height: 100%; background: linear-gradient(90deg, var(--st-red), #ff6b8a);
+        border-radius: 3px; transition: width 0.5s ease; width: 0%;
+    }
+    .st-scene-list { margin-top: 12px; }
+    .st-scene-item {
+        display: flex; align-items: center; gap: 8px;
+        padding: 6px 0; font-size: 0.75rem; color: #888;
+    }
+    .st-scene-item .scene-status {
+        width: 18px; height: 18px; border-radius: 50%; display: flex;
+        align-items: center; justify-content: center; font-size: 0.6rem;
+        flex-shrink: 0;
+    }
+    .st-scene-item .scene-status.pending { background: #1a1a1a; color: #555; }
+    .st-scene-item .scene-status.rendering { background: rgba(251,191,36,0.15); color: #fbbf24; }
+    .st-scene-item .scene-status.done { background: rgba(16,185,129,0.15); color: var(--st-green); }
+    .st-scene-item .scene-status.error { background: rgba(239,68,68,0.15); color: #ef4444; }
+
+    /* ── Notification Banner ─────────────────────── */
+    .st-notification {
+        position: fixed; top: 70px; right: 20px; z-index: 9999;
+        background: var(--st-card); border: 1px solid var(--st-green);
+        border-radius: 12px; padding: 14px 20px;
+        box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+        display: flex; align-items: center; gap: 12px;
+        animation: stNotifIn 0.4s ease; cursor: pointer;
+        max-width: 380px;
+    }
+    @keyframes stNotifIn {
+        from { opacity: 0; transform: translateX(100px); }
+        to { opacity: 1; transform: translateX(0); }
+    }
+    .st-notification i { font-size: 1.3rem; color: var(--st-green); }
+    .st-notification .notif-text { font-size: 0.82rem; color: var(--st-text); }
+    .st-notification .notif-dismiss {
+        margin-left: auto; background: none; border: none;
+        color: #555; cursor: pointer; font-size: 1rem;
+    }
+
+    /* ── Mobile ───────────────────────────────────── */
+    .st-mobile-toggle {
+        position: absolute; top: 16px; left: 16px; z-index: 20;
+        background: var(--st-card); border: 1px solid var(--st-border);
+        color: white; border-radius: 10px; width: 40px; height: 40px;
+        display: none; align-items: center; justify-content: center; cursor: pointer;
+    }
+    @media (max-width: 991px) {
+        .st-mobile-toggle { display: flex; }
+        .st-sidebar {
+            position: fixed; top: 62px; left: 0; bottom: 0; z-index: 100;
+            transform: translateX(-100%); box-shadow: 4px 0 24px rgba(0,0,0,0.5);
+            transition: transform 0.3s ease;
+        }
+        .st-sidebar.open { transform: translateX(0); }
+        .st-chat-messages { padding: 20px; }
+        .st-input-wrap { padding: 12px 16px 16px; }
+        .st-gen-content { padding: 20px 16px; }
+        .st-prompts { grid-template-columns: 1fr; }
+        .st-msg { max-width: 90%; }
+        .st-form-row { grid-template-columns: 1fr; }
+        .st-gallery-grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
+    }
+    @media (min-width: 1400px) {
+        .st-msg { max-width: 60%; }
+        .st-chat-messages { padding: 32px 80px; }
+        .st-input-wrap { padding: 16px 80px 24px; }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="st-wrapper">
+    <!-- Sidebar -->
+    <aside class="st-sidebar" id="stSidebar">
+        <div class="st-sidebar-header">
+            <h3><i class="bi bi-stars"></i> AI Studio</h3>
+            <p>Create videos, images & share</p>
+        </div>
+        <div class="st-nav">
+            <button class="st-nav-item active" data-tab="chat"><i class="bi bi-chat-dots"></i> Video Chat</button>
+            <button class="st-nav-item" data-tab="image"><i class="bi bi-image"></i> Image Generator</button>
+            <button class="st-nav-item" data-tab="gallery"><i class="bi bi-grid-3x3-gap"></i> Gallery</button>
+        </div>
+        <div class="st-sessions-section" id="sessionsSection">
+            <h4>
+                Recent Sessions
+                <button class="st-new-chat-btn" onclick="startNewSession()" style="width:auto;padding:2px 8px;margin:0;border:none;font-size:0.65rem;">
+                    <i class="bi bi-plus"></i> New
+                </button>
+            </h4>
+            <div id="sessionList">
+                <div style="padding:8px 12px;font-size:0.72rem;color:#444;">No sessions yet</div>
+            </div>
+        </div>
+        <div class="st-sidebar-section">
+            <h4>Social Accounts</h4>
+            <div id="socialStatusList">
+                <div class="st-social-status"><i class="bi bi-instagram"></i> Instagram <span class="st-social-dot disconnected"></span></div>
+                <div class="st-social-status"><i class="bi bi-facebook"></i> Facebook <span class="st-social-dot disconnected"></span></div>
+                <div class="st-social-status"><i class="bi bi-youtube"></i> YouTube <span class="st-social-dot disconnected"></span></div>
+                <div class="st-social-status"><i class="bi bi-linkedin"></i> LinkedIn <span class="st-social-dot disconnected"></span></div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main -->
+    <main class="st-main">
+        <button class="st-mobile-toggle d-lg-none" onclick="document.getElementById('stSidebar').classList.toggle('open')">
+            <i class="bi bi-layout-sidebar"></i>
+        </button>
+
+        <!-- CHAT PANEL -->
+        <div class="st-panel active" id="panel-chat">
+            <div class="st-chat-messages" id="chatMessages">
+                <!-- Welcome -->
+                <div class="st-welcome" id="chatWelcome">
+                    <div class="st-welcome-inner">
+                        <div class="st-welcome-icon"><i class="bi bi-camera-reels"></i></div>
+                        <h2>Create <span>Videos</span> with AI</h2>
+                        <p>Describe your vision and our AI will create stunning promotional videos<br>for The Perfume Shop — product showcases, social clips, and more.</p>
+                        <div class="st-prompts">
+                            <div class="st-prompt-card" onclick="sendQuick(this)" data-msg="Create a 30-second promotional video for our new summer fragrance collection featuring bright, fresh visuals">
+                                <i class="bi bi-sun"></i>
+                                <div><strong>Summer Collection</strong><span>Fresh fragrance promo video</span></div>
+                            </div>
+                            <div class="st-prompt-card" onclick="sendQuick(this)" data-msg="Make a luxury brand video showcasing our premium perfume line with elegant dark backgrounds and golden accents">
+                                <i class="bi bi-gem"></i>
+                                <div><strong>Luxury Showcase</strong><span>Premium brand video</span></div>
+                            </div>
+                            <div class="st-prompt-card" onclick="sendQuick(this)" data-msg="Create an Instagram Reel showing top 5 bestselling perfumes at The Perfume Shop with quick transitions and prices">
+                                <i class="bi bi-instagram"></i>
+                                <div><strong>Instagram Reel</strong><span>Top 5 bestsellers reel</span></div>
+                            </div>
+                            <div class="st-prompt-card" onclick="sendQuick(this)" data-msg="Generate a Valentine's Day gift guide video for couples featuring romantic fragrances for him and her">
+                                <i class="bi bi-heart"></i>
+                                <div><strong>Gift Guide</strong><span>Valentine's fragrance video</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div id="chatImagePreviews" class="st-image-preview" style="display:none;"></div>
+            <div class="st-input-wrap">
+                <div class="st-input-area">
+                    <label class="st-upload-btn" title="Attach images">
+                        <i class="bi bi-paperclip"></i>
+                        <input type="file" id="chatFileInput" multiple accept="image/*" style="display:none;" onchange="handleFileSelect(this)">
+                    </label>
+                    <input type="text" id="chatInput" placeholder="Describe the video you want to create..." autocomplete="off">
+                    <button class="st-send-btn" id="chatSendBtn" onclick="sendMessage()" title="Send">
+                        <i class="bi bi-arrow-up"></i>
+                    </button>
+                </div>
+                <div class="st-input-hint">Powered by CognitiveVideos AI — generates scripts, visuals, voiceover & video</div>
+            </div>
+        </div>
+
+        <!-- IMAGE GEN PANEL -->
+        <div class="st-panel" id="panel-image">
+            <div class="st-gen-content">
+                <div class="st-panel-header">
+                    <div class="icon"><i class="bi bi-image"></i></div>
+                    <div>
+                        <h3>Image Generator</h3>
+                        <p>Create AI-generated images for products, ads, and social media</p>
+                    </div>
+                </div>
+                <div class="st-card">
+                    <div class="st-form-group">
+                        <label>Image Prompt</label>
+                        <textarea id="imgPrompt" rows="3" placeholder="e.g. A luxury perfume bottle on a marble surface with soft golden lighting and rose petals"></textarea>
+                    </div>
+                    <div class="st-form-group">
+                        <label>Reference Image (optional)</label>
+                        <div class="st-dropzone" id="imgDropzone" onclick="document.getElementById('imgFileInput').click()">
+                            <i class="bi bi-cloud-arrow-up"></i>
+                            <div>Drop an image here or click to upload</div>
+                            <div style="font-size:0.72rem;margin-top:4px;">PNG, JPG up to 10MB</div>
+                            <div class="st-dropzone-preview" id="imgDropPreview"></div>
+                            <input type="file" id="imgFileInput" accept="image/*" style="display:none;" onchange="handleImgRef(this)">
+                        </div>
+                    </div>
+                    <div class="st-form-row">
+                        <div class="st-form-group">
+                            <label>Size</label>
+                            <select id="imgSize">
+                                <option value="1024">1024 x 1024</option>
+                                <option value="1280">1280 x 720 (Landscape)</option>
+                                <option value="720">720 x 1280 (Portrait)</option>
+                            </select>
+                        </div>
+                        <div class="st-form-group">
+                            <label>Style</label>
+                            <select id="imgFlow">
+                                <option value="nano_banana">Gemini Pro (Fast)</option>
+                                <option value="flux">Flux (High Quality)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button class="st-btn st-btn-primary" id="imgGenBtn" onclick="generateImage()">
+                        <i class="bi bi-magic"></i> Generate Image
+                    </button>
+                </div>
+                <div id="imgResult" style="display:none;"></div>
+            </div>
+        </div>
+
+        <!-- GALLERY PANEL -->
+        <div class="st-panel" id="panel-gallery">
+            <div class="st-gen-content">
+                <div class="st-panel-header">
+                    <div class="icon"><i class="bi bi-grid-3x3-gap"></i></div>
+                    <div>
+                        <h3>Gallery</h3>
+                        <p>Your generated videos and images</p>
+                    </div>
+                </div>
+                <div style="display:flex;gap:8px;margin-bottom:20px;">
+                    <button class="st-btn st-btn-sm st-btn-primary gallery-filter active" data-filter="all" onclick="filterGallery('all',this)">All</button>
+                    <button class="st-btn st-btn-sm st-btn-secondary gallery-filter" data-filter="video" onclick="filterGallery('video',this)">Videos</button>
+                    <button class="st-btn st-btn-sm st-btn-secondary gallery-filter" data-filter="image" onclick="filterGallery('image',this)">Images</button>
+                </div>
+                <div id="galleryGrid" class="st-gallery-grid">
+                    <div class="st-empty"><i class="bi bi-grid-3x3-gap"></i>No media yet. Create videos or images to see them here.</div>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+
+<!-- SHARE MODAL -->
+<div class="st-modal-overlay" id="shareModal">
+    <div class="st-modal">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+            <h4 style="margin:0;">Share to Social</h4>
+            <button class="st-btn st-btn-sm st-btn-secondary" onclick="closeShareModal()" style="border-radius:50%;width:32px;height:32px;padding:0;justify-content:center;">&times;</button>
+        </div>
+        <div id="sharePreview" style="margin-bottom:16px;text-align:center;"></div>
+        <div class="st-share-grid">
+            <button class="st-share-btn instagram" onclick="shareToSocial('instagram')"><i class="bi bi-instagram"></i> Instagram</button>
+            <button class="st-share-btn facebook" onclick="shareToSocial('facebook')"><i class="bi bi-facebook"></i> Facebook</button>
+            <button class="st-share-btn youtube" onclick="shareToSocial('youtube')"><i class="bi bi-youtube"></i> YouTube</button>
+            <button class="st-share-btn linkedin" onclick="shareToSocial('linkedin')"><i class="bi bi-linkedin"></i> LinkedIn</button>
+            <button class="st-share-btn download" onclick="downloadMedia()"><i class="bi bi-download"></i> Download</button>
+            <button class="st-share-btn copy" onclick="copyMediaUrl()"><i class="bi bi-clipboard"></i> Copy URL</button>
+        </div>
+        <input type="hidden" id="shareMediaUrl">
+        <input type="hidden" id="shareMediaType">
+    </div>
+</div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+var API = TPS_BASE.replace(/\/$/, '') + '/api/studio';
+var sessionId = null;
+var pendingImages = [];
+var galleryItems = [];
+var currentShareUrl = '';
+var currentShareType = '';
+var _currentStage = 'ideation';
+var _statusPollTimer = null;
+var _progressEl = null;
+
+// ══════════════════════════════════════════════════════
+//  SESSION PERSISTENCE (localStorage)
+// ══════════════════════════════════════════════════════
+
+var STORAGE_KEY = 'tps_studio_sessions';
+
+function getSavedSessions() {
+    try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); }
+    catch(e) { return []; }
+}
+
+function saveSessionToStorage(sid, data) {
+    var sessions = getSavedSessions();
+    var idx = sessions.findIndex(function(s){ return s.id === sid; });
+    var entry = {
+        id: sid,
+        title: data.title || 'Video Session',
+        stage: data.stage || _currentStage,
+        video_url: data.video_url || null,
+        updated: Date.now(),
+    };
+    if (idx >= 0) {
+        sessions[idx] = Object.assign(sessions[idx], entry);
+    } else {
+        sessions.unshift(entry);
+    }
+    // Keep max 20 sessions
+    if (sessions.length > 20) sessions = sessions.slice(0, 20);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(sessions));
+    renderSessionList();
+}
+
+function removeSessionFromStorage(sid) {
+    var sessions = getSavedSessions().filter(function(s){ return s.id !== sid; });
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(sessions));
+    renderSessionList();
+}
+
+function setActiveSessionId(sid) {
+    sessionId = sid;
+    localStorage.setItem('tps_studio_active_session', sid || '');
+}
+
+function getActiveSessionId() {
+    return localStorage.getItem('tps_studio_active_session') || null;
+}
+
+// ══════════════════════════════════════════════════════
+//  SESSION SIDEBAR
+// ══════════════════════════════════════════════════════
+
+function renderSessionList() {
+    var el = document.getElementById('sessionList');
+    var sessions = getSavedSessions();
+    if (!sessions.length) {
+        el.innerHTML = '<div style="padding:8px 12px;font-size:0.72rem;color:#444;">No sessions yet</div>';
+        return;
+    }
+    el.innerHTML = sessions.map(function(s) {
+        var isActive = s.id === sessionId;
+        var dotClass = 'pending';
+        if (s.video_url) dotClass = 'complete';
+        else if (s.stage === 'generating') dotClass = 'generating';
+        else if (isActive) dotClass = 'active-dot';
+
+        var stageLabel = s.stage || 'unknown';
+        if (s.video_url) stageLabel = 'Complete';
+        else if (s.stage === 'generating') stageLabel = 'Generating...';
+
+        var timeAgo = _timeAgo(s.updated);
+
+        return '<div class="st-session-item' + (isActive ? ' active' : '') + '" onclick="resumeSession(\'' + s.id + '\')" data-sid="' + s.id + '">' +
+            '<span class="st-session-dot ' + dotClass + '"></span>' +
+            '<div class="sess-info">' +
+            '<div class="sess-title">' + _escHtml(s.title) + '</div>' +
+            '<div class="sess-meta">' + stageLabel + ' &middot; ' + timeAgo + '</div>' +
+            '</div></div>';
+    }).join('');
+}
+
+function _timeAgo(ts) {
+    if (!ts) return '';
+    var diff = (Date.now() - ts) / 1000;
+    if (diff < 60) return 'just now';
+    if (diff < 3600) return Math.floor(diff / 60) + 'm ago';
+    if (diff < 86400) return Math.floor(diff / 3600) + 'h ago';
+    return Math.floor(diff / 86400) + 'd ago';
+}
+
+function startNewSession() {
+    sessionId = null;
+    localStorage.removeItem('tps_studio_active_session');
+    _currentStage = 'ideation';
+    _streamMsgEl = null;
+    _streamText = '';
+    stopStatusPolling();
+
+    // Reset chat
+    var chatMsgs = document.getElementById('chatMessages');
+    chatMsgs.innerHTML = '';
+    // Re-add welcome
+    var welcome = document.getElementById('chatWelcome');
+    if (!welcome) {
+        // Recreate welcome screen
+        chatMsgs.innerHTML = '<div class="st-welcome" id="chatWelcome"><div class="st-welcome-inner">' +
+            '<div class="st-welcome-icon"><i class="bi bi-camera-reels"></i></div>' +
+            '<h2>Create <span>Videos</span> with AI</h2>' +
+            '<p>Describe your vision and our AI will create stunning promotional videos<br>for The Perfume Shop.</p>' +
+            '<div class="st-prompts">' +
+            '<div class="st-prompt-card" onclick="sendQuick(this)" data-msg="Create a 30-second promotional video for our new summer fragrance collection featuring bright, fresh visuals"><i class="bi bi-sun"></i><div><strong>Summer Collection</strong><span>Fresh fragrance promo video</span></div></div>' +
+            '<div class="st-prompt-card" onclick="sendQuick(this)" data-msg="Make a luxury brand video showcasing our premium perfume line with elegant dark backgrounds and golden accents"><i class="bi bi-gem"></i><div><strong>Luxury Showcase</strong><span>Premium brand video</span></div></div>' +
+            '<div class="st-prompt-card" onclick="sendQuick(this)" data-msg="Create an Instagram Reel showing top 5 bestselling perfumes at The Perfume Shop with quick transitions and prices"><i class="bi bi-instagram"></i><div><strong>Instagram Reel</strong><span>Top 5 bestsellers reel</span></div></div>' +
+            '<div class="st-prompt-card" onclick="sendQuick(this)" data-msg="Generate a Valentine\'s Day gift guide video for couples featuring romantic fragrances for him and her"><i class="bi bi-heart"></i><div><strong>Gift Guide</strong><span>Valentine\'s fragrance video</span></div></div>' +
+            '</div></div></div>';
+    } else {
+        welcome.style.display = '';
+    }
+
+    renderSessionList();
+    switchTab('chat');
+}
+
+function resumeSession(sid) {
+    if (sid === sessionId) return; // Already active
+    setActiveSessionId(sid);
+
+    // Clear chat
+    var chatMsgs = document.getElementById('chatMessages');
+    chatMsgs.innerHTML = '';
+    var welcome = document.getElementById('chatWelcome');
+    if (welcome) welcome.style.display = 'none';
+    _streamMsgEl = null;
+    _streamText = '';
+    stopStatusPolling();
+
+    // Show loading
+    var loadingEl = appendMsg('assistant', '<span class="st-spinner" style="width:14px;height:14px;border-width:1.5px;vertical-align:middle;margin-right:8px;"></span> Restoring session...');
+
+    switchTab('chat');
+    renderSessionList();
+
+    // Fetch session history from backend
+    fetch(API + '/chat/resume', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ session_id: sid }),
+    }).then(function(r){ return r.json(); }).then(function(data) {
+        if (loadingEl && loadingEl.parentNode) loadingEl.parentNode.removeChild(loadingEl);
+
+        if (data.error || data.detail) {
+            appendMsg('assistant', 'Could not restore session. ' + (data.error || data.detail));
+            return;
+        }
+
+        // Replay chat history
+        var history = data.chat_history || [];
+        history.forEach(function(msg) {
+            if (msg.role === 'user' || msg.type === 'human') {
+                appendMsg('user', msg.content || msg.text || '');
+            } else if (msg.role === 'assistant' || msg.type === 'ai') {
+                var content = msg.content || msg.text || '';
+                if (content) appendMsg('assistant', renderMd(content));
+            }
+        });
+
+        // Show video if completed
+        if (data.video_url) {
+            appendVideoEmbed(data.video_url);
+            _currentStage = 'review';
+        } else if (data.stage === 'generating') {
+            // Session was mid-generation — start polling
+            _currentStage = 'generating';
+            startStatusPolling();
+            appendMsg('assistant', '<span class="st-spinner" style="width:14px;height:14px;border-width:1.5px;vertical-align:middle;margin-right:8px;"></span> Video is still being generated. Monitoring progress...');
+        } else {
+            _currentStage = data.stage || 'ideation';
+        }
+
+        scrollChat();
+    }).catch(function(e) {
+        if (loadingEl && loadingEl.parentNode) loadingEl.parentNode.removeChild(loadingEl);
+        appendMsg('assistant', 'Failed to restore session. You can start a new one.');
+    });
+}
+
+// ══════════════════════════════════════════════════════
+//  STATUS POLLING (background progress monitoring)
+// ══════════════════════════════════════════════════════
+
+function startStatusPolling() {
+    stopStatusPolling();
+    if (!sessionId) return;
+    console.log('[POLL] Starting status polling for', sessionId);
+    _statusPollTimer = setInterval(function(){ pollSessionStatus(); }, 10000);
+}
+
+function stopStatusPolling() {
+    if (_statusPollTimer) {
+        clearInterval(_statusPollTimer);
+        _statusPollTimer = null;
+        console.log('[POLL] Stopped status polling');
+    }
+}
+
+function pollSessionStatus() {
+    if (!sessionId) return;
+    fetch(API + '/sessions/' + sessionId + '/status')
+    .then(function(r){ return r.json(); })
+    .then(function(data) {
+        console.log('[POLL] Status:', data.stage, data.video_url ? 'HAS VIDEO' : 'no video');
+
+        // Update progress bar if present
+        var progress = data.generation_progress || {};
+        if (progress.completed_scenes != null && progress.total_scenes) {
+            updateProgressBar(progress);
+        }
+
+        // Video completed!
+        if (data.video_url && _currentStage !== 'review') {
+            _currentStage = 'review';
+            stopStatusPolling();
+            appendVideoEmbed(data.video_url);
+            saveSessionToStorage(sessionId, { stage: 'review', video_url: data.video_url });
+            addToGallery('video', data.video_url, 'Generated Video');
+
+            // Show notification if not on chat tab
+            var chatPanel = document.getElementById('panel-chat');
+            if (!chatPanel.classList.contains('active')) {
+                showNotification('Your video is ready!', 'Click to view your generated video.');
+            }
+        }
+
+        // Update session in storage
+        if (data.stage) {
+            saveSessionToStorage(sessionId, {
+                stage: data.stage,
+                video_url: data.video_url || null,
+            });
+        }
+    }).catch(function(e) {
+        console.warn('[POLL] Error:', e);
+    });
+}
+
+function updateProgressBar(progress) {
+    var completed = progress.completed_scenes || 0;
+    var total = progress.total_scenes || 1;
+    var pct = Math.round((completed / total) * 100);
+
+    if (!_progressEl) {
+        _progressEl = document.createElement('div');
+        _progressEl.className = 'st-progress-bar';
+        _progressEl.id = 'generationProgress';
+        document.getElementById('chatMessages').appendChild(_progressEl);
+    }
+
+    var sceneHtml = '';
+    var sceneVideos = progress.scene_videos || {};
+    for (var i = 1; i <= total; i++) {
+        var sid = 'scene_' + i;
+        var status = 'pending';
+        if (sceneVideos[sid]) status = 'done';
+        else if (i === completed + 1) status = 'rendering';
+        var icon = status === 'done' ? 'bi-check' : (status === 'rendering' ? 'bi-arrow-repeat' : 'bi-circle');
+        sceneHtml += '<div class="st-scene-item"><span class="scene-status ' + status + '"><i class="bi ' + icon + '"></i></span> Scene ' + i + '</div>';
+    }
+
+    _progressEl.innerHTML = '<div class="st-progress-header">' +
+        '<span class="st-spinner" style="width:14px;height:14px;border-width:1.5px;"></span>' +
+        '<span class="label">Generating video</span>' +
+        '<span class="pct">' + pct + '%</span></div>' +
+        '<div class="st-progress-track"><div class="st-progress-fill" style="width:' + pct + '%;"></div></div>' +
+        '<div class="st-scene-list">' + sceneHtml + '</div>';
+
+    scrollChat();
+}
+
+// ══════════════════════════════════════════════════════
+//  NOTIFICATIONS
+// ══════════════════════════════════════════════════════
+
+function showNotification(title, text) {
+    var el = document.createElement('div');
+    el.className = 'st-notification';
+    el.innerHTML = '<i class="bi bi-check-circle-fill"></i>' +
+        '<div class="notif-text"><strong>' + _escHtml(title) + '</strong><br><span style="color:#aaa;font-size:0.75rem;">' + _escHtml(text) + '</span></div>' +
+        '<button class="notif-dismiss" onclick="this.parentElement.remove()">&times;</button>';
+    el.onclick = function(e) {
+        if (e.target.classList.contains('notif-dismiss')) return;
+        el.remove();
+        switchTab('chat');
+    };
+    document.body.appendChild(el);
+    setTimeout(function(){ if (el.parentNode) el.remove(); }, 15000);
+}
+
+// ══════════════════════════════════════════════════════
+//  MARKDOWN RENDERER
+// ══════════════════════════════════════════════════════
+
+function renderMd(text) {
+    if (!text) return '';
+    if (typeof marked !== 'undefined') return marked.parse ? marked.parse(text) : marked(text);
+    return text.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\n/g,'<br>');
+}
+
+function _escHtml(s) {
+    if (!s) return '';
+    return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+// ══════════════════════════════════════════════════════
+//  TAB NAVIGATION
+// ══════════════════════════════════════════════════════
+
+function switchTab(name) {
+    document.querySelectorAll('.st-nav-item').forEach(function(n){ n.classList.remove('active'); });
+    document.querySelectorAll('.st-panel').forEach(function(p){ p.classList.remove('active'); });
+    var nav = document.querySelector('.st-nav-item[data-tab="'+name+'"]');
+    if (nav) { nav.classList.add('active'); document.getElementById('panel-'+name).classList.add('active'); }
+    if (name === 'gallery') loadGallery();
+    document.getElementById('stSidebar').classList.remove('open');
+}
+document.querySelectorAll('.st-nav-item').forEach(function(n){
+    n.addEventListener('click', function(){ switchTab(n.dataset.tab); });
+});
+
+// ══════════════════════════════════════════════════════
+//  CHAT — SSE Streaming
+// ══════════════════════════════════════════════════════
+
+function sendQuick(el) {
+    var msg = el.dataset.msg;
+    document.getElementById('chatInput').value = msg;
+    sendMessage();
+}
+
+function sendMessage() {
+    var input = document.getElementById('chatInput');
+    var msg = input.value.trim();
+    if (!msg) return;
+    input.value = '';
+
+    // Hide welcome
+    var welcome = document.getElementById('chatWelcome');
+    if (welcome) welcome.style.display = 'none';
+
+    // Add user message
+    appendMsg('user', msg);
+
+    // Build request
+    var body = { message: msg, stream: true };
+    if (sessionId) body.session_id = sessionId;
+    if (pendingImages.length) {
+        body.image_urls = pendingImages.slice();
+        pendingImages = [];
+        document.getElementById('chatImagePreviews').style.display = 'none';
+        document.getElementById('chatImagePreviews').innerHTML = '';
+    }
+
+    // Show typing
+    var typingEl = showTyping();
+    var sendBtn = document.getElementById('chatSendBtn');
+    sendBtn.disabled = true;
+
+    // SSE streaming
+    fetch(API + '/chat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body),
+    }).then(function(resp) {
+        if (!resp.ok) {
+            removeTyping(typingEl);
+            sendBtn.disabled = false;
+            appendMsg('assistant', 'Error: Could not reach the AI service.');
+            return;
+        }
+        var reader = resp.body.getReader();
+        var decoder = new TextDecoder();
+        var buffer = '';
+
+        function processLines(text) {
+            var lines = text.split('\n');
+            var remainder = lines.pop();
+            lines.forEach(function(line) {
+                if (!line.startsWith('data: ')) return;
+                var data = line.slice(6).trim();
+                if (!data) return;
+                try {
+                    var evt = JSON.parse(data);
+                    console.log('[SSE]', evt.type, evt.action || '', evt);
+                    handleSSEEvent(evt, typingEl);
+                } catch (e) {
+                    console.warn('[SSE] parse error:', e, 'raw:', data.substring(0, 200));
+                }
+            });
+            return remainder;
+        }
+
+        function processChunk() {
+            reader.read().then(function(result) {
+                if (result.done) {
+                    if (buffer.trim()) processLines(buffer + '\n');
+                    removeTyping(typingEl);
+                    sendBtn.disabled = false;
+                    return;
+                }
+                buffer += decoder.decode(result.value, { stream: true });
+                buffer = processLines(buffer);
+                processChunk();
+            }).catch(function(e) {
+                console.error('[SSE] stream error:', e);
+                if (buffer.trim()) processLines(buffer + '\n');
+                removeTyping(typingEl);
+                sendBtn.disabled = false;
+                // If generating, start polling as fallback
+                if (_currentStage === 'generating' && sessionId) {
+                    startStatusPolling();
+                }
+            });
+        }
+        processChunk();
+    }).catch(function(e) {
+        removeTyping(typingEl);
+        sendBtn.disabled = false;
+        appendMsg('assistant', 'Connection error. Please try again.');
+        // If generating, start polling as fallback
+        if (_currentStage === 'generating' && sessionId) {
+            startStatusPolling();
+        }
+    });
+}
+
+var _streamMsgEl = null;
+var _streamText = '';
+
+function handleSSEEvent(evt, typingEl) {
+    switch (evt.type) {
+        case 'session':
+            sessionId = evt.session_id;
+            setActiveSessionId(sessionId);
+            saveSessionToStorage(sessionId, { title: 'New Video', stage: 'ideation' });
+            break;
+        case 'text':
+            removeTyping(typingEl);
+            if (!_streamMsgEl) {
+                _streamMsgEl = appendMsg('assistant', '');
+                _streamText = '';
+            }
+            _streamText += evt.content;
+            _streamMsgEl.innerHTML = renderMd(_streamText);
+            scrollChat();
+            break;
+        case 'tool_call':
+            removeTyping(typingEl);
+            showToolStatus(evt.name, evt.params);
+            break;
+        case 'tool_result':
+            break;
+        case 'ui_action':
+            handleUIAction(evt);
+            break;
+        case 'done':
+            removeTyping(typingEl);
+            document.getElementById('chatSendBtn').disabled = false;
+            _streamMsgEl = null;
+            _streamText = '';
+
+            // Extract video_url from done event or nested data
+            var doneVideoUrl = evt.video_url || (evt.data && evt.data.video_url);
+            var doneStage = evt.stage || (evt.data && evt.data.stage);
+
+            if (doneVideoUrl) {
+                _currentStage = 'review';
+                stopStatusPolling();
+                appendVideoEmbed(doneVideoUrl);
+                addToGallery('video', doneVideoUrl, 'Generated Video');
+                saveSessionToStorage(sessionId, { stage: 'review', video_url: doneVideoUrl });
+            } else if (doneStage === 'generating' && sessionId) {
+                // SSE stream ended but video not ready yet — poll for completion
+                startStatusPolling();
+            }
+
+            // Try to extract title from conversation
+            if (sessionId) {
+                var titleGuess = _guessSessionTitle();
+                if (titleGuess) saveSessionToStorage(sessionId, { title: titleGuess });
+            }
+            break;
+        case 'heartbeat':
+            break;
+        case 'error':
+            removeTyping(typingEl);
+            document.getElementById('chatSendBtn').disabled = false;
+            appendMsg('assistant', 'Error: ' + (evt.message || 'Unknown error'));
+            _streamMsgEl = null;
+            break;
+    }
+}
+
+function handleUIAction(evt) {
+    var data = evt.data || {};
+    console.log('[UI_ACTION]', evt.action, data);
+
+    switch (evt.action) {
+        case 'set_video_url':
+            if (data.url) {
+                _currentStage = 'review';
+                stopStatusPolling();
+                // Remove progress bar
+                if (_progressEl && _progressEl.parentNode) {
+                    _progressEl.parentNode.removeChild(_progressEl);
+                    _progressEl = null;
+                }
+                appendVideoEmbed(data.url);
+                addToGallery('video', data.url, data.title || 'Generated Video');
+                saveSessionToStorage(sessionId, { stage: 'review', video_url: data.url, title: data.title || _guessSessionTitle() });
+            }
+            break;
+
+        case 'set_stage':
+            var stage = data.stage || evt.stage;
+            if (stage) {
+                _currentStage = stage;
+                if (stage === 'generating') {
+                    startStatusPolling();
+                    showGeneratingStatus();
+                } else if (stage === 'review') {
+                    stopStatusPolling();
+                }
+                saveSessionToStorage(sessionId, { stage: stage });
+            }
+            break;
+
+        case 'set_status':
+            var statusMsg = data.message || data.status;
+            if (statusMsg) showToolActivity(statusMsg);
+            break;
+
+        case 'set_scenes':
+            // Scene plan arrived — show brief summary
+            var scenes = data.scenes || data.plan || [];
+            if (scenes.length) {
+                saveSessionToStorage(sessionId, { stage: 'planning' });
+            }
+            break;
+
+        case 'update_scene':
+            // Individual scene status update during generation
+            var sceneData = data;
+            if (sceneData.status && sceneData.scene_id) {
+                updateSceneInProgress(sceneData);
+            }
+            break;
+
+        case 'show_voices':
+            // Voice selection — render voice options
+            var voices = data.voices || data;
+            if (Array.isArray(voices) && voices.length) {
+                renderVoiceGrid(voices);
+            }
+            break;
+
+        case 'show_avatars':
+            // Avatar selection — render avatar options
+            var avatars = data.avatars || data;
+            if (Array.isArray(avatars) && avatars.length) {
+                renderAvatarGrid(avatars);
+            }
+            break;
+    }
+}
+
+function showGeneratingStatus() {
+    _progressEl = document.createElement('div');
+    _progressEl.className = 'st-progress-bar';
+    _progressEl.id = 'generationProgress';
+    _progressEl.innerHTML = '<div class="st-progress-header">' +
+        '<span class="st-spinner" style="width:14px;height:14px;border-width:1.5px;"></span>' +
+        '<span class="label">Generating video</span>' +
+        '<span class="pct">0%</span></div>' +
+        '<div class="st-progress-track"><div class="st-progress-fill" style="width:0%;"></div></div>';
+    document.getElementById('chatMessages').appendChild(_progressEl);
+    scrollChat();
+}
+
+function showToolActivity(msg) {
+    // Find or create a tool-activity element
+    var existing = document.getElementById('toolActivity');
+    if (existing) {
+        existing.querySelector('.tool-label').textContent = msg;
+        return;
+    }
+    var el = document.createElement('div');
+    el.className = 'st-msg assistant';
+    el.id = 'toolActivity';
+    el.style.opacity = '0.7';
+    el.innerHTML = '<span class="st-spinner" style="width:14px;height:14px;border-width:1.5px;vertical-align:middle;margin-right:8px;"></span>' +
+        '<span class="tool-label" style="font-size:0.82rem;color:var(--st-text-muted);">' + _escHtml(msg) + '</span>';
+    document.getElementById('chatMessages').appendChild(el);
+    scrollChat();
+}
+
+function updateSceneInProgress(sceneData) {
+    if (!_progressEl) return;
+    var sceneList = _progressEl.querySelector('.st-scene-list');
+    if (!sceneList) {
+        sceneList = document.createElement('div');
+        sceneList.className = 'st-scene-list';
+        _progressEl.appendChild(sceneList);
+    }
+
+    var sceneEl = sceneList.querySelector('[data-scene="' + sceneData.scene_id + '"]');
+    var statusClass = sceneData.status === 'complete' ? 'done' : (sceneData.status === 'error' ? 'error' : 'rendering');
+    var icon = statusClass === 'done' ? 'bi-check' : (statusClass === 'error' ? 'bi-x' : 'bi-arrow-repeat');
+
+    if (!sceneEl) {
+        sceneEl = document.createElement('div');
+        sceneEl.className = 'st-scene-item';
+        sceneEl.setAttribute('data-scene', sceneData.scene_id);
+        sceneList.appendChild(sceneEl);
+    }
+    sceneEl.innerHTML = '<span class="scene-status ' + statusClass + '"><i class="bi ' + icon + '"></i></span> ' +
+        _escHtml(sceneData.scene_id || 'Scene') + (sceneData.label ? ' — ' + _escHtml(sceneData.label) : '');
+
+    // Update percentage
+    var doneCount = sceneList.querySelectorAll('.scene-status.done').length;
+    var totalCount = sceneList.querySelectorAll('.st-scene-item').length;
+    var pct = totalCount > 0 ? Math.round((doneCount / totalCount) * 100) : 0;
+    var pctEl = _progressEl.querySelector('.pct');
+    if (pctEl) pctEl.textContent = pct + '%';
+    var fillEl = _progressEl.querySelector('.st-progress-fill');
+    if (fillEl) fillEl.style.width = pct + '%';
+
+    scrollChat();
+}
+
+function renderVoiceGrid(voices) {
+    _streamMsgEl = null;
+    _streamText = '';
+    var container = document.createElement('div');
+    container.style.cssText = 'display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;margin:12px 0;max-width:72%;';
+    container.className = 'st-msg assistant';
+    container.style.maxWidth = '85%';
+    container.style.padding = '16px';
+    container.style.background = 'var(--st-card)';
+    container.style.border = '1px solid var(--st-border)';
+    container.style.borderRadius = '16px';
+
+    var header = document.createElement('div');
+    header.style.cssText = 'grid-column:1/-1;font-size:0.85rem;font-weight:600;color:var(--st-text);margin-bottom:4px;';
+    header.textContent = 'Select a voice:';
+    container.appendChild(header);
+
+    voices.forEach(function(v) {
+        var name = v.name || v.voice_name || 'Voice';
+        var voiceId = v.voice_id || v.id || name;
+        var card = document.createElement('div');
+        card.style.cssText = 'background:#0d0d0d;border:1px solid var(--st-border);border-radius:10px;padding:12px;cursor:pointer;transition:all 0.2s;';
+        card.innerHTML = '<div style="font-size:0.82rem;font-weight:600;color:var(--st-text);">' + _escHtml(name) + '</div>' +
+            (v.language ? '<div style="font-size:0.7rem;color:#888;margin-top:2px;">' + _escHtml(v.language) + '</div>' : '') +
+            (v.preview_url ? '<audio src="' + v.preview_url + '" style="width:100%;height:28px;margin-top:6px;" controls preload="none"></audio>' : '');
+        card.onmouseenter = function(){ card.style.borderColor = 'var(--st-red)'; };
+        card.onmouseleave = function(){ card.style.borderColor = 'var(--st-border)'; };
+        card.onclick = function(e) {
+            if (e.target.tagName === 'AUDIO') return;
+            document.getElementById('chatInput').value = 'Use voice: ' + name;
+            sendMessage();
+        };
+        container.appendChild(card);
+    });
+
+    document.getElementById('chatMessages').appendChild(container);
+    scrollChat();
+}
+
+function renderAvatarGrid(avatars) {
+    _streamMsgEl = null;
+    _streamText = '';
+    var container = document.createElement('div');
+    container.className = 'st-msg assistant';
+    container.style.cssText = 'max-width:85%;padding:16px;background:var(--st-card);border:1px solid var(--st-border);border-radius:16px;display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px;';
+
+    var header = document.createElement('div');
+    header.style.cssText = 'grid-column:1/-1;font-size:0.85rem;font-weight:600;color:var(--st-text);margin-bottom:4px;';
+    header.textContent = 'Select an avatar:';
+    container.appendChild(header);
+
+    avatars.forEach(function(a) {
+        var name = a.name || a.avatar_name || 'Avatar';
+        var thumb = a.thumbnail_url || a.preview_url || '';
+        var card = document.createElement('div');
+        card.style.cssText = 'background:#0d0d0d;border:1px solid var(--st-border);border-radius:10px;padding:8px;cursor:pointer;transition:all 0.2s;text-align:center;';
+        card.innerHTML = (thumb ? '<img src="' + thumb + '" style="width:80px;height:80px;border-radius:8px;object-fit:cover;display:block;margin:0 auto 6px;" alt="">' : '') +
+            '<div style="font-size:0.78rem;font-weight:500;color:var(--st-text);">' + _escHtml(name) + '</div>';
+        card.onmouseenter = function(){ card.style.borderColor = 'var(--st-red)'; };
+        card.onmouseleave = function(){ card.style.borderColor = 'var(--st-border)'; };
+        card.onclick = function() {
+            document.getElementById('chatInput').value = 'Use avatar: ' + name;
+            sendMessage();
+        };
+        container.appendChild(card);
+    });
+
+    document.getElementById('chatMessages').appendChild(container);
+    scrollChat();
+}
+
+function _guessSessionTitle() {
+    // Get first user message as title
+    var msgs = document.querySelectorAll('.st-msg.user');
+    if (msgs.length) {
+        var text = msgs[0].textContent.trim();
+        return text.length > 50 ? text.substring(0, 50) + '...' : text;
+    }
+    return 'Video Session';
+}
+
+function appendMsg(role, html) {
+    var el = document.createElement('div');
+    el.className = 'st-msg ' + role;
+    el.innerHTML = role === 'user' ? _escHtml(html) : (html || '');
+    document.getElementById('chatMessages').appendChild(el);
+    scrollChat();
+    return el;
+}
+
+function appendVideoEmbed(url) {
+    if (!url || typeof url !== 'string') return;
+
+    // Remove progress bar and tool activity
+    if (_progressEl && _progressEl.parentNode) {
+        _progressEl.parentNode.removeChild(_progressEl);
+        _progressEl = null;
+    }
+    var toolAct = document.getElementById('toolActivity');
+    if (toolAct) toolAct.remove();
+
+    var container = document.createElement('div');
+    container.className = 'st-video-embed';
+
+    var video = document.createElement('video');
+    video.controls = true;
+    video.preload = 'metadata';
+    video.src = url;
+    video.style.cssText = 'width:100%;border-radius:8px;max-height:500px;background:#000;';
+    video.onerror = function() { console.error('[VIDEO] Failed to load:', url.substring(0, 120)); };
+
+    var actions = document.createElement('div');
+    actions.className = 'st-video-actions';
+
+    var shareBtn = document.createElement('button');
+    shareBtn.className = 'st-btn st-btn-sm st-btn-primary';
+    shareBtn.innerHTML = '<i class="bi bi-share"></i> Share';
+    shareBtn.onclick = function() { openShareModal(url, 'video'); };
+
+    var downloadBtn = document.createElement('a');
+    downloadBtn.href = url;
+    downloadBtn.target = '_blank';
+    downloadBtn.className = 'st-btn st-btn-sm st-btn-secondary';
+    downloadBtn.innerHTML = '<i class="bi bi-download"></i> Download';
+    downloadBtn.style.textDecoration = 'none';
+
+    actions.appendChild(shareBtn);
+    actions.appendChild(downloadBtn);
+    container.appendChild(video);
+    container.appendChild(actions);
+    container.dataset.videoUrl = url;
+    window._lastVideoUrl = url;
+
+    document.getElementById('chatMessages').appendChild(container);
+    scrollChat();
+}
+
+function showTyping() {
+    var el = document.createElement('div');
+    el.className = 'st-typing';
+    el.innerHTML = '<span></span><span></span><span></span>';
+    document.getElementById('chatMessages').appendChild(el);
+    scrollChat();
+    return el;
+}
+function removeTyping(el) { if (el && el.parentNode) el.parentNode.removeChild(el); }
+
+function showToolStatus(name, params) {
+    var labels = {
+        generate_video: 'Generating video',
+        generate_image: 'Creating image',
+        text_to_speech: 'Generating voiceover',
+        search_products: 'Searching products',
+        plan_scenes: 'Planning scenes',
+        execute_all_scenes: 'Rendering all scenes',
+        composite_scenes: 'Compositing final video',
+        render_remotion_scene: 'Rendering motion graphics',
+        generate_veo_video: 'Generating AI video clip',
+        select_music: 'Selecting background music',
+    };
+    var label = labels[name] || name.replace(/_/g, ' ');
+    var el = document.createElement('div');
+    el.className = 'st-msg assistant';
+    el.style.opacity = '0.7';
+    el.innerHTML = '<span class="st-spinner" style="width:14px;height:14px;border-width:1.5px;vertical-align:middle;margin-right:8px;"></span>' +
+        '<span style="font-size:0.82rem;color:var(--st-text-muted);">' + _escHtml(label) + '...</span>';
+    document.getElementById('chatMessages').appendChild(el);
+    scrollChat();
+    return el;
+}
+
+function scrollChat() {
+    var el = document.getElementById('chatMessages');
+    el.scrollTop = el.scrollHeight;
+}
+
+// ── Image Upload ──
+function handleFileSelect(input) {
+    var files = Array.from(input.files);
+    if (!files.length) return;
+    var container = document.getElementById('chatImagePreviews');
+    container.style.display = 'flex';
+
+    files.forEach(function(file) {
+        if (!file.type.startsWith('image/')) return;
+        var formData = new FormData();
+        formData.append('file', file);
+
+        fetch(API + '/upload', { method: 'POST', body: formData })
+        .then(function(r){ return r.json(); })
+        .then(function(d){
+            if (d.url || d.signed_url) {
+                var url = d.url || d.signed_url;
+                pendingImages.push(url);
+                var thumb = document.createElement('div');
+                thumb.className = 'thumb';
+                var idx = pendingImages.length - 1;
+                thumb.innerHTML = '<img src="'+URL.createObjectURL(file)+'"><button class="remove" onclick="removePendingImage('+idx+',this)">&times;</button>';
+                container.appendChild(thumb);
+            }
+        });
+    });
+    input.value = '';
+}
+
+function removePendingImage(idx, btn) {
+    pendingImages.splice(idx, 1);
+    btn.parentElement.remove();
+    if (!pendingImages.length) document.getElementById('chatImagePreviews').style.display = 'none';
+}
+
+// Enter key
+document.getElementById('chatInput').addEventListener('keydown', function(e){
+    if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendMessage(); }
+});
+
+// ══════════════════════════════════════════════════════
+//  IMAGE GENERATION
+// ══════════════════════════════════════════════════════
+
+var _imgRefData = null;
+
+function handleImgRef(input) {
+    var file = input.files[0];
+    if (!file) return;
+    var reader = new FileReader();
+    reader.onload = function(e) {
+        _imgRefData = e.target.result;
+        document.getElementById('imgDropPreview').innerHTML = '<img src="'+_imgRefData+'">';
+    };
+    reader.readAsDataURL(file);
+}
+
+// Drag & drop
+(function(){
+    var dz = document.getElementById('imgDropzone');
+    ['dragenter','dragover'].forEach(function(ev){
+        dz.addEventListener(ev, function(e){ e.preventDefault(); dz.classList.add('dragover'); });
+    });
+    ['dragleave','drop'].forEach(function(ev){
+        dz.addEventListener(ev, function(e){ e.preventDefault(); dz.classList.remove('dragover'); });
+    });
+    dz.addEventListener('drop', function(e){
+        var files = e.dataTransfer.files;
+        if (files.length) {
+            document.getElementById('imgFileInput').files = files;
+            handleImgRef(document.getElementById('imgFileInput'));
+        }
+    });
+})();
+
+function generateImage() {
+    var prompt = document.getElementById('imgPrompt').value.trim();
+    if (!prompt) return alert('Please enter an image prompt.');
+
+    var sizeVal = document.getElementById('imgSize').value;
+    var w = 1024, h = 1024;
+    if (sizeVal === '1280') { w = 1280; h = 720; }
+    if (sizeVal === '720') { w = 720; h = 1280; }
+
+    var payload = {
+        prompt: prompt,
+        flow: document.getElementById('imgFlow').value,
+        width: w,
+        height: h,
+    };
+    if (_imgRefData) {
+        payload.images = [_imgRefData];
+    }
+
+    var btn = document.getElementById('imgGenBtn');
+    btn.disabled = true;
+    btn.innerHTML = '<span class="st-spinner"></span> Generating...';
+
+    fetch(API + '/generate-image', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+    }).then(function(r){ return r.json(); }).then(function(d){
+        btn.disabled = false;
+        btn.innerHTML = '<i class="bi bi-magic"></i> Generate Image';
+
+        if (d.error) return alert(d.error);
+
+        var images = d.images || [];
+        var imgUrl = '';
+        if (images.length && images[0].url) imgUrl = images[0].url;
+        else if (d.image_url) imgUrl = d.image_url;
+
+        if (!imgUrl) return alert('No image returned.');
+
+        var resultEl = document.getElementById('imgResult');
+        resultEl.style.display = 'block';
+        resultEl.innerHTML = '<div class="st-image-result"><img src="'+imgUrl+'" alt="Generated">' +
+            '<div class="actions">' +
+            '<button class="st-btn st-btn-sm st-btn-primary" onclick="openShareModal(\''+imgUrl+'\',\'image\')"><i class="bi bi-share"></i> Share</button>' +
+            '<button class="st-btn st-btn-sm st-btn-secondary" onclick="window.open(\''+imgUrl+'\',\'_blank\')"><i class="bi bi-download"></i> Download</button>' +
+            '<button class="st-btn st-btn-sm st-btn-secondary" onclick="copyUrl(\''+imgUrl+'\')"><i class="bi bi-clipboard"></i> Copy URL</button>' +
+            '</div></div>';
+
+        addToGallery('image', imgUrl, prompt.substring(0, 60));
+    }).catch(function(e){
+        btn.disabled = false;
+        btn.innerHTML = '<i class="bi bi-magic"></i> Generate Image';
+        alert('Error: ' + e.message);
+    });
+}
+
+function copyUrl(url) { navigator.clipboard.writeText(url).then(function(){ alert('URL copied!'); }); }
+
+// ══════════════════════════════════════════════════════
+//  GALLERY — loads from backend + local
+// ══════════════════════════════════════════════════════
+
+function addToGallery(type, url, title) {
+    // Avoid duplicates
+    if (galleryItems.some(function(g){ return g.url === url; })) return;
+    galleryItems.unshift({ type: type, url: url, title: title, date: new Date().toLocaleDateString() });
+}
+
+function loadGallery() {
+    // Load from saved sessions (videos with video_url)
+    var sessions = getSavedSessions();
+    sessions.forEach(function(s) {
+        if (s.video_url) {
+            addToGallery('video', s.video_url, s.title || 'Generated Video');
+        }
+    });
+    renderGallery('all');
+}
+
+function filterGallery(filter, btn) {
+    document.querySelectorAll('.gallery-filter').forEach(function(b){
+        b.classList.remove('st-btn-primary');
+        b.classList.add('st-btn-secondary');
+        b.classList.remove('active');
+    });
+    btn.classList.add('st-btn-primary');
+    btn.classList.remove('st-btn-secondary');
+    btn.classList.add('active');
+    renderGallery(filter);
+}
+
+function renderGallery(filter) {
+    var el = document.getElementById('galleryGrid');
+    var items = filter === 'all' ? galleryItems : galleryItems.filter(function(i){ return i.type === filter; });
+
+    if (!items.length) {
+        el.innerHTML = '<div class="st-empty"><i class="bi bi-grid-3x3-gap"></i>No ' + (filter === 'all' ? 'media' : filter + 's') + ' yet. Create videos or images to see them here.</div>';
+        return;
+    }
+
+    el.innerHTML = items.map(function(item) {
+        var badge = item.type === 'video' ? '<span class="st-badge st-badge-video">Video</span>' : '<span class="st-badge st-badge-image">Image</span>';
+        var preview = item.type === 'video'
+            ? '<video class="preview-video" src="'+item.url+'" muted preload="metadata" onmouseenter="this.play()" onmouseleave="this.pause();this.currentTime=0;"></video>'
+            : '<img class="preview" src="'+item.url+'" alt="">';
+
+        return '<div class="st-gallery-card">' + preview +
+            '<div class="info"><div style="display:flex;align-items:center;gap:6px;margin-bottom:4px;">'+badge+'</div>' +
+            '<div class="title">'+_escHtml(item.title)+'</div>' +
+            '<div class="meta">'+item.date+'</div></div>' +
+            '<div class="card-actions">' +
+            '<button class="st-btn st-btn-sm st-btn-primary" onclick="openShareModal(\''+item.url+'\',\''+item.type+'\')"><i class="bi bi-share"></i> Share</button>' +
+            '<button class="st-btn st-btn-sm st-btn-secondary" onclick="window.open(\''+item.url+'\',\'_blank\')"><i class="bi bi-download"></i></button>' +
+            '</div></div>';
+    }).join('');
+}
+
+// ══════════════════════════════════════════════════════
+//  SHARE MODAL
+// ══════════════════════════════════════════════════════
+
+function openShareModal(url, type) {
+    currentShareUrl = url;
+    currentShareType = type;
+    document.getElementById('shareMediaUrl').value = url;
+    document.getElementById('shareMediaType').value = type;
+
+    var preview = document.getElementById('sharePreview');
+    if (type === 'video') {
+        preview.innerHTML = '<video src="'+url+'" controls style="max-width:100%;max-height:200px;border-radius:8px;"></video>';
+    } else {
+        preview.innerHTML = '<img src="'+url+'" style="max-width:100%;max-height:200px;border-radius:8px;">';
+    }
+    document.getElementById('shareModal').classList.add('open');
+}
+
+function closeShareModal() { document.getElementById('shareModal').classList.remove('open'); }
+
+function shareToSocial(platform) {
+    var url = currentShareUrl;
+    if (!url) return;
+
+    fetch(API + '/social/' + platform + '/post', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+            media_url: url,
+            media_type: currentShareType,
+            caption: 'Created with AI Studio by The Perfume Shop',
+        }),
+    }).then(function(r){ return r.json(); }).then(function(d){
+        if (d.ok || d.success) {
+            alert('Posted to ' + platform + '!');
+            closeShareModal();
+        } else {
+            alert(d.error || 'Please connect your ' + platform + ' account first.');
+        }
+    }).catch(function(){
+        alert('Could not connect to ' + platform + '. Please try again.');
+    });
+}
+
+function downloadMedia() {
+    if (currentShareUrl) window.open(currentShareUrl, '_blank');
+    closeShareModal();
+}
+
+function copyMediaUrl() {
+    if (currentShareUrl) {
+        navigator.clipboard.writeText(currentShareUrl).then(function(){
+            alert('URL copied to clipboard!');
+            closeShareModal();
+        });
+    }
+}
+
+// Close modal on overlay click
+document.getElementById('shareModal').addEventListener('click', function(e){
+    if (e.target === this) closeShareModal();
+});
+
+// ══════════════════════════════════════════════════════
+//  INIT — Auto-resume on page load
+// ══════════════════════════════════════════════════════
+
+(function init() {
+    // Render session list
+    renderSessionList();
+
+    // Check for active session to resume
+    var savedSid = getActiveSessionId();
+    if (savedSid) {
+        // Check if this session is still generating
+        var sessions = getSavedSessions();
+        var saved = sessions.find(function(s){ return s.id === savedSid; });
+
+        if (saved && saved.stage === 'generating') {
+            // Resume generating session — reconnect polling
+            sessionId = savedSid;
+            var welcome = document.getElementById('chatWelcome');
+            if (welcome) welcome.style.display = 'none';
+            appendMsg('assistant', '<span class="st-spinner" style="width:14px;height:14px;border-width:1.5px;vertical-align:middle;margin-right:8px;"></span> Reconnecting to your video generation...');
+            _currentStage = 'generating';
+            startStatusPolling();
+            // Also try to load chat history
+            resumeSession(savedSid);
+        } else if (saved && saved.video_url) {
+            // Completed session — just show it
+            sessionId = savedSid;
+            var welcome = document.getElementById('chatWelcome');
+            if (welcome) welcome.style.display = 'none';
+            resumeSession(savedSid);
+        }
+        // If session exists but is in ideation/planning, just set sessionId
+        else if (saved) {
+            sessionId = savedSid;
+        }
+    }
+})();
+</script>
+{% endblock %}

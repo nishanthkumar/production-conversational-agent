@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% block title %}The Perfume Shop — Find Your Perfect Scent{% endblock %}
+
+{% block content %}
+<section class="tps-hero">
+    <div class="container">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-5">
+                <h1>Find Your <span>Perfect</span> Scent</h1>
+                <p class="lead mt-3">Meet Sophia, your AI fragrance consultant. Tell her what you love and she'll find your perfect perfume from The Perfume Shop's collection.</p>
+                <div class="mt-4 d-flex gap-3">
+                    {% if not current_user.is_authenticated %}
+                    <a href="{{ url_for('auth.login_page') }}" class="btn btn-tps"><i class="bi bi-person-fill me-2"></i>Sign In for Full Experience</a>
+                    {% else %}
+                    <a href="{{ url_for('main.dashboard') }}" class="btn btn-tps">Go to Dashboard</a>
+                    {% endif %}
+                </div>
+            </div>
+            <div class="col-lg-7">
+                <div class="chat-container" id="chatWidget">
+                    <div class="chat-header">
+                        <div class="avatar">S</div>
+                        <div>
+                            <div class="name">Sophia</div>
+                            <div class="status"><i class="bi bi-circle-fill me-1" style="font-size:7px"></i>Online</div>
+                        </div>
+                    </div>
+                    <div class="chat-messages" id="chatMessages">
+                        <div class="msg assistant">
+                            <p>Hello! I'm <strong>Sophia</strong>, your fragrance consultant at The Perfume Shop.</p>
+                            <p>Tell me a little about what you're looking for — who is the perfume for, what occasions, and any scents you love?</p>
+                        </div>
+                        <div class="quick-prompts" id="quickPrompts">
+                            <button class="quick-prompt" onclick="sendQuick(this)">Looking for a gift for her</button>
+                            <button class="quick-prompt" onclick="sendQuick(this)">I love fresh citrus scents</button>
+                            <button class="quick-prompt" onclick="sendQuick(this)">Best woody perfume for men</button>
+                            <button class="quick-prompt" onclick="sendQuick(this)">Something warm and cosy for winter</button>
+                            <button class="quick-prompt" onclick="sendQuick(this)">What's trending right now?</button>
+                        </div>
+                    </div>
+                    <div class="chat-input-area">
+                        <input type="text" id="chatInput" placeholder="Ask Sophia about perfumes..." autocomplete="off">
+                        <button id="chatSend" onclick="sendMessage()"><i class="bi bi-send-fill"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Features -->
+<section class="py-5">
+    <div class="container">
+        <div class="row g-4 text-center">
+            <div class="col-md-4">
+                <div class="tps-card h-100">
+                    <div class="card-icon mx-auto"><i class="bi bi-chat-heart-fill"></i></div>
+                    <h3>AI Perfume Finder</h3>
+                    <p>Chat with Sophia to discover fragrances matched to your taste, occasion, and budget.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="tps-card h-100">
+                    <div class="card-icon mx-auto"><i class="bi bi-camera-video-fill"></i></div>
+                    <h3>Video Creation</h3>
+                    <p>Create stunning product videos and social content powered by AI.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="tps-card h-100">
+                    <div class="card-icon mx-auto"><i class="bi bi-geo-alt-fill"></i></div>
+                    <h3>Local Discovery</h3>
+                    <p>Boost your local store visibility across AI-powered search and discovery.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/chat.js') }}"></script>
+{% endblock %}

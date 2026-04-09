@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}Sign In — The Perfume Shop{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-5">
+            <div class="tps-card">
+                <div class="text-center mb-4">
+                    <img src="{{ url_for('static', filename='images/logo-square.png') }}" alt="TPS" width="80" class="mb-3">
+                    <h3 class="fw-bold">Sign In</h3>
+                    <p class="text-muted small">Access your Perfume Finder, Videos and Local Discovery</p>
+                </div>
+
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                {% for cat, msg in messages %}
+                <div class="alert alert-{{ 'danger' if cat == 'error' else cat }} small py-2">{{ msg }}</div>
+                {% endfor %}
+                {% endif %}
+                {% endwith %}
+
+                <form method="POST" action="{{ url_for('auth.login_page') }}">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <div class="mb-3">
+                        <label class="form-label small text-muted">Email</label>
+                        <input type="email" name="email" class="form-control bg-dark text-white border-secondary"
+                               placeholder="you@example.com" required>
+                    </div>
+                    <div class="mb-4">
+                        <label class="form-label small text-muted">Password</label>
+                        <input type="password" name="password" class="form-control bg-dark text-white border-secondary"
+                               placeholder="Enter password" required>
+                    </div>
+                    <button type="submit" class="btn btn-tps w-100 mb-3">Sign In</button>
+                </form>
+
+                <div class="text-center">
+                    <div class="d-flex align-items-center my-3">
+                        <hr class="flex-grow-1 border-secondary"><span class="px-3 text-muted small">or</span><hr class="flex-grow-1 border-secondary">
+                    </div>
+                    <a href="{{ url_for('auth.google_login') }}" class="btn btn-tps-outline w-100">
+                        <i class="bi bi-google me-2"></i>Sign in with Google
+                    </a>
+                </div>
+
+                <div class="text-center mt-4">
+                    <p class="text-muted small mb-0">Use your account or a locally configured demo account.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

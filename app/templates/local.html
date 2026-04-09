@@ -1,0 +1,1628 @@
+{% extends "base.html" %}
+{% block title %}Local Discovery — The Perfume Shop{% endblock %}
+
+{% block head %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+<style>
+    /* ═══════════════════════════════════════════════════════
+       TPS LOCAL DISCOVERY — Premium Dark Dashboard
+       ═══════════════════════════════════════════════════════ */
+    :root {
+        --ld-bg: #0a0a0a;
+        --ld-surface: #111111;
+        --ld-card: #161616;
+        --ld-card-hover: #1c1c1c;
+        --ld-border: #222222;
+        --ld-border-light: #2a2a2a;
+        --ld-text: #f0f0f0;
+        --ld-text-muted: #888;
+        --ld-text-dim: #555;
+        --ld-red: #E00034;
+        --ld-red-glow: rgba(224,0,52,0.15);
+        --ld-red-dark: #b0002a;
+        --ld-green: #10b981;
+        --ld-yellow: #f59e0b;
+        --ld-blue: #3b82f6;
+        --ld-radius: 14px;
+    }
+
+    /* ── Layout ─────────────────────────────────────── */
+    .ld-wrapper {
+        display: flex;
+        height: calc(100vh - 62px);
+        overflow: hidden;
+        background: var(--ld-bg);
+    }
+    .ld-wrapper ~ .tps-footer { display: none; }
+
+    /* ── Sidebar Nav ───────────────────────────────── */
+    .ld-sidebar {
+        width: 260px;
+        min-width: 260px;
+        background: linear-gradient(180deg, #111 0%, #0d0d0d 100%);
+        border-right: 1px solid var(--ld-border);
+        display: flex;
+        flex-direction: column;
+        overflow-y: auto;
+    }
+    .ld-sidebar::-webkit-scrollbar { width: 3px; }
+    .ld-sidebar::-webkit-scrollbar-thumb { background: #333; border-radius: 3px; }
+
+    .ld-sidebar-header {
+        padding: 28px 24px 20px;
+        border-bottom: 1px solid var(--ld-border);
+    }
+    .ld-sidebar-header h3 {
+        font-size: 1.1rem;
+        font-weight: 700;
+        margin: 0 0 4px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+    .ld-sidebar-header h3 i {
+        font-size: 1.3rem;
+        color: var(--ld-red);
+    }
+    .ld-sidebar-header p {
+        font-size: 0.75rem;
+        color: var(--ld-text-muted);
+        margin: 0;
+    }
+
+    .ld-nav { padding: 16px 12px; flex: 1; }
+    .ld-nav-item {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 12px 16px;
+        border-radius: 10px;
+        cursor: pointer;
+        transition: all 0.2s;
+        color: #aaa;
+        font-size: 0.88rem;
+        font-weight: 500;
+        border: 1px solid transparent;
+        margin-bottom: 4px;
+        background: transparent;
+        width: 100%;
+        text-align: left;
+    }
+    .ld-nav-item:hover {
+        background: var(--ld-card);
+        color: var(--ld-text);
+        border-color: var(--ld-border);
+    }
+    .ld-nav-item.active {
+        background: rgba(224,0,52,0.1);
+        color: white;
+        border-color: rgba(224,0,52,0.3);
+    }
+    .ld-nav-item i { font-size: 1.1rem; width: 20px; text-align: center; }
+    .ld-nav-item.active i { color: var(--ld-red); }
+    .ld-nav-badge {
+        margin-left: auto;
+        background: var(--ld-red);
+        color: white;
+        font-size: 0.65rem;
+        font-weight: 700;
+        padding: 2px 7px;
+        border-radius: 10px;
+    }
+
+    .ld-sidebar-footer {
+        padding: 16px 24px;
+        border-top: 1px solid var(--ld-border);
+    }
+    .ld-sidebar-footer .ld-add-btn {
+        width: 100%;
+        padding: 10px 16px;
+        background: var(--ld-red);
+        color: white;
+        border: none;
+        border-radius: 10px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+    }
+    .ld-sidebar-footer .ld-add-btn:hover {
+        background: #ff1a4d;
+        transform: translateY(-1px);
+        box-shadow: 0 4px 16px var(--ld-red-glow);
+    }
+
+    /* ── Main Content ──────────────────────────────── */
+    .ld-main {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        min-width: 0;
+    }
+    .ld-content {
+        flex: 1;
+        overflow-y: auto;
+        padding: 32px 40px;
+        scroll-behavior: smooth;
+    }
+    .ld-content::-webkit-scrollbar { width: 4px; }
+    .ld-content::-webkit-scrollbar-thumb { background: #333; border-radius: 4px; }
+
+    /* ── Welcome Hero ──────────────────────────────── */
+    .ld-hero {
+        text-align: center;
+        padding: 60px 20px 40px;
+        animation: ldFadeUp 0.6s ease;
+    }
+    @keyframes ldFadeUp {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    .ld-hero-icon {
+        width: 80px;
+        height: 80px;
+        background: linear-gradient(135deg, var(--ld-red) 0%, #a80028 100%);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 24px;
+        position: relative;
+        box-shadow: 0 0 50px var(--ld-red-glow);
+    }
+    .ld-hero-icon i { font-size: 32px; color: white; }
+    .ld-hero-icon::after {
+        content: '';
+        position: absolute;
+        inset: -6px;
+        border-radius: 50%;
+        border: 2px solid rgba(224,0,52,0.3);
+        animation: ldRingPulse 3s ease-in-out infinite;
+    }
+    @keyframes ldRingPulse {
+        0%, 100% { opacity: 0.3; transform: scale(1); }
+        50% { opacity: 0.7; transform: scale(1.06); }
+    }
+    .ld-hero h2 {
+        font-size: 1.8rem;
+        font-weight: 700;
+        margin: 0 0 8px;
+        letter-spacing: 0.02em;
+    }
+    .ld-hero h2 span { color: var(--ld-red); }
+    .ld-hero p {
+        color: var(--ld-text-muted);
+        font-size: 0.95rem;
+        margin: 0 0 36px;
+        line-height: 1.6;
+    }
+
+    .ld-hero-cards {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 14px;
+        max-width: 720px;
+        margin: 0 auto;
+    }
+    .ld-hero-card {
+        background: var(--ld-card);
+        border: 1px solid var(--ld-border);
+        border-radius: var(--ld-radius);
+        padding: 24px 16px;
+        cursor: pointer;
+        transition: all 0.25s;
+        text-align: center;
+        color: var(--ld-text);
+    }
+    .ld-hero-card:hover {
+        border-color: var(--ld-red);
+        background: var(--ld-card-hover);
+        transform: translateY(-3px);
+        box-shadow: 0 8px 24px var(--ld-red-glow);
+    }
+    .ld-hero-card i { font-size: 1.6rem; color: var(--ld-red); display: block; margin-bottom: 10px; }
+    .ld-hero-card strong { display: block; font-size: 0.9rem; margin-bottom: 4px; }
+    .ld-hero-card span { font-size: 0.75rem; color: var(--ld-text-muted); }
+
+    /* ── Panels ─────────────────────────────────────── */
+    .ld-panel { display: none; animation: ldFadeUp 0.35s ease; }
+    .ld-panel.active { display: block; }
+
+    /* ── Panel Header ──────────────────────────────── */
+    .ld-panel-header {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin-bottom: 28px;
+    }
+    .ld-panel-header .icon {
+        width: 44px;
+        height: 44px;
+        background: rgba(224,0,52,0.1);
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.2rem;
+        color: var(--ld-red);
+    }
+    .ld-panel-header h3 {
+        font-size: 1.25rem;
+        font-weight: 700;
+        margin: 0;
+    }
+    .ld-panel-header p {
+        font-size: 0.8rem;
+        color: var(--ld-text-muted);
+        margin: 2px 0 0;
+    }
+
+    /* ── Cards ──────────────────────────────────────── */
+    .ld-card {
+        background: var(--ld-card);
+        border: 1px solid var(--ld-border);
+        border-radius: var(--ld-radius);
+        padding: 24px;
+        margin-bottom: 20px;
+        transition: border-color 0.2s;
+    }
+    .ld-card:hover { border-color: var(--ld-border-light); }
+    .ld-card h5 {
+        font-size: 0.95rem;
+        font-weight: 700;
+        margin: 0 0 4px;
+        color: var(--ld-text);
+    }
+    .ld-card .subtitle {
+        font-size: 0.78rem;
+        color: var(--ld-text-muted);
+        margin: 0 0 20px;
+    }
+
+    /* ── Forms ──────────────────────────────────────── */
+    .ld-form-group { margin-bottom: 18px; }
+    .ld-form-group label {
+        display: block;
+        font-size: 0.7rem;
+        font-weight: 600;
+        color: var(--ld-text-muted);
+        margin-bottom: 6px;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+    }
+    .ld-form-group input, .ld-form-group select, .ld-form-group textarea {
+        width: 100%;
+        padding: 10px 14px;
+        background: #0d0d0d;
+        border: 1px solid var(--ld-border);
+        border-radius: 10px;
+        font-size: 0.88rem;
+        font-family: inherit;
+        color: var(--ld-text);
+        transition: all 0.2s;
+    }
+    .ld-form-group input:focus, .ld-form-group select:focus, .ld-form-group textarea:focus {
+        outline: none;
+        border-color: var(--ld-red);
+        box-shadow: 0 0 0 3px rgba(224,0,52,0.12);
+    }
+    .ld-form-group input::placeholder, .ld-form-group textarea::placeholder { color: var(--ld-text-dim); }
+    .ld-form-group select { cursor: pointer; }
+    .ld-form-group select option { background: #111; }
+    .ld-form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+    /* ── Buttons ────────────────────────────────────── */
+    .ld-btn {
+        padding: 10px 22px;
+        border: none;
+        border-radius: 10px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s;
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        font-family: inherit;
+    }
+    .ld-btn-primary {
+        background: var(--ld-red);
+        color: white;
+    }
+    .ld-btn-primary:hover {
+        background: #ff1a4d;
+        transform: translateY(-1px);
+        box-shadow: 0 4px 16px var(--ld-red-glow);
+    }
+    .ld-btn-secondary {
+        background: var(--ld-card);
+        color: var(--ld-text);
+        border: 1px solid var(--ld-border);
+    }
+    .ld-btn-secondary:hover { background: var(--ld-card-hover); border-color: var(--ld-border-light); }
+    .ld-btn-sm { padding: 6px 14px; font-size: 0.78rem; }
+    .ld-btn-danger { background: rgba(239,68,68,0.1); color: #ef4444; border: 1px solid rgba(239,68,68,0.2); }
+    .ld-btn-danger:hover { background: rgba(239,68,68,0.2); }
+
+    /* ── Badges ─────────────────────────────────────── */
+    .ld-badge {
+        display: inline-block;
+        padding: 3px 10px;
+        border-radius: 20px;
+        font-size: 0.7rem;
+        font-weight: 700;
+    }
+    .ld-badge-green { background: rgba(16,185,129,0.15); color: #34d399; }
+    .ld-badge-yellow { background: rgba(245,158,11,0.15); color: #fbbf24; }
+    .ld-badge-red { background: rgba(239,68,68,0.15); color: #f87171; }
+    .ld-badge-blue { background: rgba(59,130,246,0.15); color: #60a5fa; }
+    .ld-badge-gray { background: rgba(255,255,255,0.06); color: var(--ld-text-muted); }
+
+    /* ── Table ──────────────────────────────────────── */
+    .ld-table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+    .ld-table th {
+        text-align: left;
+        padding: 10px 14px;
+        font-size: 0.68rem;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--ld-text-dim);
+        border-bottom: 1px solid var(--ld-border);
+        white-space: nowrap;
+    }
+    .ld-table td {
+        padding: 12px 14px;
+        border-bottom: 1px solid var(--ld-border);
+        vertical-align: middle;
+        color: var(--ld-text);
+    }
+    .ld-table tr:hover { background: rgba(255,255,255,0.02); }
+
+    /* ── Score Elements ─────────────────────────────── */
+    .ld-score-ring {
+        position: relative;
+        width: 140px;
+        height: 140px;
+        margin: 0 auto 16px;
+    }
+    .ld-score-ring svg { transform: rotate(-90deg); }
+    .ld-score-ring .score-value {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+    }
+    .ld-score-ring .score-number {
+        font-size: 2.4rem;
+        font-weight: 800;
+        line-height: 1;
+    }
+    .ld-score-ring .score-label {
+        font-size: 0.7rem;
+        color: var(--ld-text-muted);
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+    }
+
+    .ld-score-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+        gap: 10px;
+        margin: 16px 0;
+    }
+    .ld-score-tile {
+        text-align: center;
+        padding: 16px 12px;
+        background: #0d0d0d;
+        border: 1px solid var(--ld-border);
+        border-radius: 12px;
+        transition: all 0.2s;
+    }
+    .ld-score-tile:hover { border-color: var(--ld-border-light); }
+    .ld-score-tile .val { font-size: 1.6rem; font-weight: 800; line-height: 1; }
+    .ld-score-tile .lbl { font-size: 0.72rem; color: var(--ld-text-muted); margin-top: 4px; }
+
+    /* ── Business Items ─────────────────────────────── */
+    .ld-biz-item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 16px 18px;
+        background: #0d0d0d;
+        border: 1px solid var(--ld-border);
+        border-radius: 12px;
+        margin-bottom: 10px;
+        cursor: pointer;
+        transition: all 0.2s;
+    }
+    .ld-biz-item:hover {
+        border-color: var(--ld-red);
+        background: rgba(224,0,52,0.04);
+        transform: translateX(4px);
+    }
+    .ld-biz-item.selected { border-color: var(--ld-red); background: rgba(224,0,52,0.06); }
+    .ld-biz-name { font-weight: 700; font-size: 0.9rem; color: var(--ld-text); }
+    .ld-biz-meta { font-size: 0.75rem; color: var(--ld-text-muted); margin-top: 2px; }
+
+    /* ── Recommendations ───────────────────────────── */
+    .ld-rec {
+        padding: 14px 16px;
+        border-radius: 10px;
+        margin-bottom: 10px;
+        font-size: 0.82rem;
+        border-left: 3px solid;
+        color: var(--ld-text);
+        line-height: 1.6;
+    }
+    .ld-rec-critical { background: rgba(239,68,68,0.08); border-color: #ef4444; }
+    .ld-rec-warning { background: rgba(245,158,11,0.08); border-color: #f59e0b; }
+    .ld-rec-important { background: rgba(59,130,246,0.08); border-color: #3b82f6; }
+    .ld-rec-info { background: rgba(255,255,255,0.03); border-color: #555; }
+    .ld-rec-action {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        padding: 5px 12px;
+        margin-top: 8px;
+        background: var(--ld-red);
+        color: white;
+        border: none;
+        border-radius: 8px;
+        font-size: 0.72rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.2s;
+    }
+    .ld-rec-action:hover { background: #ff1a4d; transform: translateY(-1px); }
+
+    /* ── Competitor Bars ────────────────────────────── */
+    .ld-comp-bar { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+    .ld-comp-rank { flex: 0 0 24px; font-size: 0.78rem; font-weight: 700; color: var(--ld-text-muted); }
+    .ld-comp-name { flex: 0 0 180px; font-size: 0.82rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--ld-text); }
+    .ld-comp-fill { flex: 1; height: 24px; background: rgba(255,255,255,0.04); border-radius: 6px; overflow: hidden; }
+    .ld-comp-fill-inner { height: 100%; border-radius: 6px; background: linear-gradient(90deg, var(--ld-red), #ff4d6d); transition: width 0.6s ease; }
+    .ld-comp-count { flex: 0 0 50px; font-size: 0.78rem; font-weight: 700; color: var(--ld-text-muted); text-align: right; }
+
+    /* ── Gap Analysis ──────────────────────────────── */
+    .ld-gap-card {
+        background: rgba(239,68,68,0.06);
+        border: 1px solid rgba(239,68,68,0.15);
+        border-radius: 12px;
+        padding: 16px 18px;
+        margin-bottom: 10px;
+    }
+    .ld-gap-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+    .ld-gap-header strong { font-size: 0.82rem; color: var(--ld-text); }
+    .ld-gap-detail { font-size: 0.78rem; color: var(--ld-text-muted); line-height: 1.6; }
+    .ld-gap-detail .label { font-weight: 700; color: var(--ld-text); }
+
+    /* ── Prompt Cards ──────────────────────────────── */
+    .ld-prompt-card {
+        background: #0d0d0d;
+        border: 1px solid var(--ld-border);
+        border-radius: 12px;
+        padding: 14px 16px;
+        margin-bottom: 10px;
+        transition: border-color 0.2s;
+    }
+    .ld-prompt-card:hover { border-color: var(--ld-border-light); }
+    .ld-prompt-query { font-size: 0.88rem; font-weight: 600; color: var(--ld-text); margin-bottom: 4px; }
+    .ld-prompt-intent { font-size: 0.78rem; color: var(--ld-text-muted); margin-bottom: 4px; }
+    .ld-prompt-idea { font-size: 0.78rem; color: #ff6b8a; font-weight: 600; display: flex; align-items: center; gap: 4px; }
+
+    /* ── Content Preview ───────────────────────────── */
+    .ld-content-preview {
+        font-size: 0.85rem;
+        line-height: 1.7;
+        max-height: 400px;
+        overflow-y: auto;
+        word-wrap: break-word;
+        color: var(--ld-text);
+    }
+    .ld-content-preview h1,.ld-content-preview h2,.ld-content-preview h3,.ld-content-preview h4 {
+        font-size: 0.9rem; font-weight: 700; margin: 14px 0 6px; border-bottom: 1px solid var(--ld-border); padding-bottom: 4px; color: var(--ld-text);
+    }
+    .ld-content-preview h1 { font-size: 0.95rem; }
+    .ld-content-preview p { margin: 6px 0; }
+    .ld-content-preview ul,.ld-content-preview ol { padding-left: 20px; margin: 6px 0; }
+    .ld-content-preview a { color: #ff6b8a; text-decoration: none; }
+
+    /* ── Engine Checks ─────────────────────────────── */
+    .ld-engine-checks { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    .ld-engine-checks label {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 14px;
+        border: 1px solid var(--ld-border);
+        border-radius: 10px;
+        cursor: pointer;
+        transition: all 0.2s;
+        color: var(--ld-text);
+        font-size: 0.82rem;
+    }
+    .ld-engine-checks label:hover { background: var(--ld-card); border-color: var(--ld-border-light); }
+    .ld-engine-checks input { accent-color: var(--ld-red); width: 16px; height: 16px; }
+    .eng-emoji { font-size: 1.1rem; }
+    .eng-sub { font-size: 0.68rem; color: var(--ld-text-dim); margin-left: 2px; }
+
+    /* ── Chip Input ─────────────────────────────────── */
+    .ld-chip-input-wrap {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 5px;
+        padding: 8px 12px;
+        background: #0d0d0d;
+        border: 1px solid var(--ld-border);
+        border-radius: 10px;
+        min-height: 42px;
+        cursor: text;
+        transition: all 0.2s;
+    }
+    .ld-chip-input-wrap:focus-within { border-color: var(--ld-red); box-shadow: 0 0 0 3px rgba(224,0,52,0.12); }
+    .ld-chip-input {
+        border: none;
+        outline: none;
+        font-size: 0.85rem;
+        flex: 1;
+        min-width: 120px;
+        padding: 4px;
+        background: transparent;
+        color: var(--ld-text);
+        font-family: inherit;
+    }
+    .ld-chip-input::placeholder { color: var(--ld-text-dim); }
+    .ld-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        padding: 4px 12px;
+        background: rgba(224,0,52,0.1);
+        border: 1px solid rgba(224,0,52,0.2);
+        border-radius: 8px;
+        font-size: 0.78rem;
+        font-weight: 600;
+        color: #ff6b8a;
+    }
+    .ld-chip .remove { cursor: pointer; font-size: 0.88rem; opacity: 0.6; }
+    .ld-chip .remove:hover { opacity: 1; }
+
+    /* ── Empty State ────────────────────────────────── */
+    .ld-empty {
+        text-align: center;
+        padding: 48px 20px;
+        color: var(--ld-text-dim);
+    }
+    .ld-empty i { font-size: 2rem; margin-bottom: 12px; display: block; color: var(--ld-text-dim); }
+
+    /* ── Spinner ────────────────────────────────────── */
+    .ld-spinner {
+        display: inline-block;
+        width: 18px;
+        height: 18px;
+        border: 2px solid var(--ld-border);
+        border-top-color: var(--ld-red);
+        border-radius: 50%;
+        animation: ld-spin 0.6s linear infinite;
+    }
+    @keyframes ld-spin { to { transform: rotate(360deg); } }
+
+    /* ── Modal ──────────────────────────────────────── */
+    .ld-modal-overlay {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(0,0,0,0.7);
+        backdrop-filter: blur(4px);
+        z-index: 9000;
+        align-items: center;
+        justify-content: center;
+    }
+    .ld-modal-overlay.open { display: flex; }
+    .ld-modal {
+        background: var(--ld-surface);
+        border: 1px solid var(--ld-border);
+        border-radius: 16px;
+        padding: 28px;
+        width: 90%;
+        max-width: 560px;
+        max-height: 85vh;
+        overflow-y: auto;
+        box-shadow: 0 16px 64px rgba(0,0,0,0.5);
+        animation: ldModalIn 0.25s ease;
+    }
+    @keyframes ldModalIn {
+        from { opacity: 0; transform: scale(0.95) translateY(10px); }
+        to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .ld-modal h4 {
+        font-size: 1.1rem;
+        font-weight: 700;
+        margin-bottom: 20px;
+        color: var(--ld-text);
+    }
+
+    /* ── Stats Row ─────────────────────────────────── */
+    .ld-stats-row {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 12px;
+        margin-bottom: 24px;
+    }
+    .ld-stat {
+        background: var(--ld-card);
+        border: 1px solid var(--ld-border);
+        border-radius: 12px;
+        padding: 18px 16px;
+        text-align: center;
+        transition: border-color 0.2s;
+    }
+    .ld-stat:hover { border-color: var(--ld-border-light); }
+    .ld-stat .val { font-size: 1.4rem; font-weight: 800; line-height: 1; }
+    .ld-stat .lbl { font-size: 0.68rem; color: var(--ld-text-muted); margin-top: 4px; text-transform: uppercase; letter-spacing: 0.06em; }
+
+    /* ── Mobile ─────────────────────────────────────── */
+    @media (max-width: 991px) {
+        .ld-sidebar {
+            position: fixed;
+            top: 62px;
+            left: 0;
+            bottom: 0;
+            z-index: 100;
+            transform: translateX(-100%);
+            box-shadow: 4px 0 24px rgba(0,0,0,0.5);
+            transition: transform 0.3s ease;
+        }
+        .ld-sidebar.open { transform: translateX(0); }
+        .ld-content { padding: 20px 16px; }
+        .ld-form-row { grid-template-columns: 1fr; }
+        .ld-engine-checks { grid-template-columns: 1fr; }
+        .ld-hero-cards { grid-template-columns: 1fr; }
+        .ld-stats-row { grid-template-columns: 1fr 1fr; }
+    }
+    .ld-mobile-toggle {
+        position: absolute;
+        top: 16px;
+        left: 16px;
+        z-index: 20;
+        background: var(--ld-card);
+        border: 1px solid var(--ld-border);
+        color: white;
+        border-radius: 10px;
+        width: 40px;
+        height: 40px;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+    }
+    @media (max-width: 991px) { .ld-mobile-toggle { display: flex; } }
+
+    /* ── Chart Container ───────────────────────────── */
+    .ld-chart-wrap { position: relative; height: 280px; width: 100%; }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="ld-wrapper">
+    <!-- Sidebar -->
+    <aside class="ld-sidebar" id="ldSidebar">
+        <div class="ld-sidebar-header">
+            <h3><i class="bi bi-geo-alt-fill"></i> Local Discovery</h3>
+            <p>AI Visibility Intelligence</p>
+        </div>
+        <div class="ld-nav">
+            <button class="ld-nav-item active" data-tab="business"><i class="bi bi-building"></i> Stores</button>
+            <button class="ld-nav-item" data-tab="scan"><i class="bi bi-radar"></i> Scan</button>
+            <button class="ld-nav-item" data-tab="results"><i class="bi bi-graph-up-arrow"></i> Results</button>
+            <button class="ld-nav-item" data-tab="competitors"><i class="bi bi-people-fill"></i> Competitors</button>
+            <button class="ld-nav-item" data-tab="content"><i class="bi bi-file-earmark-richtext"></i> Content</button>
+            <button class="ld-nav-item" data-tab="history"><i class="bi bi-clock-history"></i> History</button>
+        </div>
+        <div class="ld-sidebar-footer">
+            <button class="ld-add-btn" onclick="openBizModal()">
+                <i class="bi bi-plus-circle"></i> Add Store
+            </button>
+        </div>
+    </aside>
+
+    <!-- Main -->
+    <main class="ld-main" style="position:relative;">
+        <button class="ld-mobile-toggle d-lg-none" onclick="document.getElementById('ldSidebar').classList.toggle('open')">
+            <i class="bi bi-layout-sidebar"></i>
+        </button>
+
+        <div class="ld-content">
+            <!-- WELCOME HERO (shown when no businesses) -->
+            <div id="ldHero" class="ld-hero" style="display:none;">
+                <div class="ld-hero-icon"><i class="bi bi-geo-alt-fill"></i></div>
+                <h2>AI <span>Visibility</span> Intelligence</h2>
+                <p>Discover how AI assistants see The Perfume Shop across cities.<br>Scan, analyze, and optimize your presence on ChatGPT, Claude, Gemini & more.</p>
+                <div class="ld-hero-cards">
+                    <div class="ld-hero-card" onclick="openBizModal()">
+                        <i class="bi bi-building"></i>
+                        <strong>Add a Store</strong>
+                        <span>Register a store profile to start</span>
+                    </div>
+                    <div class="ld-hero-card" onclick="switchTab('scan')">
+                        <i class="bi bi-radar"></i>
+                        <strong>Run AI Scan</strong>
+                        <span>Check visibility across 9 AI engines</span>
+                    </div>
+                    <div class="ld-hero-card" onclick="switchTab('content')">
+                        <i class="bi bi-magic"></i>
+                        <strong>Generate Content</strong>
+                        <span>Create AI-optimized local content</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- BUSINESS TAB -->
+            <div class="ld-panel active" id="panel-business">
+                <div class="ld-panel-header">
+                    <div class="icon"><i class="bi bi-building"></i></div>
+                    <div>
+                        <h3>Your Stores</h3>
+                        <p>Manage store profiles for AI visibility scanning</p>
+                    </div>
+                </div>
+                <div id="bizList" class="ld-biz-list"></div>
+            </div>
+
+            <!-- SCAN TAB -->
+            <div class="ld-panel" id="panel-scan">
+                <div class="ld-panel-header">
+                    <div class="icon"><i class="bi bi-radar"></i></div>
+                    <div>
+                        <h3>AI Visibility Scan</h3>
+                        <p>Scan your store across AI engines and cities</p>
+                    </div>
+                </div>
+                <div class="ld-card">
+                    <div class="ld-form-group">
+                        <label>Store</label>
+                        <select id="scanBiz"></select>
+                    </div>
+                    <div class="ld-form-group">
+                        <label>Locations <span style="font-weight:400;opacity:0.6;">— cities, regions. Press Enter to add.</span></label>
+                        <div class="ld-chip-input-wrap" id="scanCitiesWrap">
+                            <input class="ld-chip-input" id="scanCityInput" placeholder="e.g. London, UK">
+                        </div>
+                    </div>
+                    <div class="ld-form-group">
+                        <label>AI Models to Check</label>
+                        <div class="ld-engine-checks" id="engineChecks">
+                            <label><input type="checkbox" value="claude" checked><span class="eng-emoji">&#x1F7E0;</span><span>Claude Sonnet</span><span class="eng-sub">(Bedrock)</span></label>
+                            <label><input type="checkbox" value="chatgpt" checked><span class="eng-emoji">&#x1F916;</span><span>ChatGPT</span><span class="eng-sub">(GPT-4.1)</span></label>
+                            <label><input type="checkbox" value="perplexity"><span class="eng-emoji">&#x1F50D;</span><span>Perplexity</span><span class="eng-sub">(Sonar Pro)</span></label>
+                            <label><input type="checkbox" value="gemini"><span class="eng-emoji">&#x1F4CD;</span><span>Gemini</span><span class="eng-sub">(Maps Grounded)</span></label>
+                            <label><input type="checkbox" value="ai_overviews"><span class="eng-emoji">&#x1F50E;</span><span>AI Overviews</span><span class="eng-sub">(Search-grounded)</span></label>
+                            <label><input type="checkbox" value="ai_mode"><span class="eng-emoji">&#x2728;</span><span>Google AI Mode</span><span class="eng-sub">(Gemini Pro + Search)</span></label>
+                            <label><input type="checkbox" value="metaai"><span class="eng-emoji">&#x267E;</span><span>Meta AI</span><span class="eng-sub">(Llama 405B)</span></label>
+                            <label><input type="checkbox" value="llama"><span class="eng-emoji">&#x1F999;</span><span>Meta Llama 3</span><span class="eng-sub">(Bedrock)</span></label>
+                            <label><input type="checkbox" value="mistral"><span class="eng-emoji">&#x1F310;</span><span>Mistral</span><span class="eng-sub">(Bedrock)</span></label>
+                        </div>
+                    </div>
+                    <div id="scanStatus" style="margin-bottom:16px;display:none;"></div>
+                    <button class="ld-btn ld-btn-primary" id="startScanBtn" onclick="startScan()">
+                        <i class="bi bi-rocket-takeoff"></i> Start Scan
+                    </button>
+                </div>
+
+                <div class="ld-card">
+                    <h5><i class="bi bi-lightbulb" style="color:#fbbf24;"></i> AI Prompt Intelligence</h5>
+                    <div class="subtitle">Discover what people are asking AI assistants about perfume shops in a city.</div>
+                    <div class="ld-form-row">
+                        <div class="ld-form-group"><label>Store</label><select id="promptBiz"></select></div>
+                        <div class="ld-form-group"><label>City</label><input id="promptCity" placeholder="e.g. London, UK"></div>
+                    </div>
+                    <button class="ld-btn ld-btn-primary" id="discoverBtn" onclick="discoverPrompts()">
+                        <i class="bi bi-search"></i> Discover Prompts
+                    </button>
+                    <div id="promptResults" style="margin-top:16px;"></div>
+                </div>
+            </div>
+
+            <!-- RESULTS TAB -->
+            <div class="ld-panel" id="panel-results">
+                <div id="resultsContent">
+                    <div class="ld-empty"><i class="bi bi-graph-up-arrow"></i>Select a scan from History to view results, or run a new scan.</div>
+                </div>
+            </div>
+
+            <!-- COMPETITORS TAB -->
+            <div class="ld-panel" id="panel-competitors">
+                <div id="competitorsContent">
+                    <div class="ld-empty"><i class="bi bi-people-fill"></i>Run a scan first to see which competitors AI engines recommend instead of you.</div>
+                </div>
+            </div>
+
+            <!-- CONTENT TAB -->
+            <div class="ld-panel" id="panel-content">
+                <div class="ld-panel-header">
+                    <div class="icon"><i class="bi bi-magic"></i></div>
+                    <div>
+                        <h3>Content Generator</h3>
+                        <p>Create AI-optimized content to boost your local visibility</p>
+                    </div>
+                </div>
+                <div class="ld-card">
+                    <div class="ld-form-row">
+                        <div class="ld-form-group"><label>Store</label><select id="contentBiz"></select></div>
+                        <div class="ld-form-group">
+                            <label>Content Type</label>
+                            <select id="contentType">
+                                <option value="landing_page">Landing Page</option>
+                                <option value="faq">Local FAQ</option>
+                                <option value="blog">Blog Post</option>
+                                <option value="social_post">Social Post</option>
+                                <option value="video_script">Video Script</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="ld-form-row">
+                        <div class="ld-form-group"><label>City</label><input id="contentCity" placeholder="e.g. London, UK"></div>
+                        <div class="ld-form-group"><label>Topic / Platform (optional)</label><input id="contentExtra" placeholder="e.g. Best perfume shop in London"></div>
+                    </div>
+                    <button class="ld-btn ld-btn-primary" id="genBtn" onclick="generateContent()"><i class="bi bi-magic"></i> Generate</button>
+                </div>
+                <div id="contentResult" style="display:none;" class="ld-card">
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+                        <h5 id="contentTitle" style="margin:0;"></h5>
+                        <div style="display:flex;gap:8px;">
+                            <button class="ld-btn ld-btn-sm ld-btn-secondary" onclick="copyContent()"><i class="bi bi-clipboard"></i> Copy</button>
+                            <button class="ld-btn ld-btn-sm ld-btn-primary" onclick="publishContent()" id="publishBtn"><i class="bi bi-globe"></i> Publish</button>
+                        </div>
+                    </div>
+                    <div class="ld-content-preview" id="contentBody"></div>
+                </div>
+                <div class="ld-card">
+                    <h5>Content Library</h5>
+                    <div id="contentLibrary"></div>
+                </div>
+            </div>
+
+            <!-- HISTORY TAB -->
+            <div class="ld-panel" id="panel-history">
+                <div class="ld-panel-header">
+                    <div class="icon"><i class="bi bi-clock-history"></i></div>
+                    <div>
+                        <h3>Scan History</h3>
+                        <p>Track your AI visibility score over time</p>
+                    </div>
+                </div>
+                <div class="ld-card">
+                    <div class="ld-form-group" style="max-width:300px;">
+                        <label>Filter by Store</label>
+                        <select id="historyBiz" onchange="loadHistory()"></select>
+                    </div>
+                    <div id="trendChartWrap" style="display:none;margin-bottom:20px;">
+                        <div class="ld-chart-wrap"><canvas id="trendChart"></canvas></div>
+                    </div>
+                    <div id="historyList"></div>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+
+<!-- BUSINESS MODAL -->
+<div class="ld-modal-overlay" id="bizModal">
+    <div class="ld-modal">
+        <h4 id="bizModalTitle">Add Store</h4>
+        <input type="hidden" id="bizEditId">
+        <div class="ld-form-row">
+            <div class="ld-form-group"><label>Store Name *</label><input id="bizName" placeholder="The Perfume Shop - Oxford Street"></div>
+            <div class="ld-form-group"><label>Category *</label><input id="bizCategory" placeholder="perfume retailer" value="perfume retailer"></div>
+        </div>
+        <div id="ld-brand-mismatch" style="display:none;padding:12px 14px;background:rgba(239,68,68,0.1);border:1px solid rgba(239,68,68,0.3);border-radius:10px;font-size:0.82rem;color:#f87171;margin-bottom:14px;">
+            <i class="bi bi-exclamation-octagon" style="margin-right:6px;"></i>
+            <span id="ld-mismatch-msg"></span>
+            <button onclick="ldApplyLocked()" style="margin-left:8px;padding:4px 12px;background:var(--ld-red);color:white;border:none;border-radius:6px;font-size:0.72rem;font-weight:600;cursor:pointer;">Use Correct Category</button>
+        </div>
+        <div class="ld-form-row">
+            <div class="ld-form-group"><label>Website</label><input id="bizWebsite" placeholder="https://www.theperfumeshop.com" value="https://www.theperfumeshop.com"></div>
+            <div class="ld-form-group" style="position:relative;">
+                <label>Primary City</label>
+                <input id="bizPrimaryCity" placeholder="London, UK" autocomplete="off">
+                <div id="bizPrimaryCityAC" style="display:none;position:absolute;left:0;right:0;top:100%;background:#111;border:1px solid var(--ld-border);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.5);max-height:200px;overflow-y:auto;z-index:100;"></div>
+            </div>
+        </div>
+        <div class="ld-form-group">
+            <label>Service Areas <span style="font-weight:400;opacity:0.6;">— cities, regions (press Enter)</span></label>
+            <div class="ld-chip-input-wrap" id="bizAreasWrap">
+                <input class="ld-chip-input" id="bizAreaInput" placeholder="e.g. London, Manchester, Birmingham">
+            </div>
+        </div>
+        <div class="ld-form-group">
+            <label>Brand Aliases (press Enter)</label>
+            <div class="ld-chip-input-wrap" id="bizAliasesWrap">
+                <input class="ld-chip-input" id="bizAliasInput" placeholder="e.g. TPS">
+            </div>
+        </div>
+        <div class="ld-form-group">
+            <label>Competitors (press Enter)</label>
+            <div class="ld-chip-input-wrap" id="bizCompetitorsWrap">
+                <input class="ld-chip-input" id="bizCompInput" placeholder="e.g. Boots, Superdrug, John Lewis">
+            </div>
+        </div>
+        <div class="ld-form-group">
+            <label>Extra Context</label>
+            <textarea id="bizExtraContext" rows="2" placeholder="e.g. 200+ stores across the UK, part of AS Watson Group"></textarea>
+        </div>
+        <div style="display:flex;gap:10px;margin-top:20px;">
+            <button class="ld-btn ld-btn-primary" onclick="saveBusiness()">Save Store</button>
+            <button class="ld-btn ld-btn-secondary" onclick="closeBizModal()">Cancel</button>
+            <button class="ld-btn ld-btn-danger" id="bizDeleteBtn" style="display:none;margin-left:auto;" onclick="deleteBusiness()"><i class="bi bi-trash"></i> Delete</button>
+        </div>
+    </div>
+</div>
+
+<!-- PROBE DETAIL MODAL -->
+<div class="ld-modal-overlay" id="probeModal">
+    <div class="ld-modal" style="max-width:700px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+            <h4 style="margin:0;" id="probeModalTitle">Probe Detail</h4>
+            <button class="ld-btn ld-btn-sm ld-btn-secondary" onclick="closeProbeModal()" style="border-radius:50%;width:32px;height:32px;padding:0;justify-content:center;">&times;</button>
+        </div>
+        <div style="margin-bottom:14px;padding:12px 14px;background:#0d0d0d;border-radius:10px;border:1px solid var(--ld-border);">
+            <span style="font-size:0.68rem;text-transform:uppercase;color:var(--ld-text-muted);letter-spacing:0.08em;">Prompt</span>
+            <div id="probePrompt" style="font-size:0.88rem;color:var(--ld-text);margin-top:4px;"></div>
+        </div>
+        <div class="ld-content-preview" id="probeResponse"></div>
+        <div id="probeSources" style="display:none;"></div>
+    </div>
+</div>
+
+<!-- CONTENT VIEW MODAL -->
+<div class="ld-modal-overlay" id="contentViewModal">
+    <div class="ld-modal" style="max-width:800px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+            <h4 style="margin:0;" id="contentViewTitle">Content Preview</h4>
+            <button class="ld-btn ld-btn-sm ld-btn-secondary" onclick="document.getElementById('contentViewModal').classList.remove('open')" style="border-radius:50%;width:32px;height:32px;padding:0;justify-content:center;">&times;</button>
+        </div>
+        <div class="ld-content-preview" id="contentViewBody" style="max-height:60vh;"></div>
+    </div>
+</div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+var API = TPS_BASE.replace(/\/$/, '') + '/api/local';
+var businesses = [];
+var currentScanId = null;
+var currentScanBizId = null;
+var lastGenContentId = null;
+var trendChartInstance = null;
+var engLabels = {claude:'Claude',gemini:'Gemini',chatgpt:'ChatGPT',perplexity:'Perplexity',llama:'Llama',mistral:'Mistral',metaai:'Meta AI',ai_overviews:'AI Overviews',ai_mode:'AI Mode'};
+
+function renderMd(text) {
+    if (!text) return '';
+    if (typeof marked !== 'undefined') return marked.parse ? marked.parse(text) : marked(text);
+    return text.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\n/g,'<br>');
+}
+
+// ── Helpers ──
+function fmtDate(iso) {
+    try { var d = new Date(iso); return isNaN(d) ? iso : d.toLocaleString(undefined, {month:'short', day:'numeric', year:'numeric', hour:'numeric', minute:'2-digit', hour12:true}); } catch(e) { return iso; }
+}
+function scoreColor(s) { return s >= 70 ? '#34d399' : s >= 40 ? '#fbbf24' : '#f87171'; }
+function scoreBadge(s) {
+    if (s == null) return '<span class="ld-badge ld-badge-gray">-</span>';
+    var cls = s >= 70 ? 'ld-badge-green' : s >= 40 ? 'ld-badge-yellow' : 'ld-badge-red';
+    return '<span class="ld-badge '+cls+'">'+s+'/100</span>';
+}
+function api(path, opts) {
+    opts = opts || {};
+    opts.headers = Object.assign({'Content-Type':'application/json','X-Requested-With':'XMLHttpRequest'}, opts.headers||{});
+    return fetch(API + path, opts).then(function(r){
+        if (!r.ok) return r.text().then(function(t){ try { return JSON.parse(t); } catch(e) { return {ok:false, error:'Server error ('+r.status+')'}; } });
+        return r.json();
+    }).catch(function(e){ return {ok:false, error:'Network error: '+e.message}; });
+}
+
+// ── City Autocomplete ──
+var CITY_LIST = [
+    'London, UK','Manchester, UK','Birmingham, UK','Leeds, UK','Glasgow, UK','Liverpool, UK',
+    'Edinburgh, UK','Bristol, UK','Sheffield, UK','Newcastle, UK','Nottingham, UK','Leicester, UK',
+    'Brighton, UK','Cardiff, UK','Belfast, UK','Aberdeen, UK','Cambridge, UK','Oxford, UK',
+    'Southampton, UK','Plymouth, UK','Coventry, UK','Reading, UK','York, UK','Bath, UK',
+    'Exeter, UK','Canterbury, UK','Chester, UK','Swansea, UK','Dundee, UK',
+    'New York, NY','Los Angeles, CA','Chicago, IL','Houston, TX','Phoenix, AZ','San Francisco, CA',
+    'Seattle, WA','Denver, CO','Nashville, TN','Boston, MA','Miami, FL','Atlanta, GA',
+    'Dallas, TX','Austin, TX','Portland, OR','Las Vegas, NV','Washington, DC',
+    'Toronto, Canada','Vancouver, Canada','Montreal, Canada',
+    'Sydney, Australia','Melbourne, Australia','Brisbane, Australia',
+    'Dubai, UAE','Abu Dhabi, UAE','Singapore','Hong Kong',
+    'Paris, France','Berlin, Germany','Madrid, Spain','Rome, Italy','Amsterdam, Netherlands',
+    'Dublin, Ireland','Lisbon, Portugal','Stockholm, Sweden','Copenhagen, Denmark',
+    'Mumbai, India','Delhi, India','Bangalore, India',
+];
+
+// ── Chip Inputs ──
+function setupChipInput(wrapId, inputId, enableAutocomplete) {
+    var wrap = document.getElementById(wrapId);
+    var input = document.getElementById(inputId);
+    var dropdown = null;
+    var selectedIdx = -1;
+    if (enableAutocomplete) {
+        dropdown = document.createElement('div');
+        dropdown.style.cssText = 'display:none;position:absolute;left:0;right:0;top:100%;background:#111;border:1px solid #222;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.5);max-height:200px;overflow-y:auto;z-index:100;';
+        wrap.style.position = 'relative';
+        wrap.appendChild(dropdown);
+    }
+    function showSuggestions(query) {
+        if (!dropdown || !query || query.length < 2) { if (dropdown) dropdown.style.display = 'none'; return; }
+        var q = query.toLowerCase();
+        var matches = CITY_LIST.filter(function(c) { return c.toLowerCase().indexOf(q) !== -1; }).slice(0, 8);
+        if (!matches.length) { dropdown.style.display = 'none'; return; }
+        selectedIdx = -1;
+        dropdown.innerHTML = matches.map(function(m, i) {
+            var hl = m.replace(new RegExp('(' + query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'gi'), '<strong style="color:#ff6b8a;">$1</strong>');
+            return '<div class="ld-ac-item" data-idx="'+i+'" style="padding:10px 14px;cursor:pointer;font-size:0.82rem;color:#ccc;transition:background 0.15s;" onmouseenter="this.style.background=\'#1a1a1a\'" onmouseleave="this.style.background=\'transparent\'">'+hl+'</div>';
+        }).join('');
+        dropdown.style.display = 'block';
+        dropdown.querySelectorAll('.ld-ac-item').forEach(function(item) {
+            item.addEventListener('mousedown', function(e) {
+                e.preventDefault(); addChip(wrapId, inputId, matches[parseInt(item.dataset.idx)]);
+                input.value = ''; dropdown.style.display = 'none';
+            });
+        });
+    }
+    wrap.addEventListener('click', function(){ input.focus(); });
+    input.addEventListener('input', function() { showSuggestions(input.value.trim()); });
+    input.addEventListener('blur', function() { setTimeout(function(){ if (dropdown) dropdown.style.display = 'none'; }, 150); });
+    input.addEventListener('keydown', function(e){
+        if (dropdown && dropdown.style.display !== 'none') {
+            var items = dropdown.querySelectorAll('.ld-ac-item');
+            if (e.key === 'ArrowDown') { e.preventDefault(); selectedIdx = Math.min(selectedIdx+1, items.length-1); items.forEach(function(it,i){ it.style.background = i===selectedIdx?'#1a1a1a':'transparent'; }); return; }
+            if (e.key === 'ArrowUp') { e.preventDefault(); selectedIdx = Math.max(selectedIdx-1, 0); items.forEach(function(it,i){ it.style.background = i===selectedIdx?'#1a1a1a':'transparent'; }); return; }
+            if (e.key === 'Enter' && selectedIdx >= 0 && items[selectedIdx]) { e.preventDefault(); items[selectedIdx].dispatchEvent(new Event('mousedown')); return; }
+        }
+        if ((e.key === 'Enter' || e.key === ',') && input.value.trim()) {
+            e.preventDefault(); addChip(wrapId, inputId, input.value.trim()); input.value = '';
+            if (dropdown) dropdown.style.display = 'none';
+        }
+        if (e.key === 'Backspace' && !input.value) {
+            var chips = wrap.querySelectorAll('.ld-chip');
+            if (chips.length) chips[chips.length-1].remove();
+        }
+    });
+}
+function addChip(wrapId, inputId, val) {
+    var wrap = document.getElementById(wrapId);
+    var input = document.getElementById(inputId);
+    var chip = document.createElement('span');
+    chip.className = 'ld-chip';
+    chip.innerHTML = val + ' <span class="remove" onclick="this.parentElement.remove()">&times;</span>';
+    chip.dataset.value = val;
+    wrap.insertBefore(chip, input);
+}
+function getChips(wrapId) { return Array.from(document.querySelectorAll('#'+wrapId+' .ld-chip')).map(function(c){ return c.dataset.value; }); }
+function clearChips(wrapId) { document.querySelectorAll('#'+wrapId+' .ld-chip').forEach(function(c){ c.remove(); }); }
+
+// ── Tabs ──
+function switchTab(tabName) {
+    document.querySelectorAll('.ld-nav-item').forEach(function(t){ t.classList.remove('active'); });
+    document.querySelectorAll('.ld-panel').forEach(function(p){ p.classList.remove('active'); });
+    var navItem = document.querySelector('.ld-nav-item[data-tab="'+tabName+'"]');
+    if (navItem) { navItem.classList.add('active'); document.getElementById('panel-'+tabName).classList.add('active'); history.replaceState(null, '', '#'+tabName); }
+    if (tabName === 'history') loadHistory();
+    if (tabName === 'content') loadContentLibrary();
+    // Close mobile sidebar
+    document.getElementById('ldSidebar').classList.remove('open');
+}
+document.querySelectorAll('.ld-nav-item').forEach(function(item){ item.addEventListener('click', function(){ switchTab(item.dataset.tab); }); });
+function _restoreTabFromHash() {
+    var hash = window.location.hash.replace('#','');
+    if (hash && document.querySelector('.ld-nav-item[data-tab="'+hash+'"]')) switchTab(hash);
+}
+
+// ── Business CRUD ──
+function loadBusinesses() {
+    api('/businesses').then(function(d){
+        if (!d.ok) return;
+        businesses = d.businesses;
+        renderBizList(); populateBizSelects(); loadContentLibrary(); _restoreTabFromHash();
+        // Show/hide hero
+        document.getElementById('ldHero').style.display = businesses.length ? 'none' : 'block';
+    });
+}
+function renderBizList() {
+    var el = document.getElementById('bizList');
+    if (!businesses.length) { el.innerHTML = ''; return; }
+    el.innerHTML = businesses.map(function(b){
+        var areas = (b.service_areas||[]).join(', ') || b.primary_city || 'No cities';
+        return '<div class="ld-biz-item" onclick="openBizModal('+b.id+')"><div><div class="ld-biz-name">'+b.name+'</div><div class="ld-biz-meta">'+b.category+' &mdash; '+areas+'</div></div><div style="display:flex;align-items:center;gap:10px;">'+scoreBadge(b.latest_score)+'<span class="ld-badge ld-badge-gray">'+b.scan_count+' scans</span></div></div>';
+    }).join('');
+}
+function populateBizSelects() {
+    var html = businesses.map(function(b){ return '<option value="'+b.id+'">'+b.name+'</option>'; }).join('');
+    ['scanBiz','contentBiz','historyBiz','promptBiz'].forEach(function(id){
+        var el = document.getElementById(id);
+        if (el) el.innerHTML = html || '<option value="">No stores</option>';
+    });
+}
+function openBizModal(id) {
+    document.getElementById('bizEditId').value = '';
+    document.getElementById('bizName').value = '';
+    document.getElementById('bizCategory').value = 'perfume retailer';
+    document.getElementById('bizWebsite').value = 'https://www.theperfumeshop.com';
+    document.getElementById('bizPrimaryCity').value = '';
+    document.getElementById('bizExtraContext').value = '';
+    clearChips('bizAreasWrap'); clearChips('bizAliasesWrap'); clearChips('bizCompetitorsWrap');
+    document.getElementById('bizDeleteBtn').style.display = 'none';
+    document.getElementById('bizModalTitle').textContent = 'Add Store';
+    if (id) {
+        var b = businesses.find(function(x){ return x.id === id; });
+        if (b) {
+            document.getElementById('bizEditId').value = b.id;
+            document.getElementById('bizName').value = b.name;
+            document.getElementById('bizCategory').value = b.category;
+            document.getElementById('bizWebsite').value = b.website || '';
+            document.getElementById('bizPrimaryCity').value = b.primary_city || '';
+            document.getElementById('bizExtraContext').value = b.extra_context || '';
+            (b.service_areas||[]).forEach(function(a){ addChip('bizAreasWrap','bizAreaInput',a); });
+            (b.aliases||[]).forEach(function(a){ addChip('bizAliasesWrap','bizAliasInput',a); });
+            (b.competitors||[]).forEach(function(a){ addChip('bizCompetitorsWrap','bizCompInput',a); });
+            document.getElementById('bizDeleteBtn').style.display = '';
+            document.getElementById('bizModalTitle').textContent = 'Edit Store';
+        }
+    }
+    document.getElementById('bizModal').classList.add('open');
+}
+function closeBizModal() { document.getElementById('bizModal').classList.remove('open'); }
+var _ldLockedCat = null;
+function ldValidateBrand() {
+    var name = document.getElementById('bizName').value.trim();
+    var cat = document.getElementById('bizCategory').value.trim();
+    var banner = document.getElementById('ld-brand-mismatch');
+    banner.style.display = 'none'; _ldLockedCat = null;
+    if (!name) return;
+    fetch(API + '/geo/validate-brand', {method:'POST', headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({brand:name, category:cat})
+    }).then(function(r){return r.json();}).then(function(d){
+        if (!d.ok || !d.locked_category) return;
+        _ldLockedCat = d.locked_category;
+        if (d.mismatch) {
+            document.getElementById('ld-mismatch-msg').textContent = 'Category mismatch: "'+name+'" is verified as "'+d.locked_category+'".';
+            banner.style.display = 'block';
+        } else if (!cat) {
+            document.getElementById('bizCategory').value = d.locked_category;
+        }
+    }).catch(function(){});
+}
+function ldApplyLocked() {
+    if (_ldLockedCat) { document.getElementById('bizCategory').value = _ldLockedCat; document.getElementById('ld-brand-mismatch').style.display = 'none'; }
+}
+document.getElementById('bizName').addEventListener('blur', ldValidateBrand);
+document.getElementById('bizCategory').addEventListener('blur', ldValidateBrand);
+
+function saveBusiness() {
+    if (document.getElementById('ld-brand-mismatch').style.display !== 'none') { alert('Please fix the category mismatch.'); return; }
+    var id = document.getElementById('bizEditId').value;
+    var payload = {
+        name: document.getElementById('bizName').value.trim(),
+        category: document.getElementById('bizCategory').value.trim(),
+        website: document.getElementById('bizWebsite').value.trim(),
+        primary_city: document.getElementById('bizPrimaryCity').value.trim(),
+        service_areas: getChips('bizAreasWrap'),
+        aliases: getChips('bizAliasesWrap'),
+        competitors: getChips('bizCompetitorsWrap'),
+        extra_context: document.getElementById('bizExtraContext').value.trim(),
+    };
+    if (!payload.name || !payload.category) return alert('Name and category are required.');
+    fetch(API + '/geo/validate-brand', {method:'POST', headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({brand:payload.name, category:payload.category})
+    }).then(function(r){return r.json();}).then(function(vd){
+        if (vd.mismatch) { _ldLockedCat = vd.locked_category; document.getElementById('ld-mismatch-msg').textContent = 'Category mismatch.'; document.getElementById('ld-brand-mismatch').style.display = 'block'; return; }
+        _doSaveBusiness(id, payload);
+    }).catch(function(){ _doSaveBusiness(id, payload); });
+}
+function _doSaveBusiness(id, payload) {
+    var url = id ? '/businesses/'+id : '/businesses';
+    var method = id ? 'PUT' : 'POST';
+    api(url, {method:method, body:JSON.stringify(payload)}).then(function(d){
+        if (d.ok) { closeBizModal(); loadBusinesses(); } else alert(d.error || 'Error saving.');
+    });
+}
+function deleteBusiness() {
+    var id = document.getElementById('bizEditId').value;
+    if (!id || !confirm('Delete this store and all its scans?')) return;
+    api('/businesses/'+id, {method:'DELETE'}).then(function(d){ if (d.ok) { closeBizModal(); loadBusinesses(); } else alert(d.error || 'Failed.'); });
+}
+
+// ── Scan ──
+function startScan() {
+    var bizId = document.getElementById('scanBiz').value;
+    if (!bizId) return alert('Select a store first.');
+    var engines = Array.from(document.querySelectorAll('#engineChecks input:checked')).map(function(c){ return c.value; });
+    if (!engines.length) return alert('Select at least one AI engine.');
+    var cities = getChips('scanCitiesWrap');
+    var btn = document.getElementById('startScanBtn');
+    btn.disabled = true; btn.innerHTML = '<span class="ld-spinner"></span> Starting...';
+    api('/scan', {method:'POST', body:JSON.stringify({business_id:parseInt(bizId), cities:cities, engines:engines})}).then(function(d){
+        if (!d.ok) { alert(d.error || 'Error.'); btn.disabled=false; btn.innerHTML='<i class="bi bi-rocket-takeoff"></i> Start Scan'; return; }
+        currentScanId = d.scan_id;
+        var status = document.getElementById('scanStatus');
+        status.style.display = 'block';
+        status.innerHTML = '<div class="ld-badge ld-badge-blue"><span class="ld-spinner" style="width:12px;height:12px;border-width:1.5px;vertical-align:middle;margin-right:6px;"></span> Scanning '+d.total_probes+' probes across AI engines...</div>';
+        pollScan(d.scan_id);
+    });
+}
+function pollScan(scanId) {
+    setTimeout(function(){
+        api('/scan/'+scanId+'/status').then(function(d){
+            if (!d.ok) return;
+            if (d.status === 'complete') {
+                document.getElementById('scanStatus').innerHTML = '<div class="ld-badge ld-badge-green" style="font-size:0.82rem;padding:6px 14px;">Scan complete! Score: '+d.overall_score+'/100</div>';
+                document.getElementById('startScanBtn').disabled = false;
+                document.getElementById('startScanBtn').innerHTML = '<i class="bi bi-rocket-takeoff"></i> Start Scan';
+                loadScanResults(scanId);
+            } else if (d.status === 'failed') {
+                document.getElementById('scanStatus').innerHTML = '<div class="ld-badge ld-badge-red">Scan failed.</div>';
+                document.getElementById('startScanBtn').disabled = false;
+                document.getElementById('startScanBtn').innerHTML = '<i class="bi bi-rocket-takeoff"></i> Start Scan';
+            } else { pollScan(scanId); }
+        });
+    }, 5000);
+}
+
+// ── Results ──
+function loadScanResults(scanId) {
+    currentScanId = scanId;
+    var el = document.getElementById('resultsContent');
+    el.innerHTML = '<div class="ld-empty"><span class="ld-spinner"></span> Loading results...</div>';
+    switchTab('results');
+    api('/scan/'+scanId).then(function(d){
+        if (!d.ok) { el.innerHTML = '<div class="ld-empty">Error loading results.</div>'; return; }
+        currentScanBizId = d.scan.business_id;
+        renderResults(d.scan, d.probes);
+    });
+}
+function renderResults(scan, probes) {
+    var el = document.getElementById('resultsContent');
+    var summary = scan.summary || {};
+    var sc = scoreColor(scan.overall_score);
+
+    // Header with score ring
+    var pct = scan.overall_score / 100;
+    var circumference = 2 * Math.PI * 56;
+    var offset = circumference * (1 - pct);
+    var html = '<div class="ld-panel-header"><div class="icon"><i class="bi bi-graph-up-arrow"></i></div><div><h3>Scan Results</h3><p>'+scan.business_name+' &mdash; '+fmtDate(scan.created_at)+'</p></div></div>';
+
+    // Stats row
+    html += '<div class="ld-stats-row">';
+    html += '<div class="ld-stat"><div class="val" style="color:'+sc+';">'+scan.overall_score+'</div><div class="lbl">Score</div></div>';
+    html += '<div class="ld-stat"><div class="val" style="color:var(--ld-text);">'+scan.total_mentions+'</div><div class="lbl">Mentions</div></div>';
+    html += '<div class="ld-stat"><div class="val" style="color:var(--ld-text);">'+scan.total_probes+'</div><div class="lbl">Probes</div></div>';
+    var mentionRate = scan.total_probes > 0 ? Math.round(scan.total_mentions / scan.total_probes * 100) : 0;
+    html += '<div class="ld-stat"><div class="val" style="color:'+scoreColor(mentionRate)+';">'+mentionRate+'%</div><div class="lbl">Hit Rate</div></div>';
+    html += '</div>';
+
+    // City scores
+    var cityScores = summary.scores_by_city || {};
+    var cityKeys = Object.keys(cityScores);
+    if (cityKeys.length) {
+        html += '<div class="ld-card"><h5>Visibility by City</h5><div class="ld-score-grid">';
+        cityKeys.forEach(function(city){ var cd = cityScores[city]; var s = (typeof cd === 'object') ? cd.score : cd; html += '<div class="ld-score-tile"><div class="val" style="color:'+scoreColor(s)+';">'+s+'</div><div class="lbl">'+city+'</div></div>'; });
+        html += '</div></div>';
+    }
+
+    // Engine scores
+    var engScores = summary.scores_by_engine || {};
+    var engKeys = Object.keys(engScores);
+    if (engKeys.length) {
+        html += '<div class="ld-card"><h5>Visibility by AI Engine</h5><div class="ld-score-grid">';
+        engKeys.forEach(function(eng){ var s = engScores[eng]; html += '<div class="ld-score-tile"><div class="val" style="color:'+scoreColor(s)+';">'+s+'</div><div class="lbl">'+(engLabels[eng]||eng)+'</div></div>'; });
+        html += '</div></div>';
+    }
+
+    // Recommendations
+    var recs = scan.recommendations || [];
+    if (recs.length) {
+        html += '<div class="ld-card"><h5>Recommendations</h5>';
+        recs.forEach(function(r){
+            var cls = 'ld-rec-'+(r.severity||'info');
+            var city = r.city ? ' <span class="ld-badge ld-badge-gray">'+r.city+'</span>' : '';
+            var action = '';
+            if (r.content_type) {
+                var typeLabels = {landing_page:'Landing Page',faq:'FAQ Page',blog:'Blog Post',social_post:'Social Post',video_script:'Video Script'};
+                var cityArg = r.city ? ",'"+r.city.replace(/'/g,"\\'")+"'" : ",''";
+                action = ' <button class="ld-rec-action" onclick="fixThis(\''+r.content_type+"'"+cityArg+')"><i class="bi bi-magic"></i> Generate '+(typeLabels[r.content_type]||r.content_type)+'</button>';
+            }
+            html += '<div class="ld-rec '+cls+'">'+r.text+city+action+'</div>';
+        });
+        html += '</div>';
+    }
+
+    // Gap Analysis
+    var missed = probes.filter(function(p){ return !p.mentioned; });
+    if (missed.length) {
+        html += '<div class="ld-card"><h5><i class="bi bi-exclamation-triangle" style="color:#f87171;margin-right:6px;"></i>AI Discovery Gap Analysis</h5>';
+        var gapsByCity = {};
+        missed.forEach(function(p){ if (!gapsByCity[p.city]) gapsByCity[p.city] = []; gapsByCity[p.city].push(p); });
+        Object.keys(gapsByCity).forEach(function(city){
+            html += '<h6 style="margin:18px 0 10px;font-size:0.75rem;font-weight:700;color:var(--ld-text-muted);text-transform:uppercase;letter-spacing:0.08em;">'+city+'</h6>';
+            gapsByCity[city].slice(0, 10).forEach(function(p){
+                var comps = (p.competitors_found||[]).slice(0,5).join(', ') || 'None';
+                html += '<div class="ld-gap-card"><div class="ld-gap-header"><strong>"'+p.prompt_id.replace(/_/g,' ')+'" &mdash; '+(engLabels[p.engine]||p.engine)+'</strong><span class="ld-badge ld-badge-red">Not Mentioned</span></div>';
+                html += '<div class="ld-gap-detail"><div><span class="label">Competitors instead:</span> '+comps+'</div></div></div>';
+            });
+        });
+        html += '</div>';
+    }
+
+    // Competitors
+    renderCompetitors(scan);
+
+    // Probe results table
+    if (probes && probes.length) {
+        html += '<div class="ld-card"><h5>Detailed Probe Results</h5><div style="overflow-x:auto;"><table class="ld-table"><thead><tr><th>City</th><th>Prompt</th><th>Engine</th><th>Mentioned</th><th>Rank</th><th>Score</th><th></th></tr></thead><tbody>';
+        probes.forEach(function(p, i){
+            var mc = p.mentioned ? '#34d399' : '#f87171';
+            var mt = p.mentioned ? 'Yes' : 'No';
+            var rank = p.mention_rank ? '#'+p.mention_rank : '-';
+            html += '<tr><td>'+p.city+'</td><td style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">'+p.prompt_id+'</td><td>'+(engLabels[p.engine]||p.engine)+'</td><td style="color:'+mc+';font-weight:700;">'+mt+'</td><td>'+rank+'</td><td style="font-weight:700;">'+p.score+'/100</td><td><button class="ld-btn ld-btn-sm ld-btn-secondary" onclick="showProbe('+i+')"><i class="bi bi-eye"></i></button></td></tr>';
+        });
+        html += '</tbody></table></div></div>';
+    }
+    el.innerHTML = html;
+    window._probes = probes;
+}
+
+// ── Competitors ──
+function renderCompetitors(scan) {
+    var el = document.getElementById('competitorsContent');
+    var summary = scan.summary || {};
+    var compCounts = summary.competitor_counts || {};
+    var sorted = Object.keys(compCounts).sort(function(a,b){ return compCounts[b]-compCounts[a]; });
+    if (!sorted.length) { el.innerHTML = '<div class="ld-empty"><i class="bi bi-people-fill"></i>No competitors detected.</div>'; return; }
+    var maxCount = compCounts[sorted[0]] || 1;
+    var html = '<div class="ld-panel-header"><div class="icon"><i class="bi bi-people-fill"></i></div><div><h3>Competitor Analysis</h3><p>Brands that AI engines recommend instead of you</p></div></div>';
+    html += '<div class="ld-card">';
+    sorted.slice(0, 10).forEach(function(comp, i){
+        var pct = Math.round(compCounts[comp] / maxCount * 100);
+        html += '<div class="ld-comp-bar"><div class="ld-comp-rank">'+(i+1)+'</div><div class="ld-comp-name">'+comp+'</div><div class="ld-comp-fill"><div class="ld-comp-fill-inner" style="width:'+pct+'%;"></div></div><div class="ld-comp-count">'+compCounts[comp]+'x</div></div>';
+    });
+    html += '</div>';
+    el.innerHTML = html;
+}
+
+// ── Fix This ──
+function fixThis(contentType, city, topic) {
+    switchTab('content');
+    document.getElementById('contentType').value = contentType;
+    if (city) document.getElementById('contentCity').value = city;
+    if (topic) document.getElementById('contentExtra').value = topic;
+}
+
+// ── Prompt Intelligence ──
+function discoverPrompts() {
+    var bizId = document.getElementById('promptBiz').value;
+    var city = document.getElementById('promptCity').value.trim();
+    if (!bizId) return alert('Select a store.');
+    if (!city) return alert('Enter a city.');
+    var btn = document.getElementById('discoverBtn');
+    btn.disabled = true; btn.innerHTML = '<span class="ld-spinner"></span> Discovering...';
+    var el = document.getElementById('promptResults'); el.innerHTML = '';
+    api('/discover-prompts', {method:'POST', body:JSON.stringify({business_id:parseInt(bizId), city:city})}).then(function(d){
+        btn.disabled = false; btn.innerHTML = '<i class="bi bi-search"></i> Discover Prompts';
+        if (!d.ok) return el.innerHTML = '<div class="ld-badge ld-badge-red">'+(d.error||'Error')+'</div>';
+        var prompts = d.prompts;
+        var catLabels = {discovery:'Discovery',comparison:'Comparison',pricing:'Pricing',trust:'Trust & Reviews',urgent:'Urgent'};
+        var html = '<h6 style="margin-bottom:6px;font-size:0.78rem;color:var(--ld-text-muted);text-transform:uppercase;letter-spacing:0.06em;">AI Prompt Opportunities for '+d.city+'</h6>';
+        Object.keys(prompts).forEach(function(cat){
+            var items = prompts[cat]; if (!items || !items.length) return;
+            html += '<div style="margin-top:14px;"><div style="font-weight:700;font-size:0.85rem;margin-bottom:8px;color:var(--ld-text);">'+(catLabels[cat]||cat)+'</div>';
+            items.forEach(function(item){
+                html += '<div class="ld-prompt-card"><div class="ld-prompt-query">"'+item.prompt+'"</div><div class="ld-prompt-intent"><i class="bi bi-person" style="margin-right:4px;"></i>'+item.intent+'</div><div class="ld-prompt-idea"><i class="bi bi-lightbulb"></i> '+item.content_idea+'</div></div>';
+            });
+            html += '</div>';
+        });
+        el.innerHTML = html;
+    });
+}
+
+// ── Probe Detail ──
+function showProbe(idx) {
+    var p = window._probes[idx]; if (!p) return;
+    document.getElementById('probeModalTitle').textContent = p.city + ' / ' + (engLabels[p.engine]||p.engine);
+    document.getElementById('probePrompt').textContent = p.prompt_text;
+    document.getElementById('probeResponse').innerHTML = renderMd(p.response);
+    var srcEl = document.getElementById('probeSources');
+    if (p.sources && p.sources.length) {
+        var srcHtml = '<div style="margin-top:14px;padding-top:14px;border-top:1px solid var(--ld-border);"><span style="font-size:0.68rem;text-transform:uppercase;color:var(--ld-text-muted);letter-spacing:0.08em;">Sources</span><ul style="margin:8px 0 0;padding-left:16px;font-size:0.82rem;">';
+        p.sources.forEach(function(s){ var label = s.title || s.url.replace(/https?:\/\//,'').split('/')[0]; srcHtml += '<li style="margin:4px 0;"><a href="'+s.url+'" target="_blank" rel="noopener" style="color:#ff6b8a;">'+label+'</a></li>'; });
+        srcHtml += '</ul></div>';
+        srcEl.innerHTML = srcHtml; srcEl.style.display = 'block';
+    } else { srcEl.style.display = 'none'; }
+    document.getElementById('probeModal').classList.add('open');
+}
+function closeProbeModal() { document.getElementById('probeModal').classList.remove('open'); }
+
+// ── Content Generation ──
+var _contentPollTimer = null;
+function generateContent() {
+    var bizId = document.getElementById('contentBiz').value;
+    var contentType = document.getElementById('contentType').value;
+    var city = document.getElementById('contentCity').value.trim();
+    var extra = document.getElementById('contentExtra').value.trim();
+    if (!bizId) return alert('Select a store.');
+    if (!city) return alert('Enter a city.');
+    var btn = document.getElementById('genBtn');
+    btn.disabled = true; btn.innerHTML = '<span class="ld-spinner"></span> Generating...';
+    document.getElementById('contentResult').style.display = 'none';
+    var payload = {business_id:parseInt(bizId), content_type:contentType, city:city};
+    if (contentType === 'social_post') payload.platform = extra || 'instagram'; else payload.topic = extra;
+    api('/generate', {method:'POST', body:JSON.stringify(payload)}).then(function(d){
+        if (!d.ok) { btn.disabled = false; btn.innerHTML = '<i class="bi bi-magic"></i> Generate'; return alert(d.error || 'Error.'); }
+        lastGenContentId = d.id;
+        if (d.content) { _showGeneratedContent(d); return; }
+        _pollContentStatus(d.id);
+    });
+}
+function _pollContentStatus(contentId) {
+    var btn = document.getElementById('genBtn');
+    var attempts = 0;
+    if (_contentPollTimer) clearInterval(_contentPollTimer);
+    _contentPollTimer = setInterval(function(){
+        attempts++;
+        if (attempts > 60) { clearInterval(_contentPollTimer); btn.disabled = false; btn.innerHTML = '<i class="bi bi-magic"></i> Generate'; alert('Timed out. Check Content Library.'); return; }
+        api('/content-status/'+contentId).then(function(d){
+            if (d.status === 'complete') { clearInterval(_contentPollTimer); _showGeneratedContent(d); loadContentLibrary(); }
+            else if (d.status === 'error') { clearInterval(_contentPollTimer); btn.disabled = false; btn.innerHTML = '<i class="bi bi-magic"></i> Generate'; alert(d.error || 'Failed.'); }
+        });
+    }, 2000);
+}
+function _showGeneratedContent(d) {
+    var btn = document.getElementById('genBtn');
+    btn.disabled = false; btn.innerHTML = '<i class="bi bi-magic"></i> Generate';
+    document.getElementById('contentTitle').textContent = d.title;
+    document.getElementById('contentBody').textContent = d.content;
+    document.getElementById('contentResult').style.display = 'block';
+    document.getElementById('publishBtn').disabled = false;
+    document.getElementById('publishBtn').innerHTML = '<i class="bi bi-globe"></i> Publish';
+}
+function copyContent() { navigator.clipboard.writeText(document.getElementById('contentBody').textContent).then(function(){ alert('Copied!'); }); }
+function publishContent() {
+    if (!lastGenContentId) return;
+    var btn = document.getElementById('publishBtn');
+    btn.disabled = true; btn.innerHTML = '<span class="ld-spinner"></span> Publishing...';
+    api('/content/'+lastGenContentId+'/publish', {method:'POST', body:'{}'}).then(function(d){
+        if (d.ok) { btn.innerHTML = '<i class="bi bi-check-circle"></i> Published'; if (d.url) window.open(d.url, '_blank'); loadContentLibrary(); }
+        else { btn.disabled = false; btn.innerHTML = '<i class="bi bi-globe"></i> Publish'; alert(d.error || 'Failed.'); }
+    });
+}
+var _contentItems = [];
+function loadContentLibrary() {
+    var bizId = document.getElementById('contentBiz').value;
+    if (!bizId) return;
+    var el = document.getElementById('contentLibrary');
+    api('/content/'+bizId).then(function(d){
+        if (!d.ok || !d.items.length) { _contentItems = []; el.innerHTML = '<div class="ld-empty" style="padding:24px;"><i class="bi bi-file-earmark-richtext"></i>No content generated yet.</div>'; return; }
+        _contentItems = d.items;
+        var html = '<div style="overflow-x:auto;"><table class="ld-table"><thead><tr><th>Title</th><th>Type</th><th>City</th><th>Date</th><th></th></tr></thead><tbody>';
+        d.items.forEach(function(it, idx){
+            html += '<tr><td>'+it.title+'</td><td><span class="ld-badge ld-badge-blue">'+it.content_type+'</span></td><td>'+it.city+'</td><td>'+fmtDate(it.created_at)+'</td><td style="white-space:nowrap;">';
+            html += '<button class="ld-btn ld-btn-sm ld-btn-secondary" onclick="viewContent('+idx+')" title="View"><i class="bi bi-eye"></i></button> ';
+            html += '<button class="ld-btn ld-btn-sm ld-btn-secondary" onclick="copyLibContent('+idx+')" title="Copy"><i class="bi bi-clipboard"></i></button> ';
+            html += '<button class="ld-btn ld-btn-sm ld-btn-danger" onclick="deleteContent('+it.id+')" title="Delete"><i class="bi bi-trash"></i></button>';
+            html += '</td></tr>';
+        });
+        html += '</tbody></table></div>';
+        el.innerHTML = html;
+    });
+}
+function viewContent(idx) {
+    var it = _contentItems[idx]; if (!it) return;
+    document.getElementById('contentViewTitle').textContent = it.title;
+    document.getElementById('contentViewBody').innerHTML = renderMd(it.content);
+    document.getElementById('contentViewModal').classList.add('open');
+}
+function copyLibContent(idx) { var it = _contentItems[idx]; if (it) navigator.clipboard.writeText(it.content).then(function(){ alert('Copied!'); }); }
+function deleteContent(id) {
+    if (!confirm('Delete this content?')) return;
+    api('/content/'+id, {method:'DELETE'}).then(function(d){ if (d.ok) loadContentLibrary(); });
+}
+
+// ── History ──
+function loadHistory() {
+    var bizId = document.getElementById('historyBiz').value;
+    var el = document.getElementById('historyList');
+    var chartWrap = document.getElementById('trendChartWrap');
+    if (!bizId) { el.innerHTML = '<div class="ld-empty">Select a store.</div>'; chartWrap.style.display='none'; return; }
+    api('/scans/'+bizId).then(function(d){
+        if (!d.ok || !d.scans.length) { el.innerHTML = '<div class="ld-empty" style="padding:24px;"><i class="bi bi-clock-history"></i>No scans yet.</div>'; chartWrap.style.display='none'; return; }
+        var html = '<div style="overflow-x:auto;"><table class="ld-table"><thead><tr><th>Date</th><th>Score</th><th>Status</th><th>Cities</th><th>Engines</th><th></th></tr></thead><tbody>';
+        d.scans.forEach(function(s){
+            var status = s.status === 'complete' ? '<span class="ld-badge ld-badge-green">Complete</span>' : s.status === 'processing' ? '<span class="ld-badge ld-badge-blue">Processing</span>' : '<span class="ld-badge ld-badge-red">'+s.status+'</span>';
+            html += '<tr><td>'+fmtDate(s.created_at)+'</td><td>'+scoreBadge(s.overall_score)+'</td><td>'+status+'</td><td>'+(s.cities||[]).join(', ')+'</td><td>'+(s.engines||[]).join(', ')+'</td><td style="white-space:nowrap;">';
+            if (s.status === 'complete') html += '<button class="ld-btn ld-btn-sm ld-btn-primary" onclick="loadScanResults('+s.id+')"><i class="bi bi-eye"></i> View</button> ';
+            html += '<button class="ld-btn ld-btn-sm ld-btn-danger" onclick="deleteScan('+s.id+')"><i class="bi bi-trash"></i></button></td></tr>';
+        });
+        html += '</tbody></table></div>';
+        el.innerHTML = html;
+        // Trend chart
+        var complete = d.scans.filter(function(s){ return s.status==='complete' && s.overall_score!=null; }).reverse();
+        if (complete.length < 2) { chartWrap.style.display='none'; return; }
+        chartWrap.style.display = 'block';
+        renderTrendChart(complete);
+    });
+}
+function renderTrendChart(scans) {
+    var labels = scans.map(function(s){ return fmtDate(s.created_at); });
+    var datasets = [{ label:'Overall', data:scans.map(function(s){return s.overall_score;}), borderColor:'#E00034', backgroundColor:'rgba(224,0,52,0.08)', borderWidth:3, pointRadius:5, pointBackgroundColor:'#E00034', fill:true, tension:0.3 }];
+    var allEngines = {};
+    var engColors = {claude:'#8b5cf6',gemini:'#3b82f6',chatgpt:'#10b981',perplexity:'#f59e0b',llama:'#ef4444',mistral:'#ec4899',ai_overviews:'#e65100',ai_mode:'#1a73e8'};
+    scans.forEach(function(s){ var se = (s.summary||{}).scores_by_engine||{}; Object.keys(se).forEach(function(e){ allEngines[e]=true; }); });
+    Object.keys(allEngines).forEach(function(eng){
+        datasets.push({ label:engLabels[eng]||eng, data:scans.map(function(s){return ((s.summary||{}).scores_by_engine||{})[eng]||null;}), borderColor:engColors[eng]||'#94a3b8', borderWidth:2, pointRadius:4, pointBackgroundColor:engColors[eng]||'#94a3b8', borderDash:[5,3], fill:false, tension:0.3 });
+    });
+    if (trendChartInstance) trendChartInstance.destroy();
+    var ctx = document.getElementById('trendChart').getContext('2d');
+    trendChartInstance = new Chart(ctx, {
+        type:'line', data:{labels:labels, datasets:datasets},
+        options:{
+            responsive:true, maintainAspectRatio:false,
+            plugins:{legend:{position:'bottom',labels:{boxWidth:12,font:{size:11},color:'#888'}}},
+            scales:{
+                y:{min:0,max:100,ticks:{callback:function(v){return v;},color:'#555'},grid:{color:'rgba(255,255,255,0.04)'}},
+                x:{ticks:{maxRotation:45,color:'#555'},grid:{color:'rgba(255,255,255,0.04)'}}
+            },
+            interaction:{mode:'nearest',axis:'x',intersect:false}
+        }
+    });
+}
+function deleteScan(id) {
+    if (!confirm('Delete this scan?')) return;
+    api('/scan/'+id, {method:'DELETE'}).then(function(d){ if (d.ok) loadHistory(); });
+}
+
+// ── Primary City autocomplete ──
+(function(){
+    var inp = document.getElementById('bizPrimaryCity');
+    var dd = document.getElementById('bizPrimaryCityAC');
+    var selIdx = -1;
+    inp.addEventListener('input', function(){
+        var q = inp.value.trim().toLowerCase();
+        if (q.length < 2) { dd.style.display='none'; return; }
+        var matches = CITY_LIST.filter(function(c){ return c.toLowerCase().indexOf(q)!==-1; }).slice(0,8);
+        if (!matches.length) { dd.style.display='none'; return; }
+        selIdx = -1;
+        dd.innerHTML = matches.map(function(m,i){
+            var hl = m.replace(new RegExp('('+q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','gi'),'<strong style="color:#ff6b8a;">$1</strong>');
+            return '<div class="ld-ac-item" data-idx="'+i+'" style="padding:10px 14px;cursor:pointer;font-size:0.82rem;color:#ccc;transition:background 0.15s;" onmouseenter="this.style.background=\'#1a1a1a\'" onmouseleave="this.style.background=\'transparent\'">'+hl+'</div>';
+        }).join('');
+        dd.style.display = 'block';
+        dd.querySelectorAll('.ld-ac-item').forEach(function(item){
+            item.addEventListener('mousedown', function(e){ e.preventDefault(); inp.value = matches[parseInt(item.dataset.idx)]; dd.style.display='none'; });
+        });
+    });
+    inp.addEventListener('blur', function(){ setTimeout(function(){ dd.style.display='none'; }, 150); });
+})();
+
+// ── Init ──
+setupChipInput('bizAreasWrap', 'bizAreaInput', true);
+setupChipInput('bizAliasesWrap', 'bizAliasInput');
+setupChipInput('bizCompetitorsWrap', 'bizCompInput');
+setupChipInput('scanCitiesWrap', 'scanCityInput', true);
+document.querySelectorAll('.ld-modal-overlay').forEach(function(m){ m.addEventListener('click', function(e){ if (e.target===m) m.classList.remove('open'); }); });
+document.getElementById('contentType').addEventListener('change', function(){
+    var extra = document.getElementById('contentExtra');
+    if (this.value === 'social_post') extra.placeholder = 'Platform: instagram, facebook, linkedin';
+    else if (this.value === 'blog') extra.placeholder = 'Blog topic (optional)';
+    else extra.placeholder = 'Topic (optional)';
+});
+document.getElementById('contentBiz').addEventListener('change', function(){ loadContentLibrary(); });
+loadBusinesses();
+</script>
+{% endblock %}

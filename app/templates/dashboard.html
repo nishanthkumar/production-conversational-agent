@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — The Perfume Shop{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="mb-4">
+        <h2 class="fw-bold">Welcome back, {{ current_user.name or 'there' }}</h2>
+        <p class="text-muted">What would you like to do today?</p>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-md-4">
+            <a href="{{ url_for('main.perfume_finder') }}" class="tps-card h-100">
+                <div class="card-icon"><i class="bi bi-chat-heart-fill"></i></div>
+                <h3>Perfume Finder</h3>
+                <p>Chat with Sophia, your AI fragrance consultant. Get personalised recommendations based on your saved preferences.</p>
+            </a>
+        </div>
+        <div class="col-md-4">
+            <a href="{{ url_for('main.videos') }}" class="tps-card h-100">
+                <div class="card-icon"><i class="bi bi-camera-video-fill"></i></div>
+                <h3>Video Generation</h3>
+                <p>Create AI-powered product videos, social media content, and promotional clips for your brand.</p>
+            </a>
+        </div>
+        <div class="col-md-4">
+            <a href="{{ url_for('main.local_discovery') }}" class="tps-card h-100">
+                <div class="card-icon"><i class="bi bi-geo-alt-fill"></i></div>
+                <h3>Local Discovery</h3>
+                <p>Monitor and improve your store's visibility in AI-powered local search results across cities.</p>
+            </a>
+        </div>
+    </div>
+
+    <!-- Recent chat sessions -->
+    <div class="mt-5">
+        <h4 class="fw-bold mb-3">Recent Conversations</h4>
+        <div id="recentChats" class="row g-3">
+            <div class="col-12 text-muted">
+                <p>Your recent perfume finder conversations will appear here.</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

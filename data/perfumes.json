@@ -1,0 +1,1415 @@
+[
+  {
+    "sku": "1003532",
+    "brand": "CHANEL",
+    "range": "N\u00b05",
+    "product": "Eau de Parfum Spray",
+    "top_notes": "Neroli, Ylang-ylang, Aldehydes",
+    "mid_notes": "Jasmine, Rose (May Rose or Rose de Mai)",
+    "base_notes": "Sandalwood, Vetiver"
+  },
+  {
+    "sku": "1195841",
+    "brand": "DIOR",
+    "range": "J'adore in joy",
+    "product": "Eau de Toilette Spray",
+    "top_notes": "Fleur de sel",
+    "mid_notes": "Neroli, Jasmine (Sambac), Tuberose, Ylang-ylang (Madagascar)",
+    "base_notes": "Peach"
+  },
+  {
+    "sku": "1196666",
+    "brand": "DIOR",
+    "range": "Eau Sauvage",
+    "product": "Eau de Parfum Spray",
+    "top_notes": "Bergamot, Lavender, C\u00e9drat",
+    "mid_notes": "Vetiver (Haiti)",
+    "base_notes": "Elemi"
+  },
+  {
+    "sku": "1194661",
+    "brand": "DIOR",
+    "range": "Poison Girl",
+    "product": "Eau de Toilette for her",
+    "top_notes": "Bitter Orange",
+    "mid_notes": "Neroli, The Grasse Rose",
+    "base_notes": "Vanilla, Venezuelan Tonka Bean"
+  },
+  {
+    "sku": "1093996",
+    "brand": "DIOR",
+    "range": "Dior Homme Intense",
+    "product": "Eau de Parfum Spray",
+    "top_notes": "Sage, Lavender, Bergamot",
+    "mid_notes": "Hibiscus, Iris",
+    "base_notes": "Cedarwood, Vetiver, Leather, Patchouli"
+  },
+  {
+    "sku": "1014919",
+    "brand": "Yves Saint Laurent",
+    "range": "Opium",
+    "product": "Eau de Toilette Spray",
+    "top_notes": "Mandarin Orange, Aldehyde, Bergamot, Jasmine",
+    "mid_notes": "Carnation, Patchouli",
+    "base_notes": "Vanilla, Ambery Accord"
+  },
+  {
+    "sku": "1249115",
+    "brand": "Yves Saint Laurent",
+    "range": "Libre Intense",
+    "product": "Eau de Parfum Spray",
+    "top_notes": "Tangerine, Bergamot & Lavender",
+    "mid_notes": "Jasmine Sambac, Orange Blossom & Orchid Accord",
+    "base_notes": "Tonka Bean, Vanilla, Amber Gris & Vetiver"
+  },
+  {
+    "sku": "1015171",
+    "brand": "Yves Saint Laurent",
+    "range": "Paris",
+    "product": "Eau de Toilette Spray",
+    "top_notes": "Cassia, Hawthorn, Hyacinth, Bergamot, Geranium, Orange Blossom",
+    "mid_notes": "Rose, Lime Blossom, Ylang Ylang, Violet, Lily, Orris, Jasmine",
+    "base_notes": "Oakmoss, Heliotrope, Cedar, Iris, Sandalwood, Amber, Musk"
+  },
+  {
+    "sku": "1223201",
+    "brand": "Yves Saint Laurent",
+    "range": "Y",
+    "product": "Eau de Parfum Spray",
+    "top_notes": "Bergamot, Ginger",
+    "mid_notes": "Green Apple, Sage, Juniper",
+    "base_notes": "Vetiver, Olibanum"
+  },
+  {
+    "sku": "1055029",
+    "brand": "Yves Saint Laurent",
+    "range": "L'Homme",
+    "product": "Eau de Toilette Spray",
+    "top_notes": "Citron, Ozone, Ginger",
+    "mid_notes": "White Pepper, Basil Flower, Violet",
+    "base_notes": "Vetiver, Cedar, Sandalwood, Tonka Bean"
+  },
+  {
+    "sku": "1050582",
+    "brand": "Versace",
+    "range": "Bright Crystal",
+    "product": "Eau de Toilette Spray",
+    "top_notes": "Yuzu, Ice Accord, Pomegranate",
+    "mid_notes": "Peony, Magnolia, Lotus Flower",
+    "base_notes": "Acajou, Plant Amber, Musk"
+  },
+  {
+    "sku": "1116797",
+    "brand": "Versace",
+    "range": "Yellow Diamond",
+    "product": "Eau de Toilette Spray",
+    "top_notes": "Citron from Diamante, Pear Sorbet, Neroli, Bergamot",
+    "mid_notes": "Nymphea, Freesia, Orange Blossom, Mimosa",
+    "base_notes": "Amber Wood, Palo Santo, Musk"
+  },
+  {
+    "sku": "1045988",
+    "brand": "Versace",
+    "range": "Crystal Noir",
+    "product": "Eau de Toilette Spray",
+    "top_notes": "Amber",
+    "mid_notes": "Gardenia",
+    "base_notes": "Tuberose"
+  },
+  {
+    "sku": "1133339",
+    "brand": "Versace",
+    "range": "Eros",
+    "product": "Eau de Toilette Spray",
+    "top_notes": "Mint, Lemon, Apple",
+    "mid_notes": "Tonka Bean, Ambroxan, Geranium Flower",
+    "base_notes": "Vanilla, Vetyver, Oak Moss, Cedarwood"
+  },
+  {
+    "sku": "1201110",
+    "brand": "Versace",
+    "range": "Dylan Blue",
+    "product": "Eau de Toilette Spray",
+    "top_notes": "Bergamot, Fig Leaves, Grapefruit",
+    "mid_notes": "Violet, Black Pepper, Ambrox, Papyrus, Patchouli",
+    "base_notes": "Tonka Bean, Saffron, Incense"
+  },
+  {
+    "sku": "1072875",
+    "brand": "Versace",
+    "range": "Pour Homme",
+    "product": "Eau de Toilette Spray",
+    "top_notes": "Bergamot, citron of diamante, bitter orange leaves, neroli",
+    "mid_notes": "Geranium, clary sage, blue hyacinth, cedar wood",
+    "base_notes": "Mineral amber, tonka beans, musk"
+  },
+  {
+    "sku": "1317295",
+    "brand": "Versace",
+    "range": "Dylan Purple",
+    "product": "Eau de Parfum Gift Set",
+    "top_notes": "Bitter Orange, Italy Orpur, Pear Juice, Accord Bergamot Italy Orpur",
+    "mid_notes": "Purple Freesia, Pomarose, Mahonial",
+    "base_notes": "Iso e Super, Cedarwood, Virginia Orpur, Ambrofix, Belambre, Sylkolide"
+  },
+  {
+    "sku": "1001445",
+    "brand": "Dolce&Gabbana",
+    "range": "Light Blue",
+    "product": "Eau de Toilette Spray",
+    "top_notes": "Apple, Lemon, Cedar",
+    "mid_notes": "Bamboo, Jasmine, White Rose",
+    "base_notes": "Cedar wood, Amber, Musk"
+  },
+  {
+    "sku": "1054543",
+    "brand": "Dolce&Gabbana",
+    "range": "The One",
+    "product": "Eau de Parfum Spray",
+    "top_notes": "Bergamot, Mandarine, Solar accord, Lychee, Peach",
+    "mid_notes": "Madonna lily, exotic fruits, Jasmine, Muguet, Plum",
+    "base_notes": "Vetiver, Vanilla, dry Ambery notes, Musky notes, Mossy notes"
+  },
+  {
+    "sku": "1225945",
+    "brand": "Dolce&Gabbana",
+    "range": "The Only One",
+    "product": "Eau de Parfum Spray",
+    "top_notes": "Violet, Bergamot",
+    "mid_notes": "Coffee, Iris",
+    "base_notes": "Vanilla, Patchouli"
+  },
+  {
+    "sku": "1179654",
+    "brand": "Dolce&Gabbana",
+    "range": "Dolce",
+    "product": "Eau de Toilette Gift Set for her",
+    "top_notes": "C\u00e9drat, Apple, Bluebell, Lemon",
+    "mid_notes": "Jasmine, Rose, Bamboo",
+    "base_notes": "Amber, Musk, Cedarwood"
+  },
+  {
+    "sku": "1250893",
+    "brand": "Dolce&Gabbana",
+    "range": "K by Dolce&Gabbana",
+    "product": "Eau de Parfum Spray",
+    "top_notes": "Citrus, Sparkling Blood Orange, Juniper Berry, Cardamom",
+    "mid_notes": "Citrus, Clary Sage, Geranium, Lavandin, Fig Milk",
+    "base_notes": "Cedarwood, Vetiver, Patchouli, Nagarmotha Wood"
+  },
+  {
+    "sku": "1305864",
+    "brand": "Dolce&Gabbana",
+    "range": "Devotion Man",
+    "product": "Eau de Parfum Spray",
+    "top_notes": "Lemon",
+    "mid_notes": "Coffee",
+    "base_notes": "Patchouli"
+  },
+  {
+    "sku": "1189901",
+    "brand": "TOM FORD",
+    "range": "Black Orchid",
+    "product": "Eau de Parfum Spray",
+    "top_notes": "Jasmine, Gardenia, Blackcurrant, Lemon, Bergamot, Mandarin, Tuberose",
+    "mid_notes": "Orchid, Spicy Notes, Fruity Notes, Lotus",
+    "base_notes": "Vetiver, Patchouli, Sandalwood, Incense, Amber, Chocolate, Vanilla"
+  },
+  {
+    "sku": "1321299",
+    "brand": "TOM FORD",
+    "range": "Lost Cherry",
+    "product": "Eau de Parfum Spray",
+    "top_notes": "Black cherry",
+    "mid_notes": "Tonka bean",
+    "base_notes": "Almond"
+  },
+  {
+    "sku": "1321341",
+    "brand": "TOM FORD",
+    "range": "Tobacco Vanille",
+    "product": "Eau de Parfum Spray",
+    "top_notes": "Tobacco leaf",
+    "mid_notes": "Ginger",
+    "base_notes": "Spice notes"
+  },
+  {
+    "sku": "1321313",
+    "brand": "TOM FORD",
+    "range": "Oud Wood",
+    "product": "Eau de Parfum Spray",
+    "top_notes": "Rare oud wood",
+    "mid_notes": "Sandalwood",
+    "base_notes": "Chinese pepper"
+  },
+  {
+    "sku": "1190081",
+    "brand": "TOM FORD",
+    "range": "Noir",
+    "product": "Eau de Parfum Spray",
+    "top_notes": "Bergamot, Verbena, Caraway, Pink Pepper, Violet",
+    "mid_notes": "Black Pepper, Nutmeg, Tuscan Iris, Geranium, Bulgarian Rose, Clary Sage",
+    "base_notes": "Opoponax, Amber, Indondesian Patchouli Leaf, Vetiver, Civet, Vanilla"
+  },
+  {
+    "sku": "1321306",
+    "brand": "TOM FORD",
+    "range": "Neroli Portofino",
+    "product": "Eau de Parfum Spray",
+    "top_notes": "Tunisian neroli",
+    "mid_notes": "Italian bergamot",
+    "base_notes": "Sicilian lemon"
+  },
+  {
+    "sku": "1321285",
+    "brand": "TOM FORD",
+    "range": "Bitter Peach",
+    "product": "Eau de Parfum Spray",
+    "top_notes": "Peach de vignre",
+    "mid_notes": "Blood orange",
+    "base_notes": "Patchouli"
+  },
+  {
+    "sku": "1321320",
+    "brand": "TOM FORD",
+    "range": "Rose Prick",
+    "product": "Eau de Parfum Spray",
+    "top_notes": "Bulgarian rose",
+    "mid_notes": "Rose de mai",
+    "base_notes": "Tumeric extract"
+  },
+  {
+    "sku": "1196542",
+    "brand": "Gucci",
+    "range": "Gucci Bloom",
+    "product": "Eau de Parfum Spray",
+    "top_notes": "Rangoon Creeper",
+    "mid_notes": "Jasmine",
+    "base_notes": "Tuberose"
+  },
+  {
+    "sku": "1246462",
+    "brand": "Gucci",
+    "range": "Guilty Pour Homme",
+    "product": "Eau de Parfum Spray",
+    "top_notes": "Fresh Rose, Hot Chili Pepper",
+    "mid_notes": "Lavender, Orange Blossom",
+    "base_notes": "Cedarwood, Patchouli"
+  },
+  {
+    "sku": "1094176",
+    "brand": "Gucci",
+    "range": "Flora",
+    "product": "Eau de Parfum Spray",
+    "top_notes": "Mandarin",
+    "mid_notes": "Rose, Osmanthus",
+    "base_notes": "Sandalwood"
+  },
+  {
+    "sku": "1161967",
+    "brand": "Gucci",
+    "range": "Bamboo",
+    "product": "Eau de Parfum Spray",
+    "top_notes": "Italian Bergamot",
+    "mid_notes": "Casablanca, Lily, Ylang Ylang, Extra Comoros",
+    "base_notes": "Sandalwood"
+  },
+  {
+    "sku": "1007590",
+    "brand": "Gucci",
+    "range": "Rush",
+    "product": "Eau de Toilette Spray",
+    "top_notes": "Bergamot, Peony, Gardenia",
+    "mid_notes": "Violet, Vanilla, Jasmine",
+    "base_notes": "Patchouli"
+  },
+  {
+    "sku": "1163120",
+    "brand": "Armani",
+    "range": "Si",
+    "product": "Eau de Parfum Spray",
+    "top_notes": "Blackcurrant Liqueur",
+    "mid_notes": "Rose de Mai Absolute & Freesia",
+    "base_notes": "Patchouli & Oakmoss"
+  },
+  {
+    "sku": "1250550",
+    "brand": "Armani",
+    "range": "My Way",
+    "product": "Eau de Parfum Refillable Spray",
+    "top_notes": "BERGAMOT FROM CALABRIA & ORANGE BLOSSOM FROM EGYPT",
+    "mid_notes": "TUBEROSE & JASMINE FROM INDIA",
+    "base_notes": "CEDARWOOD FROM VIRGINIA, VANILLA FROM MADAGASCAR & WHITE MUSKS"
+  },
+  {
+    "sku": "1097559",
+    "brand": "Armani",
+    "range": "Acqua di Gioia",
+    "product": "Eau de Parfum Spray",
+    "top_notes": "Crushed mint leaves, limone primo flore",
+    "mid_notes": "Jasmine, aquatic note",
+    "base_notes": "Cedarwood heart, brown sugar, labdanum"
+  },
+  {
+    "sku": "1318002",
+    "brand": "Armani",
+    "range": "Acqua Di Gio",
+    "product": "Eau de Toilette Spray Xmas gift set",
+    "top_notes": "CHESTNUT",
+    "mid_notes": "LAVENDER & TENDER SAGE",
+    "base_notes": "VANILLA"
+  },
+  {
+    "sku": "1039981",
+    "brand": "Armani",
+    "range": "Code",
+    "product": "Eau de Toilette Spray",
+    "top_notes": "Citron, Olive Flower",
+    "mid_notes": "Star Anise",
+    "base_notes": "Guaiac Wood"
+  },
+  {
+    "sku": "1156942",
+    "brand": "Lanc\u00f4me",
+    "range": "La Vie Est Belle",
+    "product": "Eau de Parfum Refillable Spray",
+    "top_notes": "Iris",
+    "mid_notes": "Patchouli",
+    "base_notes": "Vanilla"
+  },
+  {
+    "sku": "1249143",
+    "brand": "Lanc\u00f4me",
+    "range": "Id\u00f4le Intense",
+    "product": "Eau de Parfum Spray",
+    "top_notes": "Intense clean and glow chypre accord, Mandarin, Bitter Orange",
+    "mid_notes": "Intense rose Essence (hand picked and sustainably sourced Isparta Rose, Grasse roses), Intense Jasmine Absolute (Jasmine of Egypt, Jasmine of India, Sambac Jasmine)",
+    "base_notes": "Chypre woody accord (Patchouli, Cedar, Cashmeran),  Akigalawood, Sandal Wood, Sweet Amber Vanilla accord (sustainably sourced Madagascan Bourbon Vanilla)"
+  },
+  {
+    "sku": "1049360",
+    "brand": "Lanc\u00f4me",
+    "range": "Tresor",
+    "product": "Eau de Parfum Spray",
+    "top_notes": "Apricot, Pineapple, Bergamot, Green Note",
+    "mid_notes": "Rose, Orris, Lilly of the Valley, Jasmin, Heliotrope",
+    "base_notes": "Sandal, Cedar, Musk, Amber, Vanilla, Cinnamon"
+  },
+  {
+    "sku": "1049287",
+    "brand": "Lanc\u00f4me",
+    "range": "Miracle",
+    "product": "Eau de Parfum Spray",
+    "top_notes": ":A fruity floral accord that combines juicy Lychee with the sparkling accents of Freesia.",
+    "mid_notes": "Delicate Magnolia pairs with passionate notes of Bourbon Pepper and Ginger.",
+    "base_notes": "The deep glow of Absolute Jasmine kindled by the warm, sensuous notes of Musk and Amber."
+  },
+  {
+    "sku": "1229550",
+    "brand": "Lanc\u00f4me",
+    "range": "La Nuit Tr\u00e9sor Musc Diamant",
+    "product": "Eau de Parfum for her",
+    "top_notes": "Freesia",
+    "mid_notes": "Vanilla",
+    "base_notes": "Musk"
+  },
+  {
+    "sku": "1158195",
+    "brand": "Prada",
+    "range": "Candy",
+    "product": "Eau de Parfum Spray",
+    "top_notes": "White Musk",
+    "mid_notes": "Benzoin",
+    "base_notes": "Caramel Accord"
+  },
+  {
+    "sku": "1317827",
+    "brand": "Prada",
+    "range": "Paradoxe",
+    "product": "Eau de Parfum Spray Gift Set",
+    "top_notes": "Neroli",
+    "mid_notes": "Amber Accords",
+    "base_notes": "Musk"
+  },
+  {
+    "sku": "1199520",
+    "brand": "Prada",
+    "range": "La Femme Prada Intense",
+    "product": "Eau de Parfum Spray",
+    "top_notes": "Ylang-Ylang",
+    "mid_notes": "Tuberose",
+    "base_notes": "Patchouli"
+  },
+  {
+    "sku": "1067099",
+    "brand": "Prada",
+    "range": "Infusion d'Iris",
+    "product": "Eau de Parfum Spray",
+    "top_notes": "Neroli, Mandarin",
+    "mid_notes": "Iris Pallida",
+    "base_notes": "Benzoin"
+  },
+  {
+    "sku": "1159219",
+    "brand": "Prada",
+    "range": "Luna Rossa Sport",
+    "product": "Eau de Toilette Spray",
+    "top_notes": "Lavender",
+    "mid_notes": "Ginger",
+    "base_notes": "Hay Accord"
+  },
+  {
+    "sku": "1194703",
+    "brand": "Prada",
+    "range": "Luna Rossa Carbon",
+    "product": "Eau de Toilette Spray",
+    "top_notes": "Lavender",
+    "mid_notes": "Geranium",
+    "base_notes": "Ambroxan"
+  },
+  {
+    "sku": "1199470",
+    "brand": "Prada",
+    "range": "L'Homme Prada Intense",
+    "product": "Eau de Parfum Spray",
+    "top_notes": "Amber Accord",
+    "mid_notes": "Patchouli",
+    "base_notes": "Cardamon"
+  },
+  {
+    "sku": "1228262",
+    "brand": "Burberry",
+    "range": "Burberry Her",
+    "product": "Eau de Parfum Spray",
+    "top_notes": "Blackcurrant, Blueberry, Raspberry",
+    "mid_notes": "Jasmine accord, Violet accord",
+    "base_notes": "White woods, Musk, Dry Amber"
+  },
+  {
+    "sku": "1006014",
+    "brand": "Burberry",
+    "range": "Burberry Touch For Women",
+    "product": "Eau de Parfum Spray",
+    "top_notes": "California Orange, Blackcurrant, Dewberry, Pink Peppercorn",
+    "mid_notes": "Jasmine, Madonna Lily, Peach, Raspberry, Tuberose",
+    "base_notes": "Cedarwood, Oak moss, Vanilla"
+  },
+  {
+    "sku": "1062967",
+    "brand": "Marc Jacobs",
+    "range": "Daisy",
+    "product": "Eau de Toilette Spray",
+    "top_notes": "Wild Berries, White Violet",
+    "mid_notes": "Jasmine Infusion",
+    "base_notes": "Sandalwood"
+  },
+  {
+    "sku": "1249276",
+    "brand": "Marc Jacobs",
+    "range": "Perfect",
+    "product": "Eau de Parfum Spray",
+    "top_notes": "Rhubarb and Daffodil",
+    "mid_notes": "Almond Milk",
+    "base_notes": "Cashmeran"
+  },
+  {
+    "sku": "1161207",
+    "brand": "Marc Jacobs",
+    "range": "Decadence",
+    "product": "Eau de Parfum for her",
+    "top_notes": "Iris, Saffron, Plum",
+    "mid_notes": "Iris, Jasmine, Bulgarian Rose",
+    "base_notes": "Papyrus, Vetiver, Liquid Amber"
+  },
+  {
+    "sku": "1009638",
+    "brand": "Calvin Klein",
+    "range": "CK ONE",
+    "product": "Eau de Toilette Spray",
+    "top_notes": "Green tea, Papaya, Bergamot",
+    "mid_notes": "Nutmeg, Violet, Cardamom, Rose",
+    "base_notes": "Musk, Amber"
+  },
+  {
+    "sku": "1010065",
+    "brand": "Calvin Klein",
+    "range": "Eternity",
+    "product": "Eau de Parfum Spray",
+    "top_notes": "Bergamot, Mandarin, White Lily",
+    "mid_notes": "White Rose, Carnation, Violet",
+    "base_notes": "Sandalwood, Amber, Musk"
+  },
+  {
+    "sku": "1042092",
+    "brand": "Calvin Klein",
+    "range": "Euphoria For Women",
+    "product": "Eau de Parfum Spray",
+    "top_notes": "Pomegranate, Persimmon, Green Accord Black Orchid, Lotus Blossom",
+    "mid_notes": "Black Orchid, Lotus Blossom",
+    "base_notes": "Cream Accord, Mahogany Wood, Violet, Amber"
+  },
+  {
+    "sku": "1010271",
+    "brand": "Calvin Klein",
+    "range": "Obsession",
+    "product": "Eau de Parfum Spray",
+    "top_notes": "Mandarin",
+    "mid_notes": "Exotic Spices",
+    "base_notes": "Oriental Amber"
+  },
+  {
+    "sku": "1013168",
+    "brand": "Ralph Lauren",
+    "range": "Romance",
+    "product": "Eau de Parfum Spray",
+    "top_notes": "Juicy Guava, Water Lilly, Sun Goddess Rose",
+    "mid_notes": "Lotus Flower, Fresh Day Lilies, White Violet",
+    "base_notes": "Soft Musk, Sheer Patchouli"
+  },
+  {
+    "sku": "1223593",
+    "brand": "Ralph Lauren",
+    "range": "Woman",
+    "product": "Eau de Parfum for her",
+    "top_notes": "Juicy Blackcurrant absolute, Neroli oil, Rhubarb accord, Pink Pepper oil",
+    "mid_notes": "Tuberose absolute, Jasmin Sambac absolute, Orange Flower absolute, Turkish Rose absolute",
+    "base_notes": "Sandalwood acord,  Hazelnut accord, Vibrant Woods accord"
+  },
+  {
+    "sku": "1294496",
+    "brand": "Ralph Lauren",
+    "range": "Polo",
+    "product": "Eau de Toilette Spray",
+    "top_notes": "Pine, Thyme, Basil",
+    "mid_notes": "Leather, Tobacco Leaf Absolute, Tarragon Accord.",
+    "base_notes": "Patchouli Oi, Oak moss accord, Incense."
+  },
+  {
+    "sku": "1252468",
+    "brand": "Ralph Lauren",
+    "range": "Polo Red",
+    "product": "Eau de Parfum Spray",
+    "top_notes": "Ginger oil, Red Grapefruit Oil, Cranberry Accord",
+    "mid_notes": "Red Saffron, Fresh Mint, Lavender Accord",
+    "base_notes": "Red Coffee, Musk, Cedar wood Oil"
+  },
+  {
+    "sku": "1012855",
+    "brand": "Ralph Lauren",
+    "range": "Ralph",
+    "product": "Eau de Toilette Spray",
+    "top_notes": "Apple Tree Leaves, Yellow Freesia, Italian Mandarin",
+    "mid_notes": "Japanese Osmanthus, Magnolia, Linden Blossom, Freesia, Boronia",
+    "base_notes": "Musk, White Orris"
+  },
+  {
+    "sku": "1260000",
+    "brand": "Carolina Herrera",
+    "range": "Very Good Girl",
+    "product": "Eau de Parfum Spray",
+    "top_notes": "Redcurrant, Lychee",
+    "mid_notes": "Rose",
+    "base_notes": "Vetiver, Vanilla"
+  },
+  {
+    "sku": "1014000",
+    "brand": "Carolina Herrera",
+    "range": "212",
+    "product": "Eau de Toilette Spray",
+    "top_notes": "Cut flowers with orange blossom, mandarin",
+    "mid_notes": "White flowers with gardenia, camelia,",
+    "base_notes": "Sensual wood with white musk"
+  },
+  {
+    "sku": "1265873",
+    "brand": "Carolina Herrera",
+    "range": "Bad Boy Le Parfum",
+    "product": "Eau de Parfum Spray",
+    "top_notes": "Grapefruit, Hemp",
+    "mid_notes": "Black Pepper, Geranium",
+    "base_notes": "Leather Vetiver"
+  },
+  {
+    "sku": "1074822",
+    "brand": "HUGO BOSS",
+    "range": "Boss Bottled",
+    "product": "Eau de Toilette Spray",
+    "top_notes": "Apple & Citrus Fruits",
+    "mid_notes": "Geranium, Cinnamon & Cloves",
+    "base_notes": "Sandalwood, Vetiver & Cedar"
+  },
+  {
+    "sku": "1162197",
+    "brand": "HUGO BOSS",
+    "range": "Boss The Scent For Him",
+    "product": "Eau de Toilette Spray",
+    "top_notes": "Ginger, Maninka Fruit",
+    "mid_notes": "Lavender",
+    "base_notes": "Black Leather"
+  },
+  {
+    "sku": "1294657",
+    "brand": "HUGO BOSS",
+    "range": "Hugo",
+    "product": "Eau de Parfum Spray",
+    "top_notes": "Red Apple",
+    "mid_notes": "Red Thyme",
+    "base_notes": "Red Leather"
+  },
+  {
+    "sku": "1052638",
+    "brand": "HUGO BOSS",
+    "range": "Boss Femme",
+    "product": "Eau de Parfum Spray",
+    "top_notes": "Tangerine, Blackcurrant Buds, Freesia",
+    "mid_notes": "Oriental Lily, Staphanotis, Rose Petal",
+    "base_notes": "Musky Notes, Apricot, Satinwood"
+  },
+  {
+    "sku": "1263703",
+    "brand": "HUGO BOSS",
+    "range": "Boss Alive",
+    "product": "Eau de Toilette Spray",
+    "top_notes": "Magnolia",
+    "mid_notes": "Jasmine Sambac",
+    "base_notes": "Sandalwood, Moss"
+  },
+  {
+    "sku": "1252006",
+    "brand": "Valentino",
+    "range": "Voce Viva For Her",
+    "product": "Eau de Parfum Spray",
+    "top_notes": "Italian Bergamot",
+    "mid_notes": "Orange Blossom",
+    "base_notes": "Crystal Moss"
+  },
+  {
+    "sku": "1200773",
+    "brand": "Valentino",
+    "range": "Uomo",
+    "product": "Eau de Toilette Gift Set for him",
+    "top_notes": "Myrtle, Bergamot",
+    "mid_notes": "Crema de gianduia accord, Iris (Orris), Coffee",
+    "base_notes": "Leather (white), Cedarwood (Virginia)"
+  },
+  {
+    "sku": "1160233",
+    "brand": "Valentino",
+    "range": "Donna For Her",
+    "product": "Eau de Parfum Spray",
+    "top_notes": "Grapefruit Accord, Bergamot Essence, Blackcurrant Accord",
+    "mid_notes": "Rose Essence, Rose accord, Peach Accord, Iris accord",
+    "base_notes": "Patchouli Essence, Vanilla Accord, Praline Accord"
+  },
+  {
+    "sku": "1178904",
+    "brand": "Valentino",
+    "range": "Uomo Intense For Him",
+    "product": "Eau de Parfum Spray",
+    "top_notes": "Mandarin Essence, Black Pepper Essence",
+    "mid_notes": "Clary Sage Essence, Lavender Accord, Iris Accord",
+    "base_notes": "Vanilla Bean Extract, Tonka Bean Accord, Leather Accord"
+  },
+  {
+    "sku": "1226008",
+    "brand": "Givenchy",
+    "range": "L'Interdit",
+    "product": "Eau de Parfum Spray",
+    "top_notes": "Bergamot Essence, Fresh Ginger Essence",
+    "mid_notes": "Orange Blossom Absolute, Sambac Jasmine Absolute, Tuberose Absolute",
+    "base_notes": "Patchouli Essence, Vetiver Essence"
+  },
+  {
+    "sku": "1307698",
+    "brand": "Givenchy",
+    "range": "Very Irresistible",
+    "product": "Eau de Parfum Spray",
+    "top_notes": "Star anise accord, Blackcurrant bud absolute, Violet leaf absolute",
+    "mid_notes": "Rose bouquet accord, Magnolia leaf essence",
+    "base_notes": "Patchouli essence, Sensual vanilla accord"
+  },
+  {
+    "sku": "1006196",
+    "brand": "Givenchy",
+    "range": "Amarige",
+    "product": "Eau de Toilette Spray",
+    "top_notes": "Gardenia",
+    "mid_notes": "Mimosa",
+    "base_notes": "Precious Woods"
+  },
+  {
+    "sku": "1262331",
+    "brand": "Givenchy",
+    "range": "Gentleman Intense",
+    "product": "Eau de Toilette Spray",
+    "top_notes": "Bergamot, Cardamom Essence, Basil Essence",
+    "mid_notes": "Blue Iris Concentrate, Cypress Essence",
+    "base_notes": "Cedarwood Essence, Coumarin"
+  },
+  {
+    "sku": "1157601",
+    "brand": "Givenchy",
+    "range": "Pi",
+    "product": "Eau de Toilette for him",
+    "top_notes": "Mandarin, Galbanum",
+    "mid_notes": "Iron wood, Benzoin crystals",
+    "base_notes": "Infinium"
+  },
+  {
+    "sku": "1226834",
+    "brand": "HERM\u00c8S",
+    "range": "Twilly d'Herm\u00e8s",
+    "product": "Eau de Parfum Gift Set for her",
+    "top_notes": "Ginger",
+    "mid_notes": "Tuberose",
+    "base_notes": "Sandalwood"
+  },
+  {
+    "sku": "1226820",
+    "brand": "HERM\u00c8S",
+    "range": "Terre d'Herm\u00e8s Eau Intense V\u00e9tiver",
+    "product": "Eau de Parfum Spray",
+    "top_notes": "Citrus, Bergamot",
+    "mid_notes": "Pepper",
+    "base_notes": "Vetiver"
+  },
+  {
+    "sku": "1093590",
+    "brand": "Viktor Rolf",
+    "range": "Flowerbomb",
+    "product": "Eau de Parfum Spray",
+    "top_notes": "Tea, Bergamot, Freesia",
+    "mid_notes": "Sambac Jasmine, Cattleya Orchid, Centifolia Rose",
+    "base_notes": "Amber, Cashmeran, Patchouli"
+  },
+  {
+    "sku": "1195809",
+    "brand": "Viktor Rolf",
+    "range": "BONBON Limited Edition 2017",
+    "product": "Eau de Toilette for her",
+    "top_notes": "Tangerine, Grapefruit, Orange, Blackcurrant",
+    "mid_notes": "Orange Blossom, Jasmine Sambac, Icing Sugar Accord, Peach",
+    "base_notes": "Caramel Accord, Musk, Guaiac Wood, Cedar"
+  },
+  {
+    "sku": "1121060",
+    "brand": "Viktor Rolf",
+    "range": "Spicebomb",
+    "product": "Eau de Toilette Spray",
+    "top_notes": "Bergamot, Grapefruit, Cinnamon Leaf",
+    "mid_notes": "Lavender, Pimento Berries, Saffron, Elemi, Pink pepper",
+    "base_notes": "Vetiver, Fir Balsam, Tobacco Accord, White Leather Accord"
+  },
+  {
+    "sku": "1003888",
+    "brand": "Mugler",
+    "range": "Angel",
+    "product": "Eau de Parfum Refillable Spray",
+    "top_notes": "Bergamot and Helional",
+    "mid_notes": "Exotic fruits, Honey, Caramel and Praline",
+    "base_notes": "Vanilla and Patchouli"
+  },
+  {
+    "sku": "1048826",
+    "brand": "Mugler",
+    "range": "Alien",
+    "product": "Eau de Parfum Refillable Spray",
+    "top_notes": "Jasmine Sambac",
+    "mid_notes": "Cashmeran Wood",
+    "base_notes": "White Amber"
+  },
+  {
+    "sku": "1154210",
+    "brand": "Mugler",
+    "range": "A*Men",
+    "product": "Eau de Toilette Refillable Spray",
+    "top_notes": "Bergamot, Helonial, Lavender, Peppermint",
+    "mid_notes": "Coffee Bean, Tar, Patchouli",
+    "base_notes": "Tonka Bean, Vanilla, Caramel, Chocolate, Musk"
+  },
+  {
+    "sku": "1117993",
+    "brand": "Jimmy Choo",
+    "range": "Jimmy Choo Original",
+    "product": "Eau de Toilette Spray",
+    "top_notes": "Pear",
+    "mid_notes": "Tea Rose",
+    "base_notes": "Vibrant Woods"
+  },
+  {
+    "sku": "1260350",
+    "brand": "Jimmy Choo",
+    "range": "I Want Choo",
+    "product": "Eau de Parfum Spray",
+    "top_notes": "Peach, Mandarin Orange",
+    "mid_notes": "Red Spider Lily, Jasmine Sambac",
+    "base_notes": "Vanilla, Benzoin"
+  },
+  {
+    "sku": "1223565",
+    "brand": "Jimmy Choo",
+    "range": "Fever",
+    "product": "Eau de Parfum Spray",
+    "top_notes": "Black Plum Nectar, Lychee and Grapefruit",
+    "mid_notes": "Heliotrope, Vanilla Orchid and Jasmine",
+    "base_notes": "Roasted Tonka Bean, Benzoin and Sandalwood"
+  },
+  {
+    "sku": "1223453",
+    "brand": "Jimmy Choo",
+    "range": "Man Blue",
+    "product": "Eau de Toilette Gift Set",
+    "top_notes": "Clary Sage",
+    "mid_notes": "Leather",
+    "base_notes": "Sandalwood"
+  },
+  {
+    "sku": "1195502",
+    "brand": "Coach",
+    "range": "Coach For Women",
+    "product": "Eau de Toilette Spray",
+    "top_notes": "Juicy Pear, Mandarin Oil Italy Orpur\u00ae, Pink Grapefruit, Litchi",
+    "mid_notes": "White Alba Rose, Rose Oil Bulgaria Orpur\u00ae, Mahonial\u2122, Sambac Jasmine Absolute Orpur\u00ae",
+    "base_notes": "White Cedarwood, Musk, Sandalwood, Oak Moss Accord"
+  },
+  {
+    "sku": "1246196",
+    "brand": "Coach",
+    "range": "Dreams",
+    "product": "Eau de Parfum Spray",
+    "top_notes": "Bitter Orange, Pear",
+    "mid_notes": "Gardenia, Cactus Flower",
+    "base_notes": "Joshua Tree, Ambroxan"
+  },
+  {
+    "sku": "1040278",
+    "brand": "Narciso Rodriguez",
+    "range": "For Her",
+    "product": "Eau de Parfum Spray",
+    "top_notes": "Rose and Peach Pulp",
+    "mid_notes": "Heart of Musc",
+    "base_notes": "Patchouli, Amberlyn"
+  },
+  {
+    "sku": "1252447",
+    "brand": "Narciso Rodriguez",
+    "range": "Narciso Ambr\u00e9e",
+    "product": "Eau de Parfum Spray",
+    "top_notes": "Ylang Ylang & Frangipani Flowers",
+    "mid_notes": "Heart of Musc & Amber",
+    "base_notes": "Cedarwood"
+  },
+  {
+    "sku": "1245482",
+    "brand": "Narciso Rodriguez",
+    "range": "For Him Bleu Noir Extr\u00eame",
+    "product": "Eau de Toilette Spray",
+    "top_notes": "Green Mandarin, Basil",
+    "mid_notes": "Heart of Musc",
+    "base_notes": "Blue Cedar, Black Ebony, Cistus"
+  },
+  {
+    "sku": "1117613",
+    "brand": "Montblanc",
+    "range": "Legend",
+    "product": "Eau de Toilette Spray",
+    "top_notes": "Bergamot, Lavender, Pineapple Leaf, Verbena",
+    "mid_notes": "Oak Moss, Geranium, Coumarin, Apple, Rose, Pomarosa Molecule",
+    "base_notes": "Sandalwood, Tonka, Evernyl"
+  },
+  {
+    "sku": "1316427",
+    "brand": "Montblanc",
+    "range": "Explorer",
+    "product": "Eau de Parfum Spray Gift Set",
+    "top_notes": "Bergamot, Pomarose, Sage",
+    "mid_notes": "Vetiver, Leather, Sandalwood",
+    "base_notes": "Patchouli, Ambrofix , Akigalawood"
+  },
+  {
+    "sku": "1008770",
+    "brand": "Issey Miyake",
+    "range": "L'Eau d'Issey",
+    "product": "Eau de Toilette Spray",
+    "top_notes": "Rose, Lotus",
+    "mid_notes": "Lily, Fresh flowers",
+    "base_notes": "Precious woods"
+  },
+  {
+    "sku": "1160662",
+    "brand": "Issey Miyake",
+    "range": "Nuit d'Issey",
+    "product": "Eau de Parfum Spray",
+    "top_notes": "Grapefruit",
+    "mid_notes": "Leather and vanilla",
+    "base_notes": "Tonka bean absolute and patchouli"
+  },
+  {
+    "sku": "1201375",
+    "brand": "Jean Paul Gaultier",
+    "range": "Scandal",
+    "product": "Eau de Parfum Spray",
+    "top_notes": "Honey Accord, Blood Orange",
+    "mid_notes": "Gardenia",
+    "base_notes": "Patchouli, Black Vanilla, Ambrox"
+  },
+  {
+    "sku": "1008465",
+    "brand": "Jean Paul Gaultier",
+    "range": "Classique",
+    "product": "Eau de Toilette Spray",
+    "top_notes": "Rose",
+    "mid_notes": "Orange blossom",
+    "base_notes": "Vanilla"
+  },
+  {
+    "sku": "1054816",
+    "brand": "Jean Paul Gaultier",
+    "range": "Le Male",
+    "product": "Eau de Toilette Spray",
+    "top_notes": "Mint, Artemesia, Cardamom, Bergamot",
+    "mid_notes": "Lavender, Orange Blossom, Cinnamon, Cumin",
+    "base_notes": "Sandalwood, Vanilla, Cedar, Tonka bean, Amber"
+  },
+  {
+    "sku": "1056316",
+    "brand": "Bvlgari",
+    "range": "Omnia Crystalline",
+    "product": "Eau de Toilette Spray",
+    "top_notes": "Nashi",
+    "mid_notes": "Lotus Flower",
+    "base_notes": "Balsa Wood"
+  },
+  {
+    "sku": "1123538",
+    "brand": "Bvlgari",
+    "range": "Omnia Coral",
+    "product": "Eau de Toilette for her",
+    "top_notes": "Goji Berry, Bergamot",
+    "mid_notes": "Hibiscus, Waterlily",
+    "base_notes": "Pomegranate, Amber"
+  },
+  {
+    "sku": "1266377",
+    "brand": "Bvlgari",
+    "range": "Rose Goldea Blossom Delight",
+    "product": "Eau de Parfum Gift Set",
+    "top_notes": "Floral Rose Musk Violet, Green Papaya, Jasmine",
+    "mid_notes": "Rose, Lily of the Valley",
+    "base_notes": "Bulgarian Rose, White Musk"
+  },
+  {
+    "sku": "1176536",
+    "brand": "Bvlgari",
+    "range": "Man In Black",
+    "product": "Eau de Toilette for him",
+    "top_notes": "Citrus, Rum",
+    "mid_notes": "Tuberose, Orange Blossom",
+    "base_notes": "Sandalwood, Amber, Musk"
+  },
+  {
+    "sku": "1258033",
+    "brand": "Bvlgari",
+    "range": "Aqva Pour Homme",
+    "product": "UNKNOWN for him",
+    "top_notes": "Mandarin",
+    "mid_notes": "Posidonia",
+    "base_notes": "Mineral Amber"
+  },
+  {
+    "sku": "1011170",
+    "brand": "Est\u00e9e Lauder",
+    "range": "Beautiful",
+    "product": "Eau de Parfum Spray",
+    "top_notes": "Rose, Mandarin, Lily, Tuberose, Marigold",
+    "mid_notes": "Orange Flower, Muguet, Jasmine, Ylang-Ylang",
+    "base_notes": "Sandalwood, Vetiver, Amber"
+  },
+  {
+    "sku": "1011345",
+    "brand": "Est\u00e9e Lauder",
+    "range": "Pleasures",
+    "product": "Eau de Parfum Spray",
+    "top_notes": "White Lily, Violet Leaves",
+    "mid_notes": "Black Lilac, White Peony, Karo-Karounde, Baie Rose",
+    "base_notes": "Sandalwood, Patchouli"
+  },
+  {
+    "sku": "1011451",
+    "brand": "Est\u00e9e Lauder",
+    "range": "White Linen",
+    "product": "Eau de Parfum Spray",
+    "top_notes": "Bulgarian Rose, Jasmine, Muguet",
+    "mid_notes": "Violet, Orris",
+    "base_notes": "Vetiver, Moss, Amber"
+  },
+  {
+    "sku": "1201292",
+    "brand": "Est\u00e9e Lauder",
+    "range": "Modern Muse",
+    "product": "Eau de Parfum Gift Set for her",
+    "top_notes": "Exotic Mandarin",
+    "mid_notes": "Honeysuckle Nectar, Dewy Petals, Jasmine Sambac, China Absolute, Tuberose Fleur Fir Nat, Fresh Lily",
+    "base_notes": "Patchouli Coeur, Patchouli Crist, Amber Wood, Suede Musk, Madagascar Vanilla"
+  },
+  {
+    "sku": "1156033",
+    "brand": "Roberto Cavalli",
+    "range": "Paradiso",
+    "product": "Eau de Parfum Spray",
+    "top_notes": "Bergamot, Mandarin, Neroli",
+    "mid_notes": "Jasmine",
+    "base_notes": "Laurel, Pine, Wood, Musk"
+  },
+  {
+    "sku": "1116946",
+    "brand": "Elizabeth Arden",
+    "range": "Red Door",
+    "product": "Eau de Toilette Spray",
+    "top_notes": "Rich Freesia, Lily of the Valley, Wild Violets, Forest Lilies, Carnation",
+    "mid_notes": "Jasmine, Moroccan Orange Flowers, Ylang-Ylang, Vibrant Red Roses, Oriental Orchid",
+    "base_notes": "Sandalwood, Oak Moss, Honey, Spicy Vetiver"
+  },
+  {
+    "sku": "1000488",
+    "brand": "Elizabeth Arden",
+    "range": "5th Avenue",
+    "product": "Eau de Parfum Spray",
+    "top_notes": "Lilac, linden blossom, dewy magnolia, mandarin and bergamot",
+    "mid_notes": "Violet, ylang-ylang, jasmine, Indian tuberose, peach, carnation and nutmeg",
+    "base_notes": "Amber, Tibetan musk, sandalwood, iris and vanilla"
+  },
+  {
+    "sku": "1004282",
+    "brand": "Clinique",
+    "range": "Happy",
+    "product": "Eau de Parfum Spray",
+    "top_notes": "Ruby Red Grapefruit, Bergamot, West Indian Mandarin Tree Blossom, High Altitude Laurel",
+    "mid_notes": "Boysenberry Bush Flower, Morning Dew Orchid, Melati Blossom",
+    "base_notes": "Hawaiian Wedding Flower, White Crinium Lily, Chinese Golden Magnolia, Spring Mimosa Blossoms"
+  },
+  {
+    "sku": "1004241",
+    "brand": "Clinique",
+    "range": "Aromatics Elixir",
+    "product": "Eau de Toilette Spray",
+    "top_notes": "Rose, Chamomile",
+    "mid_notes": "Oakmoss, Jasmine, Muguet, Ylang-Ylang",
+    "base_notes": "Patchouli, Musk, Amber, Sandalwood"
+  },
+  {
+    "sku": "1083534",
+    "brand": "DKNY",
+    "range": "Be Delicious Fresh Blossom",
+    "product": "Eau de Parfum Spray",
+    "top_notes": "Grapefruit",
+    "mid_notes": "Rose",
+    "base_notes": "Jasmine Petals"
+  },
+  {
+    "sku": "1000025",
+    "brand": "DKNY",
+    "range": "Cashmere Mist",
+    "product": "Eau de Toilette for her",
+    "top_notes": "Bergamot",
+    "mid_notes": "Lily of the Valley, Suede Notes, Jasmine Maroc",
+    "base_notes": "Ylang, Sandalwood, Orris, Amber, Vanilla, Cedarwood, Patchouli, Musk"
+  },
+  {
+    "sku": "1317659",
+    "brand": "Michael Kors",
+    "range": "Michael Kors Pour Femme",
+    "product": "Eau de Parfum Spray Gift Set",
+    "top_notes": "Mandarin, pink peppercorn and blackcurrant",
+    "mid_notes": "Jasmine and rose blossoms",
+    "base_notes": "Creamy vanilla, seductive musk and woody patchouli leaves"
+  },
+  {
+    "sku": "1260819",
+    "brand": "Michael Kors",
+    "range": "Gorgeous!",
+    "product": "Eau de Parfum Spray",
+    "top_notes": "Pink Pepper, Bergamot, Mandarin, Jasmine Sambac",
+    "mid_notes": "Tuberose, Ylang, Orange Flower, Tobacco Accord",
+    "base_notes": "Cashmeran, Cedarwood, Suede Accord, Tonka Bean, Guaiac Wood, Styrax, Benzoin"
+  },
+  {
+    "sku": "1224643",
+    "brand": "Michael Kors",
+    "range": "Wonderlust Eau Fresh",
+    "product": "Eau de Toilette Spray",
+    "top_notes": "Italian Bergamot, Sicilian Mandarin, Granny Smith Apple, Pink Grapefruit",
+    "mid_notes": "Jasmine Sambac, Heliotrope, White Peony FirAbs, Muguet",
+    "base_notes": "Benzoin Siam, Sandalwood Sri Lanka, Pamplewood, Sheer Musk"
+  },
+  {
+    "sku": "1120930",
+    "brand": "Stella Mccartney",
+    "range": "Stella",
+    "product": "Eau de Toilette Spray",
+    "top_notes": "Iced Lemon, Freesia and Mandarin Orange",
+    "mid_notes": "Bulgarian Rose, Peony and Violet Leaf",
+    "base_notes": "Amber"
+  },
+  {
+    "sku": "1263248",
+    "brand": "Stella Mccartney",
+    "range": "Pop Bluebell",
+    "product": "Eau de Parfum for her",
+    "top_notes": "Tomato Leaf, Green Mandarin and Violet Leaf",
+    "mid_notes": "Bellflower, Violet, Tuberose and Frangipani",
+    "base_notes": "Sandalwood, Cedar and Musk"
+  },
+  {
+    "sku": "1070499",
+    "brand": "Chlo\u00e9",
+    "range": "Chlo\u00e9",
+    "product": "Eau de Parfum Spray",
+    "top_notes": "Lychee",
+    "mid_notes": "Damascena Rose (essence)",
+    "base_notes": "Amber"
+  },
+  {
+    "sku": "1320249",
+    "brand": "Chlo\u00e9",
+    "range": "Chloe Nomade",
+    "product": "Eau de Parfum Gift Set",
+    "top_notes": "Freesia Flower",
+    "mid_notes": "Cherry Plum",
+    "base_notes": "Oak Moss"
+  },
+  {
+    "sku": "1155555",
+    "brand": "Chlo\u00e9",
+    "range": "Love Story",
+    "product": "Eau de Parfum Spray",
+    "top_notes": "Stephanotis Jasmine",
+    "mid_notes": "Orange Blossom",
+    "base_notes": "Cedarwood"
+  },
+  {
+    "sku": "1186022",
+    "brand": "Cartier",
+    "range": "La Panth\u00e8re",
+    "product": "Eau de Parfum Gift Set",
+    "top_notes": "Rhubarb, Strawberry, Dried Fruits",
+    "mid_notes": "Gardenia",
+    "base_notes": "Musk, Oakmoss, Patchouli, Leather"
+  },
+  {
+    "sku": "1079672",
+    "brand": "Cartier",
+    "range": "Declaration Cartier",
+    "product": "Eau de Toilette Spray",
+    "top_notes": "Birchwood, Bergamot, Bitter Orange",
+    "mid_notes": "Juniper wood, Artemesia, Cardamom",
+    "base_notes": "Cedarwood, Vetiver, Oakmoss"
+  },
+  {
+    "sku": "1007996",
+    "brand": "Guerlain",
+    "range": "Shalimar",
+    "product": "Eau de Toilette Spray",
+    "top_notes": "Bergamot",
+    "mid_notes": "Iris, Jasmine, Rose",
+    "base_notes": "Vanilla, Iris, Opoponax, Tonka Bean"
+  },
+  {
+    "sku": "1191626",
+    "brand": "Guerlain",
+    "range": "Mon Guerlain",
+    "product": "Eau de Parfum Spray",
+    "top_notes": "Lavender, Bergamot",
+    "mid_notes": "Iris, Jasmine Sambac",
+    "base_notes": "Tahitian Vanilla, Australian Sandalwood, Coumarin"
+  },
+  {
+    "sku": "1134964",
+    "brand": "Guerlain",
+    "range": "La Petite Robe Noire",
+    "product": "Eau de Toilette for her",
+    "top_notes": "Green notes, Rose, Jasmine note",
+    "mid_notes": "Cherry, Orange blossom note, Blackcurrant note, Apple note",
+    "base_notes": "White amber, White musks, Patchouli"
+  },
+  {
+    "sku": "1186311",
+    "brand": "Guerlain",
+    "range": "Aqua Allegoria Mandarine Basilic",
+    "product": "Eau de Toilette Spray",
+    "top_notes": "Lemon, Mandarin, Orange",
+    "mid_notes": "Blackcurrant, Basil, Orange blossom",
+    "base_notes": "Cedarwood, Green, Tea"
+  },
+  {
+    "sku": "1316021",
+    "brand": "Rabanne",
+    "range": "LADY MILLION",
+    "product": "Eau de Parfum Spray Gift Set",
+    "top_notes": "White Flowers Bouquet",
+    "mid_notes": "Jasmine Absolute",
+    "base_notes": "Honey Accord"
+  },
+  {
+    "sku": "1078039",
+    "brand": "Rabanne",
+    "range": "1 Million",
+    "product": "Eau de Toilette Spray",
+    "top_notes": "Warm, Sweet & Juicy Blood Mandarin & Peppermint",
+    "mid_notes": "Animal Hide Leather & Amberketal",
+    "base_notes": "Lingering Sensuality Of Rose & Cinammon"
+  },
+  {
+    "sku": "1260224",
+    "brand": "Rabanne",
+    "range": "Invictus",
+    "product": "Eau de Toilette Spray",
+    "top_notes": "Grapefruit",
+    "mid_notes": "Marine Accord",
+    "base_notes": "Gaiac Wood"
+  },
+  {
+    "sku": "1293579",
+    "brand": "Rabanne",
+    "range": "Fame Intense",
+    "product": "Eau de Parfum Spray",
+    "top_notes": "Coconut Water, Bergamot, Pink Pepper",
+    "mid_notes": "Incense, Ylang Ylang, Jasmine",
+    "base_notes": "Sandalwood, Mineral Musk, Cedarwood"
+  },
+  {
+    "sku": "1266685",
+    "brand": "Rabanne",
+    "range": "Phantom",
+    "product": "Eau de Toilette Spray",
+    "top_notes": "Energizing Fusing Lemon",
+    "mid_notes": "Sexy Woody Vanilla",
+    "base_notes": "Addictive Creamy Lavender"
+  },
+  {
+    "sku": "1177427",
+    "brand": "Azzaro",
+    "range": "Wanted",
+    "product": "Eau de Toilette Spray",
+    "top_notes": "Lemon, Ginger",
+    "mid_notes": "Cardamom, Smoky Juniper Berries",
+    "base_notes": "Woody Vetiver, Sensual Tonka Bean"
+  },
+  {
+    "sku": "1196930",
+    "brand": "Azzaro",
+    "range": "Chrome Pure",
+    "product": "Eau de Toilette for him",
+    "top_notes": "Mandarin Oil, Bergamot Oil, Orange Blossom",
+    "mid_notes": "Akigala Wood, Pepper Wood, Atlas Cedar Wood",
+    "base_notes": "Tonka Bean, Musk"
+  },
+  {
+    "sku": "1267553",
+    "brand": "Elie Saab",
+    "range": "Le Parfum Lumi\u00e8re",
+    "product": "Eau de Parfum Spray",
+    "top_notes": "Mandarin Essence, Ylang-Ylang",
+    "mid_notes": "Jasmine Samac Absolut India, Tuberose",
+    "base_notes": "Patchouli, Musky Woods & Soft amber"
+  },
+  {
+    "sku": "1199942",
+    "brand": "Elie Saab",
+    "range": "Girl Of Now",
+    "product": "Eau de Parfum Spray",
+    "top_notes": "Roasted Pistachio, Pear",
+    "mid_notes": "Bitter Almond, Orange Blossom",
+    "base_notes": "Tonka Bean, Patchouli"
+  },
+  {
+    "sku": "1009216",
+    "brand": "KENZO",
+    "range": "Kenzo Flower",
+    "product": "Eau de Parfum Spray",
+    "top_notes": "Pink Pepper Essence, Blackcurrant",
+    "mid_notes": "Damascena Rose Essence, Violet",
+    "base_notes": "White Musks, Vanilla"
+  },
+  {
+    "sku": "1197219",
+    "brand": "KENZO",
+    "range": "Kenzo World",
+    "product": "Eau de Parfum for her",
+    "top_notes": "Jasmine (Egyptian), Peony",
+    "mid_notes": "Plum, Raspberry",
+    "base_notes": "Ambroxan, Patchouli"
+  },
+  {
+    "sku": "1015155",
+    "brand": "Oscar de la Renta",
+    "range": "Oscar",
+    "product": "Eau de Toilette Spray",
+    "top_notes": "Orange blossom, basil, coriander, peach, gardenia",
+    "mid_notes": "Ylang-ylang, jasmine, rose, lavender, orchid",
+    "base_notes": "Patchouli, carnation, amber, sandalwood"
+  },
+  {
+    "sku": "1247071",
+    "brand": "Salvatore Ferragamo",
+    "range": "Signorina Misteriosa Mini Collection Cube",
+    "product": "Eau de Parfum Spray",
+    "top_notes": "Wild Blackberry, Neroli",
+    "mid_notes": "Orange Blossom, Tuberose",
+    "base_notes": "Sweet Black Vanilla Mousse, White Patchouli"
+  },
+  {
+    "sku": "1000314",
+    "brand": "Tommy Hilfiger",
+    "range": "Tommy Girl",
+    "product": "Eau de Toilette Spray",
+    "top_notes": "Camellia Flowers, Apple Blossoms, Blackcurrant, Mandarin, Tangerine",
+    "mid_notes": "Grapefruit, Citrus Orchards, Crisp Green Notes, Honeysuckle, Butterfly Violets",
+    "base_notes": "Desert Jasmin, Cherokee Rose, Magnolia Petals, Dakota Lilies, Cedar, Sandalwood, Wild Heather"
+  },
+  {
+    "sku": "1053743",
+    "brand": "Vera Wang",
+    "range": "Princess",
+    "product": "Eau de Toilette Spray",
+    "top_notes": "Lady Apple, Waterlily, and Apricot",
+    "mid_notes": "Pink Guava, and Tahitian Tiare Flower",
+    "base_notes": "Wild Tuberose, Dark Chocolate and Vanilla Chiffon"
+  },
+  {
+    "sku": "1185552",
+    "brand": "Zadig & Voltaire",
+    "range": "This Is Her!",
+    "product": "Eau de Parfum Spray",
+    "top_notes": "Jasmine",
+    "mid_notes": "Vanilla-Chestnut Accord",
+    "base_notes": "Sandalwood"
+  },
+  {
+    "sku": "1185602",
+    "brand": "Zadig & Voltaire",
+    "range": "This Is Him! Undressed",
+    "product": "Eau de Toilette Spray",
+    "top_notes": "Grapefruit",
+    "mid_notes": "Vanilla-Intense Accord",
+    "base_notes": "Sandalwood"
+  },
+  {
+    "sku": "1261554",
+    "brand": "Moschino",
+    "range": "Toy 2 Bubblegum",
+    "product": "Eau de Toilette Spray",
+    "top_notes": "Candied Citrus Fruits, Italian Lemon Essence, Orange Essence, Bubblegum Accord",
+    "mid_notes": "Cinnamon, Blackcurrant, Ginger, Bulgarian Rose Essence, Peach Flowers, Vine Peach",
+    "base_notes": "Cedarwood Essence, Ambrofix, Musk Cocktail"
+  },
+  {
+    "sku": "1196963",
+    "brand": "Moschino",
+    "range": "Pink Fresh Couture",
+    "product": "Eau de Toilette Spray",
+    "top_notes": "Pink Grapefruit, Blackcurrant, Lily of the Valley",
+    "mid_notes": "Pomegranate, Rose, Pink Hyacinth",
+    "base_notes": "Cedar, Musk, Ambroxan"
+  }
+]
